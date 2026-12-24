@@ -1043,67 +1043,6 @@
     const ROW2_ITEMS = ['-', 'DISP', 'Disp', 'Header', 'label', 'Tube', 'bag', 'Toples'];
     const ROW3_ITEMS = ['-', 'Fold', 'fold', 'label', 'bag', 'toples', 'sticker'];
     const MULTIPLIERS = Array.from({ length: 21 }, (_, i) => i);
-   const AUTO_FOLLOW_KEY = 'smp8_follow_today_v1';
-
-function setAutoFollowToday(enabled) {
-  try { localStorage.setItem(AUTO_FOLLOW_KEY, enabled ? '1' : '0'); } catch (e) {}
-}
-
-function isAutoFollowToday() {
-  try {
-    const v = localStorage.getItem(AUTO_FOLLOW_KEY);
-    return v === null ? true : v === '1';
-  } catch (e) {
-    return true;
-  }
-}
-
-
-function syncDateAutoFollow() {
-  const today = getTodayISO();
-  const savedDate = (() => {
-    try { return localStorage.getItem('smp8_active_date_v1'); } catch (e) { return null; }
-  })();
-
-  if (isAutoFollowToday()) {
-    if (currentDate !== today || savedDate !== today) {
-      applyDateToApp(today);
-    }
-  } else if (!currentDate) {
-    applyDateToApp(savedDate || today, { syncStorage: false });
-  }
-}
-
-// Panggil saat init aplikasi
-syncDateAutoFollow();
-
-// Tombol "Hari Ini"
-document.getElementById('btnHariIni')?.addEventListener('click', () => {
-  setAutoFollowToday(true);
-  applyDateToApp(getTodayISO());
-});
-
-// Navigasi manual / picker
-function onManualDateChange(newIsoDate) {
-  const today = getTodayISO();
-  setAutoFollowToday(newIsoDate === today);
-  applyDateToApp(newIsoDate);
-}
-
-// Cek pergantian hari otomatis (lewat tengah malam / kembali ke tab)
-setInterval(() => {
-  if (isAutoFollowToday() && currentDate !== getTodayISO()) {
-    syncDateAutoFollow();
-  }
-}, 60 * 1000);
-
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && isAutoFollowToday() && currentDate !== getTodayISO()) {
-    syncDateAutoFollow();
-  }
-});
- 
-
     const FREEZE_STORAGE_KEY = 'smp8_freeze_panes_v1';
     const SIDEBAR_COLLAPSED_KEY = 'smp8_sidebar_collapsed_v1';
     const TAB3_NAME_STORAGE_KEY = 'smp8_tab3_custom_name_v1';
