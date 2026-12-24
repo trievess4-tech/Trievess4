@@ -1,0 +1,2542 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>STOCK MATERIAL PACKING — 8 TAB LENGKAP</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- SheetJS untuk Import Excel (.xlsx / .xls / .csv) -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #eef2f6;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f4f7fa;
+      --border-subtle: #dce3ec;
+
+      --brand-primary: #0f294a;
+      --brand-dark: #051124;
+      --brand-mid: #091e3a;
+      --brand-accent: #1e3a8a;
+      --brand-highlight: #1d4ed8;
+      --brand-sky: #38bdf8;
+      --brand-sky-light: #90E0EF;
+
+      --status-success: #2e9e5b;
+      --status-success-bg: #e6f4ec;
+
+      --text-primary: #1e293b;
+      --text-muted: #64748b;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #e2e8f0 0%, #eef2f6 50%, #dbeafe 100%);
+      color: var(--text-primary);
+      -webkit-tap-highlight-color: transparent;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .table-scroll {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+    }
+
+    body.auth-locked .print-container,
+    body.auth-locked #appSidebar,
+    body.auth-locked #sidebarBackdrop,
+    body.auth-locked #toastContainer {
+      display: none !important;
+    }
+    #loginOverlay.auth-visible {
+      display: flex !important;
+      z-index: 9999 !important;
+    }
+
+    #usersModal:not(.hidden),
+    #productModal:not(.hidden),
+    #renameModal:not(.hidden),
+    #confirmModal:not(.hidden) {
+      display: flex !important;
+      z-index: 9995 !important;
+    }
+
+    #appSidebar {
+      background: linear-gradient(180deg, #051124 0%, #091e3a 35%, #0f294a 70%, #1e3a8a 100%);
+      width: 264px;
+      transition: width 0.25s ease, transform 0.25s ease;
+    }
+    #appSidebar.sidebar-collapsed { width: 78px; }
+    #appSidebar.sidebar-collapsed .sidebar-label,
+    #appSidebar.sidebar-collapsed .sidebar-group-title,
+    #appSidebar.sidebar-collapsed .sidebar-brand-text,
+    #appSidebar.sidebar-collapsed .sidebar-user-info,
+    #appSidebar.sidebar-collapsed .tab-rename-btn {
+      display: none !important;
+    }
+    #appSidebar.sidebar-collapsed .sidebar-item-btn {
+      justify-content: center;
+      padding-left: 0;
+      padding-right: 0;
+    }
+    @media (max-width: 1023px) {
+      #appSidebar {
+        position: fixed;
+        top: 0; left: 0; bottom: 0;
+        z-index: 70;
+        transform: translateX(-100%);
+        width: 264px !important;
+      }
+      #appSidebar.mobile-open { transform: translateX(0); }
+    }
+
+    .table-scroll::-webkit-scrollbar { height: 10px; width: 10px; }
+    .table-scroll::-webkit-scrollbar-track { background: var(--bg-subtle); border-radius: 6px; }
+    .table-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 6px; }
+    .table-scroll::-webkit-scrollbar-thumb:hover { background: var(--brand-primary); }
+
+    .bg-zebra { background-color: #f8fafc; }
+
+    .bracket-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 6px;
+      border-radius: 9999px;
+      background-color: #fef3c7;
+      border: 1.5px solid #d97706;
+      color: #92400e;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+      vertical-align: middle;
+    }
+
+    .sticky-col-no, .sticky-roll-no, .sticky-stk-no, .sticky-rr-no, .sticky-so-no, .sticky-pl-no { position: sticky; left: 0; z-index: 20; }
+    .sticky-col-produk, .sticky-roll-inv, .sticky-stk-inv, .sticky-rr-inv, .sticky-so-produk, .sticky-pl-npn { position: sticky; left: 44px; z-index: 20; }
+    .sticky-col-item, .sticky-roll-item, .sticky-stk-item, .sticky-rr-item, .sticky-so-inv, .sticky-pl-psdd { position: sticky; left: 224px; z-index: 20; }
+    .sticky-col-inv, .sticky-roll-gramasi, .sticky-so-item, .sticky-pl-item { position: sticky; left: 334px; z-index: 20; box-shadow: 2px 0 6px -2px rgba(5, 17, 36, 0.2); }
+
+    tbody tr.bg-white [class*="sticky-"] { background-color: #ffffff; }
+    tbody tr.bg-zebra [class*="sticky-"] { background-color: #f8fafc; }
+
+    @media (max-width: 767px) {
+      .sticky-col-produk, .sticky-roll-inv, .sticky-stk-inv, .sticky-rr-inv, .sticky-so-produk, .sticky-pl-npn {
+        box-shadow: 2px 0 6px -2px rgba(5, 17, 36, 0.2);
+      }
+      .sticky-col-item, .sticky-col-inv,
+      .sticky-roll-item, .sticky-roll-gramasi,
+      .sticky-stk-item, .sticky-rr-item,
+      .sticky-so-inv, .sticky-so-item,
+      .sticky-pl-psdd, .sticky-pl-item {
+        position: static !important;
+        left: auto !important;
+        box-shadow: none !important;
+      }
+      button, .tab-btn, .subtab-btn, .pl-filter-btn, #pageDatePicker, #searchInput, #loginUsername, #loginPassword {
+        min-height: 44px;
+      }
+      input, select { font-size: 16px !important; }
+      header .no-print button {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+        font-size: 12px;
+      }
+    }
+
+    table.no-freeze [class*="sticky-"] {
+      position: static !important;
+      left: auto !important;
+      box-shadow: none !important;
+    }
+
+    input[type='number']::-webkit-outer-spin-button,
+    input[type='number']::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type='number'] { -moz-appearance: textfield; }
+
+    @keyframes slideUpFade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .toast-anim { animation: slideUpFade 0.22s ease-out forwards; }
+
+    @keyframes smpSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    @keyframes smpSpinReverse { 0% { transform: rotate(360deg); } 100% { transform: rotate(0deg); } }
+    @keyframes smpProgress2s { 0% { width: 0%; } 100% { width: 100%; } }
+    @keyframes smpProgress3s { 0% { width: 0%; } 100% { width: 100%; } }
+    .loading-bar-run { animation: smpProgress2s 2s linear forwards; }
+    .logout-bar-run { animation: smpProgress3s 3s linear forwards; }
+
+    .logout-aesthetic-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-shadow: 0 4px 20px rgba(144, 224, 239, 0.35);
+    }
+
+    @media print {
+      body { background: #fff !important; padding: 0 !important; }
+      .no-print, #appSidebar, #sidebarBackdrop, #loadingOverlay, #logoutOverlay, #loginOverlay, #usersModal { display: none !important; }
+      .print-container { box-shadow: none !important; border: none !important; max-width: 100% !important; margin: 0 !important; }
+      .table-scroll { overflow: visible !important; }
+      table { font-size: 9px !important; width: 100% !important; min-width: 0 !important; }
+      [class*="sticky-"] { position: static !important; box-shadow: none !important; }
+    }
+
+    body.role-user #btnAddProduct,
+    body.role-user #btnNextDay,
+    body.role-user #btnBackupData,
+    body.role-user #btnRestoreData,
+    body.role-user #btnRenameTab3,
+    body.role-user #btnAddPlaningSubtab,
+    body.role-user #btnImportPlaningExcel,
+    body.role-user #btnManageUsers,
+    body.role-user [data-pl-rename],
+    body.role-user [data-pl-delete],
+    body.role-user button[data-action="copy-prod"],
+    body.role-user button[data-action="edit-prod"],
+    body.role-user button[data-action="del-prod"],
+    body.role-user button[data-roll-action="delete"],
+    body.role-user button[data-stk-action="delete"],
+    body.role-user button[data-rr-action="delete"],
+    body.role-user button[data-op-action="delete"],
+    body.role-user button[data-pl-action="toggle-done"],
+    body.role-user button[data-pl-action="delete"] {
+      display: none !important;
+    }
+
+    body.role-user table input,
+    body.role-user table select,
+    body.role-user #metaTanggal,
+    body.role-user #metaArea,
+    body.role-user #metaLine,
+    body.role-user #metaDokNo {
+      pointer-events: none !important;
+      background-color: transparent !important;
+      border-color: transparent !important;
+      cursor: default !important;
+    }
+    body.role-user table select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: none !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex overflow-x-hidden auth-locked">
+
+  <datalist id="opnameItemList">
+    <option value="BOX"></option>
+    <option value="DISP"></option>
+    <option value="Disp"></option>
+    <option value="Fold"></option>
+    <option value="fold"></option>
+    <option value="Header"></option>
+    <option value="label"></option>
+    <option value="Tube"></option>
+    <option value="bag"></option>
+    <option value="Toples"></option>
+    <option value="toples"></option>
+    <option value="sticker"></option>
+  </datalist>
+
+  <datalist id="rumusRollInvList"></datalist>
+
+  <div id="sidebarBackdrop" class="hidden fixed inset-0 z-[65] bg-slate-950/60 backdrop-blur-[2px] lg:hidden"></div>
+
+  <aside id="appSidebar" class="no-print shrink-0 text-white flex flex-col justify-between shadow-2xl border-r border-white/10 min-h-screen">
+    <div>
+      <div class="px-4 py-4 flex items-center justify-between border-b border-white/10">
+        <div class="flex items-center gap-3 overflow-hidden">
+          <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0 shadow-inner">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#90E0EF]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+          </div>
+          <div class="sidebar-brand-text leading-tight truncate">
+            <div class="text-sm font-extrabold tracking-wide text-white">STOCK MATERIAL</div>
+            <div class="text-[10px] font-semibold tracking-widest text-[#90E0EF] uppercase">Packing System</div>
+          </div>
+        </div>
+        <button type="button" id="btnToggleSidebarCollapse" title="Ciutkan / Perluas Sidebar"
+          class="hidden lg:flex w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 items-center justify-center transition cursor-pointer shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
+          </svg>
+        </button>
+        <button type="button" id="btnCloseMobileSidebar" title="Tutup Menu"
+          class="lg:hidden flex w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 items-center justify-center transition cursor-pointer shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="p-3 space-y-4 overflow-y-auto max-h-[calc(100vh-190px)]">
+        <div class="space-y-1">
+          <div class="sidebar-group-title px-3 pb-1 text-[10px] font-bold tracking-[0.16em] text-blue-300/75 uppercase">Stok Material</div>
+          <button type="button" data-tab="domestik" class="tab-btn sidebar-item-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+            <span class="sidebar-label truncate">Stock Domestik</span>
+          </button>
+          <button type="button" data-tab="ekspor" class="tab-btn sidebar-item-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064" />
+            </svg>
+            <span class="sidebar-label truncate">Stock Ekspor</span>
+          </button>
+          <div class="flex items-center gap-1">
+            <button type="button" data-tab="salinan3" id="tabBtnSalinan3" class="tab-btn sidebar-item-btn flex-1 flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span id="tabNameSalinan3" class="sidebar-label truncate">Salinan 3</span>
+            </button>
+            <button type="button" id="btnRenameTab3" title="Ganti nama tab Salinan 3" class="tab-rename-btn p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition cursor-pointer shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-1">
+          <div class="sidebar-group-title px-3 pb-1 text-[10px] font-bold tracking-[0.16em] text-blue-300/75 uppercase">Roll &amp; Sticker</div>
+          <button type="button" data-tab="stockroll" class="tab-btn sidebar-item-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8a4 4 0 100 8 4 4 0 000-8zm0-6a10 10 0 100 20 10 10 0 000-20z" />
+            </svg>
+            <span class="sidebar-label truncate">Stock Roll</span>
+          </button>
+          <button type="button" data-tab="stocksticker" class="tab-btn sidebar-item-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+            </svg>
+            <span class="sidebar-label truncate">Stock Sticker</span>
+          </button>
+          <button type="button" data-tab="rumusroll" class="tab-btn sidebar-item-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+            <span class="sidebar-label truncate">Rumus Roll</span>
+          </button>
+        </div>
+
+        <div class="space-y-1">
+          <div class="sidebar-group-title px-3 pb-1 text-[10px] font-bold tracking-[0.16em] text-blue-300/75 uppercase">Opname &amp; Planing</div>
+          <button type="button" data-tab="stockopname" class="tab-btn sidebar-item-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+            </svg>
+            <span class="sidebar-label truncate">Stock Opname</span>
+          </button>
+          <button type="button" data-tab="planing" class="tab-btn sidebar-item-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span class="sidebar-label truncate">Planing</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <div class="p-3 border-t border-white/10">
+      <div class="p-3 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm space-y-2.5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#90E0EF]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+          </div>
+          <div class="sidebar-user-info leading-tight truncate">
+            <div id="currentUserBadge" class="text-xs font-extrabold text-white truncate">Admin</div>
+            <div class="text-[10px] text-[#90E0EF] font-medium">Sesi Aktif</div>
+          </div>
+        </div>
+        <div class="sidebar-user-info flex items-center gap-2">
+          <button type="button" id="btnManageUsers"
+            class="flex-1 inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold transition cursor-pointer">
+            <span>Akun</span>
+          </button>
+          <button type="button" id="btnLogout"
+            class="flex-1 inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-xl bg-rose-500/85 hover:bg-rose-600 text-white text-[11px] font-bold transition cursor-pointer">
+            <span>Keluar</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="print-container flex-1 min-w-0 flex flex-col p-2 sm:p-4 md:p-5">
+    <div class="bg-white rounded-2xl shadow-lg border border-[#dce3ec] overflow-hidden flex-1 flex flex-col">
+      <div class="no-print h-1.5 w-full" style="background: linear-gradient(90deg, #051124 0%, #091e3a 35%, #1e3a8a 70%, #38bdf8 100%);"></div>
+
+      <header class="bg-white border-b border-[#dce3ec] px-4 sm:px-6 py-3.5 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button type="button" id="btnOpenMobileSidebar" title="Buka Menu"
+            class="no-print lg:hidden w-10 h-10 rounded-xl bg-[var(--brand-primary)] text-white flex items-center justify-center shrink-0 cursor-pointer shadow-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+          <div>
+            <h1 id="headerTitle" class="text-base sm:text-xl font-extrabold tracking-tight text-[var(--brand-primary)] leading-tight">
+              STOCK MATERIAL DOMESTIK
+            </h1>
+            <p class="text-xs text-[#64748b] mt-0.5">
+              Pencatatan Stok Shift 1, 2 &amp; 3 • Kalkulasi Otomatis &amp; Sinkronisasi Google Sheets
+            </p>
+          </div>
+        </div>
+
+        <div class="no-print flex flex-wrap items-center gap-2">
+          <button type="button" id="btnAddProduct"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer"
+            style="background: linear-gradient(135deg, #091e3a, #1e3a8a);">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span id="btnAddLabel">Tambah Produk</span>
+          </button>
+
+          <button type="button" id="btnNextDay"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#eef2f6] hover:bg-[#dce3ec] text-[var(--brand-primary)] text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer border border-[#cbd5e1]">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+            <span>Salin ke Hari Berikutnya</span>
+          </button>
+
+          <button type="button" id="btnExportCSV"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#fef3c7] hover:bg-[#fde68a] border border-[#d97706]/40 text-[#92400e] text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer">
+            <span>Export CSV</span>
+          </button>
+
+          <button type="button" id="btnPrint"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-dark)] text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer">
+            <span>Cetak</span>
+          </button>
+
+          <button type="button" id="btnBackupData" title="Simpan semua data & akun ke file cadangan (.json)"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#2e9e5b] hover:bg-[#248249] text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer">
+            <span>Simpan Data</span>
+          </button>
+
+          <button type="button" id="btnRestoreData" title="Pulihkan data dari file cadangan (.json)"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer">
+            <span>Muat Data</span>
+          </button>
+          <input type="file" id="restoreFileInput" accept=".json,application/json" class="hidden" />
+        </div>
+      </header>
+
+      <section id="opnameSubNavSection" class="no-print hidden bg-[#e6eef8] border-b border-[#dce3ec] px-4 sm:px-6 py-2.5 overflow-x-auto table-scroll">
+        <div class="flex items-center gap-2 min-w-max">
+          <span class="text-xs font-extrabold text-[var(--brand-primary)] mr-1 shrink-0">Sub-Halaman Opname:</span>
+          <button type="button" data-subtab="line6_atas" class="subtab-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer border">Line 6 Atas</button>
+          <button type="button" data-subtab="line6_bawah" class="subtab-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer border">Line 6 Bawah</button>
+          <button type="button" data-subtab="line7_atas" class="subtab-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer border">Line 7 Atas</button>
+          <button type="button" data-subtab="line7_bawah" class="subtab-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer border">Line 7 Bawah</button>
+          <button type="button" data-subtab="ruang_antara" class="subtab-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer border">Ruang Antara</button>
+          <button type="button" data-subtab="stamping" class="subtab-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer border">Stamping</button>
+          <button type="button" data-subtab="total_so" class="subtab-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer border inline-flex items-center gap-1.5">
+            <span>Σ</span><span>Total SO</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="planingSubNavSection" class="no-print hidden bg-[#e6eef8] border-b border-[#dce3ec] px-4 sm:px-6 py-2.5 overflow-x-auto table-scroll">
+        <div class="flex items-center gap-2 min-w-max">
+          <span class="text-xs font-extrabold text-[var(--brand-primary)] mr-1 shrink-0">Sub-Halaman Planing:</span>
+          <div id="planingSubtabsList" class="flex items-center gap-2"></div>
+          <button type="button" id="btnAddPlaningSubtab"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-dark)] text-white text-xs font-bold transition cursor-pointer shadow-xs">
+            <span>+</span><span>Tambah Sub-Halaman</span>
+          </button>
+          <button type="button" id="btnImportPlaningExcel"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer shadow-xs">
+            <span>Import Excel</span>
+          </button>
+          <input type="file" id="planingExcelInput" accept=".xlsx,.xls,.csv" class="hidden" />
+        </div>
+      </section>
+
+      <section class="bg-[var(--bg-subtle)] border-b border-[#dce3ec] px-4 sm:px-6 py-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <div class="flex items-center gap-2 bg-white border border-[#dce3ec] rounded-xl px-3 py-1.5 shadow-xs">
+            <span class="text-xs font-bold text-[var(--brand-primary)] shrink-0">Tanggal:</span>
+            <input type="text" id="metaTanggal" class="w-full text-xs sm:text-sm font-semibold text-[#1e293b] bg-transparent focus:outline-none" />
+          </div>
+          <div class="flex items-center gap-2 bg-white border border-[#dce3ec] rounded-xl px-3 py-1.5 shadow-xs">
+            <span class="text-xs font-bold text-[var(--brand-primary)] shrink-0">Area:</span>
+            <input type="text" id="metaArea" class="w-full text-xs sm:text-sm font-semibold text-[#1e293b] bg-transparent focus:outline-none" />
+          </div>
+          <div class="flex items-center gap-2 bg-white border border-[#dce3ec] rounded-xl px-3 py-1.5 shadow-xs">
+            <span class="text-xs font-bold text-[var(--brand-primary)] shrink-0">Line:</span>
+            <input type="text" id="metaLine" class="w-full text-xs sm:text-sm font-semibold text-[#1e293b] bg-transparent focus:outline-none" />
+          </div>
+          <div class="flex items-center gap-2 bg-white border border-[#dce3ec] rounded-xl px-3 py-1.5 shadow-xs">
+            <span class="text-xs font-bold text-[var(--brand-primary)] shrink-0">Dok. No.:</span>
+            <input type="text" id="metaDokNo" class="w-full text-xs sm:text-sm font-semibold text-[#1e293b] bg-transparent focus:outline-none" />
+          </div>
+        </div>
+      </section>
+
+      <section id="dateNavSection" class="no-print bg-white border-b border-[#dce3ec] px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btnPrevDate"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#f4f7fa] hover:bg-[#e6eef8] border border-[#dce3ec] text-[var(--brand-primary)] text-xs font-bold transition cursor-pointer">
+            <span>‹ Hari Sebelumnya</span>
+          </button>
+          <input type="date" id="pageDatePicker"
+            class="px-3 py-1.5 rounded-xl border border-[#cbd5e1] bg-[var(--bg-subtle)] text-[var(--brand-primary)] text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-300 cursor-pointer" />
+          <button type="button" id="btnNextDate"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#f4f7fa] hover:bg-[#e6eef8] border border-[#dce3ec] text-[var(--brand-primary)] text-xs font-bold transition cursor-pointer">
+            <span>Hari Berikutnya ›</span>
+          </button>
+          <button type="button" id="btnTodayDate"
+            class="px-3 py-1.5 rounded-xl bg-[#fef3c7] hover:bg-[#fde68a] border border-[#d97706]/50 text-[#92400e] text-xs font-bold transition cursor-pointer">
+            Hari Ini
+          </button>
+        </div>
+        <span id="dateStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#e6eef8] border border-[#dce3ec] text-[var(--brand-primary)] text-[11px] font-bold">
+          Data tersimpan • 2026-12-21
+        </span>
+      </section>
+
+      <div id="readOnlyBanner" class="hidden no-print bg-[#fef3c7] border-b border-[#d97706]/40 px-4 sm:px-6 py-2 flex items-center gap-2 text-xs font-bold text-[#92400e]">
+        <span>Mode Lihat Saja (User) — Anda hanya dapat melihat, mencari, cetak, dan export CSV.</span>
+      </div>
+
+      <section class="no-print bg-white border-b border-[#dce3ec] px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 flex-1">
+          <div class="relative flex-1 max-w-md">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[var(--brand-accent)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+            <input type="text" id="searchInput" placeholder="Cari produk, kode (1365 ADM), atau No Inventory..."
+              class="w-full pl-9 pr-8 py-2 rounded-xl border border-[#dce3ec] bg-[var(--bg-subtle)]/60 focus:bg-white focus:border-[var(--brand-accent)] focus:ring-2 focus:ring-blue-200 text-xs sm:text-sm text-[#1e293b] outline-none transition" />
+            <button type="button" id="btnClearSearch" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-[#94a3b8] hover:text-[#64748b] cursor-pointer" title="Hapus pencarian">✕</button>
+          </div>
+          <div id="badgeLegend" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[var(--bg-subtle)] border border-[#dce3ec] text-xs text-[var(--brand-primary)] font-semibold w-fit">
+            <span class="bracket-badge">48</span><span>= Angka dalam kurung</span>
+          </div>
+          <div id="totalSoInfoBadge" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#e6eef8] border border-[#cbd5e1] text-xs text-[var(--brand-primary)] font-bold w-fit">
+            <span>Rekap otomatis dari 6 area (Read-Only)</span>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span id="helperNote" class="text-[11px] sm:text-xs text-[var(--brand-accent)] font-medium">
+            Salin Akhir Shift 3 → Awal Shift 1 hari berikutnya
+          </span>
+          <button type="button" id="btnToggleFreeze"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition cursor-pointer shadow-xs">
+            <span id="freezeIcon" class="w-4 h-4 flex items-center justify-center"></span>
+            <span id="freezeText">Bekukan Panel: Aktif</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- A. Tabel Tab 1-3 -->
+      <div id="packingTableWrapper" class="table-scroll overflow-x-auto w-full relative flex-1">
+        <table id="stockTable" class="w-full border-collapse text-center min-w-[1420px]">
+          <thead>
+            <tr class="text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider">
+              <th rowspan="2" class="sticky-col-no bg-[var(--brand-mid)] border border-[var(--brand-dark)] px-2 py-2.5 w-[44px] min-w-[44px]">NO</th>
+              <th rowspan="2" class="sticky-col-produk bg-[var(--brand-mid)] border border-[var(--brand-dark)] px-2 py-2.5 w-[180px] min-w-[180px]">Produk</th>
+              <th rowspan="2" class="sticky-col-item bg-[var(--brand-mid)] border border-[var(--brand-dark)] px-2 py-2.5 w-[110px] min-w-[110px]">Item</th>
+              <th rowspan="2" class="sticky-col-inv bg-[var(--brand-mid)] border border-[var(--brand-dark)] px-2 py-2.5 w-[140px] min-w-[140px]">NO INVENTORY</th>
+              <th rowspan="2" class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-2.5 min-w-[105px]">AWAL<br/>SHIFT 1</th>
+              <th colspan="3" class="bg-[var(--brand-highlight)] border border-[var(--brand-accent)] px-2 py-1.5">1</th>
+              <th rowspan="2" class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-2.5 min-w-[105px]">AWAL<br/>SHIFT 2</th>
+              <th colspan="3" class="bg-[var(--brand-highlight)] border border-[var(--brand-accent)] px-2 py-1.5">2</th>
+              <th rowspan="2" class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-2.5 min-w-[105px]">AWAL<br/>SHIFT 3</th>
+              <th colspan="3" class="bg-[var(--brand-highlight)] border border-[var(--brand-accent)] px-2 py-1.5">3</th>
+              <th rowspan="2" class="bg-[var(--brand-mid)] border border-[var(--brand-dark)] px-2 py-2.5 min-w-[105px]">AKHIR<br/>SHIFT 3</th>
+            </tr>
+            <tr class="text-[11px] font-bold">
+              <th class="bg-[#e6eef8] text-[var(--brand-primary)] border border-[#dce3ec] px-2 py-1.5 min-w-[72px]">Masuk</th>
+              <th class="bg-[#e6eef8] text-[var(--brand-primary)] border border-[#dce3ec] px-2 py-1.5 min-w-[120px]">Pakai</th>
+              <th class="bg-[#e6eef8] text-rose-600 border border-[#dce3ec] px-2 py-1.5 min-w-[72px]">Rejek</th>
+              <th class="bg-[#e6eef8] text-[var(--brand-primary)] border border-[#dce3ec] px-2 py-1.5 min-w-[72px]">Masuk</th>
+              <th class="bg-[#e6eef8] text-[var(--brand-primary)] border border-[#dce3ec] px-2 py-1.5 min-w-[120px]">Pakai</th>
+              <th class="bg-[#e6eef8] text-rose-600 border border-[#dce3ec] px-2 py-1.5 min-w-[72px]">Rejek</th>
+              <th class="bg-[#e6eef8] text-[var(--brand-primary)] border border-[#dce3ec] px-2 py-1.5 min-w-[72px]">Masuk</th>
+              <th class="bg-[#e6eef8] text-[var(--brand-primary)] border border-[#dce3ec] px-2 py-1.5 min-w-[120px]">Pakai</th>
+              <th class="bg-[#e6eef8] text-rose-600 border border-[#dce3ec] px-2 py-1.5 min-w-[72px]">Rejek</th>
+            </tr>
+          </thead>
+          <tbody id="stockTableBody" class="text-xs sm:text-[13px]"></tbody>
+        </table>
+      </div>
+
+      <!-- B. Tabel Tab 4: Stock Roll -->
+      <div id="rollTableWrapper" class="hidden table-scroll overflow-x-auto w-full relative flex-1">
+        <table id="rollTable" class="w-full border-collapse text-center min-w-[1380px]">
+          <thead>
+            <tr class="text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider">
+              <th class="sticky-roll-no bg-[var(--brand-mid)] border border-[var(--brand-dark)] px-2 py-3 w-[44px] min-w-[44px]">No</th>
+              <th class="sticky-roll-inv bg-[var(--brand-mid)] border border-[var(--brand-dark)] px-2 py-3 w-[180px] min-w-[180px]">Inventory</th>
+              <th class="sticky-roll-item bg-[var(--brand-mid)] border border-[var(--brand-dark)] px-2 py-3 w-[110px] min-w-[110px]">Item</th>
+              <th class="sticky-roll-gramasi bg-[var(--brand-mid)] border border-[var(--brand-dark)] px-2 py-3 w-[140px] min-w-[140px]">Gramasi</th>
+              <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[76px]">Line 6</th>
+              <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[76px]">Line 7</th>
+              <th class="bg-[var(--brand-highlight)] border border-[var(--brand-accent)] px-2 py-3 min-w-[76px]">Masuk</th>
+              <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[76px]">Line 6</th>
+              <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[76px]">Line 7</th>
+              <th class="bg-[var(--brand-highlight)] border border-[var(--brand-accent)] px-2 py-3 min-w-[76px]">Masuk</th>
+              <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[76px]">Line 6</th>
+              <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[76px]">Line 7</th>
+              <th class="bg-[var(--brand-highlight)] border border-[var(--brand-accent)] px-2 py-3 min-w-[76px]">Masuk</th>
+              <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[76px]">Line 6</th>
+              <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[76px]">Line 7</th>
+              <th class="no-print bg-[var(--brand-dark)] border border-[var(--brand-dark)] px-2 py-3 w-[74px] min-w-[74px]">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="rollTableBody" class="text-xs sm:text-[13px]"></tbody>
+        </table>
+      </div>
+
+      <!-- C. Tabel Tab 5: Stock Sticker -->
+      <div id="stickerTableWrapper" class="hidden table-scroll overflow-x-auto w-full relative flex-1">
+        <table id="stickerTable" class="w-full border-collapse text-center min-w-[1440px]">
+          <thead>
+            <tr class="text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider">
+              <th class="sticky-stk-no bg-[var(--brand-mid)] border border-[var(--brand-dark)] px-2 py-3 w-[44px] min-w-[44px]">No</th>
+              <th class="sticky-stk-inv bg-[var(--brand-mid)] border border-[var(--brand-dark)] px-2 py-3 w-[180px] min-w-[180px]">Inventory</th>
+              <th class="sticky-stk-item bg-[var(--brand-mid)] border border-[var(--brand-dark)] px-2 py-3 w-[180px] min-w-[180px]">Item</th>
+              <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[96px]">Awal<br/>Shift 1</th>
+              <th class="bg-[var(--brand-highlight)] border border-[var(--brand-accent)] px-2 py-3 min-w-[74px]">Masuk</th>
+              <th class="bg-[var(--brand-highlight)] border border-[var(--brand-accent)] px-2 py-3 min-w-[74px]">Pakai</th>
+              <th class="bg-[var(--brand-highlight)] border border-[var(--brand-accent)] px-2 py-3 min-w-[74px]">Rijek</th>
+              <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[96px]">Awal<br/>Shift 2</th>
+              <th class="bg-[var(--brand-highlight)] border border-[var(--brand-accent)] px-2 py-3 min-w-[74px]">Masuk</th>
+              <th class="bg-[var(--brand-highlight)] border border-[var(--brand-accent)] px-2 py-3 min-w-[74px]">Pakai</th>
+              <th class="bg-[var(--brand-highlight)] border border-[var(--brand-accent)] px-2 py-3 min-w-[74px]">Rijek</th>
+              <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[96px]">Awal<br/>Shift 3</th>
+              <th class="bg-[var(--brand-highlight)] border border-[var(--brand-accent)] px-2 py-3 min-w-[74px]">Masuk</th>
+              <th class="bg-[var(--brand-highlight)] border border-[var(--brand-accent)] px-2 py-3 min-w-[74px]">Pakai</th>
+              <th class="bg-[var(--brand-highlight)] border border-[var(--brand-accent)] px-2 py-3 min-w-[74px]">Rijek</th>
+              <th class="bg-[var(--brand-mid)] border border-[var(--brand-dark)] px-2 py-3 min-w-[96px]">Akhir<br/>Shift 3</th>
+              <th class="no-print bg-[var(--brand-dark)] border border-[var(--brand-dark)] px-2 py-3 w-[74px] min-w-[74px]">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="stickerTableBody" class="text-xs sm:text-[13px]"></tbody>
+        </table>
+      </div>
+
+      <!-- D. Tabel Tab 6: Rumus Roll -->
+      <div id="rumusRollTableWrapper" class="hidden table-scroll overflow-x-auto w-full relative flex-1">
+        <table id="rumusRollTable" class="w-full border-collapse text-center min-w-[960px]">
+          <thead>
+            <tr class="text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider">
+              <th class="sticky-rr-no bg-[var(--brand-mid)] border border-[var(--brand-dark)] px-2 py-3 w-[44px] min-w-[44px]">No</th>
+              <th class="sticky-rr-inv bg-[var(--brand-mid)] border border-[var(--brand-dark)] px-2 py-3 w-[180px] min-w-[180px]">Inventory</th>
+              <th class="sticky-rr-item bg-[var(--brand-mid)] border border-[var(--brand-dark)] px-2 py-3 w-[190px] min-w-[190px]">Item</th>
+              <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[110px]">Panjang (cm)</th>
+              <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[100px]">Eye Mark</th>
+              <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[105px]">Gramasi (g)</th>
+              <th class="bg-[var(--brand-mid)] border border-[var(--brand-dark)] px-2 py-3 min-w-[120px]">Jumlah PP (pcs)</th>
+              <th class="bg-[var(--brand-mid)] border border-[var(--brand-dark)] px-2 py-3 min-w-[115px]">Produk (kg)</th>
+              <th class="no-print bg-[var(--brand-dark)] border border-[var(--brand-dark)] px-2 py-3 w-[74px] min-w-[74px]">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="rumusRollTableBody" class="text-xs sm:text-[13px]"></tbody>
+        </table>
+      </div>
+
+      <!-- E. Tabel Tab 7: Stock Opname -->
+      <div id="opnameTableWrapper" class="hidden table-scroll overflow-x-auto w-full relative flex-1">
+        <table id="opnameTable" class="w-full border-collapse text-center min-w-[1160px]">
+          <thead>
+            <tr class="text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider">
+              <th class="sticky-so-no bg-[var(--brand-mid)] border border-[var(--brand-dark)] px-2 py-3 w-[44px] min-w-[44px]">No</th>
+              <th class="sticky-so-produk bg-[var(--brand-mid)] border border-[var(--brand-dark)] px-2 py-3 w-[180px] min-w-[180px]">Produk</th>
+              <th class="sticky-so-inv bg-[var(--brand-mid)] border border-[var(--brand-dark)] px-2 py-3 w-[110px] min-w-[110px]">Inventory</th>
+              <th class="sticky-so-item bg-[var(--brand-mid)] border border-[var(--brand-dark)] px-2 py-3 w-[140px] min-w-[140px]">Item</th>
+              <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[72px]">1</th>
+              <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[72px]">2</th>
+              <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[72px]">3</th>
+              <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[72px]">4</th>
+              <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[72px]">5</th>
+              <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[72px]">6</th>
+              <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[72px]">7</th>
+              <th class="bg-[var(--brand-mid)] border border-[var(--brand-dark)] px-2 py-3 min-w-[96px]">Total</th>
+              <th class="no-print bg-[var(--brand-dark)] border border-[var(--brand-dark)] px-2 py-3 w-[74px] min-w-[74px]">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="opnameTableBody" class="text-xs sm:text-[13px]"></tbody>
+        </table>
+      </div>
+
+      <!-- F. Tabel Tab 7: Total SO -->
+      <div id="totalSoTableWrapper" class="hidden table-scroll overflow-x-auto w-full relative flex-1">
+        <table id="totalSoTable" class="w-full border-collapse text-center min-w-[680px]">
+          <thead>
+            <tr class="text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider">
+              <th class="sticky-so-no bg-[var(--brand-mid)] border border-[var(--brand-dark)] px-2 py-3 w-[44px] min-w-[44px]">No</th>
+              <th class="sticky-so-produk bg-[var(--brand-mid)] border border-[var(--brand-dark)] px-3 py-3 w-[180px] min-w-[180px]">Produk</th>
+              <th class="sticky-so-inv bg-[var(--brand-mid)] border border-[var(--brand-dark)] px-3 py-3 w-[110px] min-w-[110px]">Inventory</th>
+              <th class="sticky-so-item bg-[var(--brand-mid)] border border-[var(--brand-dark)] px-3 py-3 w-[140px] min-w-[140px]">Item</th>
+              <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-3 py-3 min-w-[140px]">Stock Total</th>
+            </tr>
+          </thead>
+          <tbody id="totalSoTableBody" class="text-xs sm:text-[13px]"></tbody>
+        </table>
+      </div>
+
+      <!-- G. Tabel Tab 8: Planing -->
+      <div id="planingTableWrapper" class="hidden w-full relative flex-1">
+        <div class="no-print bg-[var(--bg-subtle)] border-b border-[#dce3ec] px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-extrabold text-[var(--brand-primary)] mr-1">Filter Status:</span>
+            <button type="button" data-pl-filter="all" class="pl-filter-btn px-3 py-1 rounded-xl text-xs font-bold transition cursor-pointer border">Semua (<span id="plCountAll">0</span>)</button>
+            <button type="button" data-pl-filter="active" class="pl-filter-btn px-3 py-1 rounded-xl text-xs font-bold transition cursor-pointer border">Aktif (<span id="plCountActive">0</span>)</button>
+            <button type="button" data-pl-filter="done" class="pl-filter-btn px-3 py-1 rounded-xl text-xs font-bold transition cursor-pointer border">Selesai (<span id="plCountDone">0</span>)</button>
+          </div>
+          <span class="text-[11px] text-[var(--brand-accent)] font-medium">Klik <strong>✓ Selesai</strong> untuk memindahkan produk ke <strong>Daftar Produk Selesai</strong></span>
+        </div>
+
+        <div id="planingActiveSection" class="table-scroll overflow-x-auto w-full relative">
+          <table id="planingTable" class="w-full border-collapse text-center min-w-[2430px]">
+            <thead>
+              <tr class="text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider">
+                <th class="sticky-pl-no bg-[var(--brand-mid)] border border-[var(--brand-dark)] px-2 py-3 w-[44px] min-w-[44px]">No</th>
+                <th class="sticky-pl-npn bg-[var(--brand-mid)] border border-[var(--brand-dark)] px-2 py-3 w-[180px] min-w-[180px]">NPN</th>
+                <th class="sticky-pl-psdd bg-[var(--brand-mid)] border border-[var(--brand-dark)] px-2 py-3 w-[110px] min-w-[110px]">No.PSDD</th>
+                <th class="sticky-pl-item bg-[var(--brand-mid)] border border-[var(--brand-dark)] px-2 py-3 w-[180px] min-w-[180px]">ITEM</th>
+                <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[92px]">DOM/OF</th>
+                <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[82px]">Box</th>
+                <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[90px]">Kg</th>
+                <th class="bg-[var(--brand-highlight)] border border-[var(--brand-accent)] px-2 py-3 min-w-[130px]">PP</th>
+                <th class="bg-[var(--brand-mid)] border border-[var(--brand-dark)] px-2 py-3 min-w-[100px]">T.PP</th>
+                <th class="bg-[var(--brand-highlight)] border border-[var(--brand-accent)] px-2 py-3 min-w-[130px]">VB</th>
+                <th class="bg-[var(--brand-mid)] border border-[var(--brand-dark)] px-2 py-3 min-w-[100px]">T.VB</th>
+                <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[86px]">M.bag</th>
+                <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[86px]">Partisi</th>
+                <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[90px]">T.Partisi</th>
+                <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[90px]">Sticker 1</th>
+                <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[92px]">T.Sticker 1</th>
+                <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[90px]">Sticker 2</th>
+                <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[92px]">T.Sticker 2</th>
+                <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[90px]">Sticker 3</th>
+                <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[92px]">T.Sticker 3</th>
+                <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[86px]">Blister</th>
+                <th class="bg-[var(--brand-accent)] border border-[var(--brand-primary)] px-2 py-3 min-w-[86px]">Srink</th>
+                <th class="no-print bg-[var(--brand-dark)] border border-[var(--brand-dark)] px-2 py-3 w-[156px] min-w-[156px]">Status / Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="planingTableBody" class="text-xs sm:text-[13px]"></tbody>
+          </table>
+        </div>
+
+        <div id="planingDoneSection" class="border-t-2 border-[#b7e1c7] bg-[#e6f4ec]/50">
+          <div class="px-4 sm:px-6 py-2.5 bg-gradient-to-r from-emerald-50 via-[var(--bg-subtle)] to-emerald-50 border-b border-[#b7e1c7] flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#2e9e5b] text-white text-xs font-extrabold">✓</span>
+              <h3 class="text-xs sm:text-sm font-extrabold text-[#1d6b3c]">Daftar Produk Selesai (<span id="planingDoneBadge">0</span>)</h3>
+            </div>
+          </div>
+          <div class="table-scroll overflow-x-auto w-full relative">
+            <table id="planingDoneTable" class="w-full border-collapse text-center min-w-[1200px]">
+              <thead>
+                <tr class="bg-[#248249] text-white text-[11px] font-bold uppercase tracking-wider">
+                  <th class="border border-[#1d6b3c] px-2 py-2.5 w-[44px]">No</th>
+                  <th class="border border-[#1d6b3c] px-2 py-2.5 w-[110px]">NPN</th>
+                  <th class="border border-[#1d6b3c] px-2 py-2.5 w-[120px]">No.PSDD</th>
+                  <th class="border border-[#1d6b3c] px-2 py-2.5 w-[190px]">ITEM</th>
+                  <th class="border border-[#1d6b3c] px-2 py-2.5 w-[86px]">DOM/OF</th>
+                  <th class="border border-[#1d6b3c] px-2 py-2.5 w-[76px]">Box</th>
+                  <th class="border border-[#1d6b3c] px-2 py-2.5 w-[82px]">Kg</th>
+                  <th class="border border-[#1d6b3c] px-2 py-2.5 w-[120px]">PP</th>
+                  <th class="border border-[#1d6b3c] px-2 py-2.5 w-[84px]">T.PP</th>
+                  <th class="border border-[#1d6b3c] px-2 py-2.5 w-[120px]">VB</th>
+                  <th class="border border-[#1d6b3c] px-2 py-2.5 w-[84px]">T.VB</th>
+                  <th class="border border-[#1d6b3c] px-2 py-2.5 w-[90px]">Status</th>
+                  <th class="no-print border border-[#1d6b3c] px-2 py-2.5 w-[176px]">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="planingDoneTableBody" class="text-xs sm:text-[13px]"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <footer class="bg-[var(--bg-subtle)] border-t border-[#dce3ec] px-4 sm:px-6 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#64748b]">
+        <div id="tableSummary" class="font-semibold text-[var(--brand-primary)]">Memuat data...</div>
+        <div>Kolom kiri dibekukan solid saat <strong>Bekukan Panel</strong> aktif</div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- MODAL TAMBAH / EDIT PRODUK -->
+  <div id="productModal" class="hidden fixed inset-0 z-[9995] bg-slate-950/60 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-[#dce3ec] w-full max-w-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="text-white px-5 py-3.5 flex items-center justify-between" style="background: linear-gradient(90deg, #091e3a, #1e3a8a);">
+        <div>
+          <h2 id="modalTitle" class="text-base sm:text-lg font-bold">Tambah Produk</h2>
+          <p class="text-[11px] sm:text-xs text-blue-200">Blok 3 baris item dengan penomoran NO otomatis</p>
+        </div>
+        <button type="button" id="btnCloseModal" class="w-8 h-8 rounded-lg hover:bg-white/20 flex items-center justify-center transition cursor-pointer">✕</button>
+      </div>
+      <form id="productForm" class="p-4 sm:p-5 overflow-y-auto space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[var(--bg-subtle)] p-3.5 rounded-xl border border-[#dce3ec]">
+          <div>
+            <label for="inputNamaProduk" class="block text-xs font-bold text-[var(--brand-primary)] mb-1">Nama Produk <span class="text-rose-500">*</span></label>
+            <input type="text" id="inputNamaProduk" required placeholder="Contoh: Pizza 72 gr" class="w-full px-3 py-2 rounded-lg border border-[#cbd5e1] bg-white text-sm outline-none" />
+          </div>
+          <div>
+            <label for="inputKodeProduk" class="block text-xs font-bold text-[var(--brand-primary)] mb-1">Kode Produk <span class="text-rose-500">*</span></label>
+            <input type="text" id="inputKodeProduk" required placeholder="Contoh: 1365 ADM" class="w-full px-3 py-2 rounded-lg border border-[#cbd5e1] bg-white text-sm outline-none" />
+          </div>
+          <label class="sm:col-span-2 inline-flex items-center gap-2 bg-white px-3 py-2 rounded-lg border border-[#dce3ec] cursor-pointer select-none w-fit">
+            <input type="checkbox" id="inputSelesai" class="w-4 h-4 accent-[var(--brand-accent)] rounded" />
+            <span class="text-xs font-bold text-[#1e293b]">Selesai</span>
+          </label>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-[#dce3ec]">
+          <table class="w-full text-xs text-center border-collapse">
+            <thead>
+              <tr class="bg-[var(--brand-accent)] text-white font-bold">
+                <th class="px-2.5 py-2 border-r border-blue-300/40">Item</th>
+                <th class="px-2.5 py-2 border-r border-blue-300/40">No Inventory</th>
+                <th class="px-2.5 py-2 border-r border-blue-300/40">Awal Shift 1</th>
+                <th class="px-2.5 py-2">Pengali</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#dce3ec]">
+              <tr class="bg-white">
+                <td class="px-2.5 py-2 font-extrabold text-[#1e293b] border-r border-[#dce3ec]">BOX</td>
+                <td class="px-2 py-2 border-r border-[#dce3ec]"><input type="text" id="mInv0" placeholder="V216..." class="w-full px-2 py-1.5 rounded-lg border border-[#dce3ec] text-center font-mono text-xs outline-none" /></td>
+                <td class="px-2 py-2 border-r border-[#dce3ec]"><input type="text" id="mAwal0" placeholder="39 (48)" class="w-full px-2 py-1.5 rounded-lg border border-[#dce3ec] text-center text-xs outline-none" /></td>
+                <td class="px-2 py-2 text-[#94a3b8] font-medium">Manual</td>
+              </tr>
+              <tr class="bg-[var(--bg-subtle)]">
+                <td class="px-2 py-2 border-r border-[#dce3ec]">
+                  <select id="mItem1" class="w-full px-2 py-1.5 rounded-lg border border-[#cbd5e1] bg-white text-xs font-bold text-[var(--brand-primary)] outline-none">
+                    <option value="-">-</option><option value="DISP">DISP</option><option value="Disp">Disp</option><option value="Header">Header</option><option value="label">label</option><option value="Tube">Tube</option><option value="bag">bag</option><option value="Toples">Toples</option>
+                  </select>
+                </td>
+                <td class="px-2 py-2 border-r border-[#dce3ec]"><input type="text" id="mInv1" placeholder="V215 091 190" class="w-full px-2 py-1.5 rounded-lg border border-[#dce3ec] text-center font-mono text-xs outline-none" /></td>
+                <td class="px-2 py-2 border-r border-[#dce3ec]"><input type="text" id="mAwal1" placeholder="63" class="w-full px-2 py-1.5 rounded-lg border border-[#dce3ec] text-center text-xs outline-none" /></td>
+                <td class="px-2 py-2"><select id="mMult1" class="w-full px-2 py-1.5 rounded-lg border border-[#cbd5e1] bg-[#e6eef8] text-xs font-bold text-[var(--brand-primary)] outline-none"></select></td>
+              </tr>
+              <tr class="bg-white">
+                <td class="px-2 py-2 border-r border-[#dce3ec]">
+                  <select id="mItem2" class="w-full px-2 py-1.5 rounded-lg border border-[#cbd5e1] bg-white text-xs font-bold text-[var(--brand-primary)] outline-none">
+                    <option value="-">-</option><option value="Fold">Fold</option><option value="fold">fold</option><option value="label">label</option><option value="bag">bag</option><option value="toples">toples</option><option value="sticker">sticker</option>
+                  </select>
+                </td>
+                <td class="px-2 py-2 border-r border-[#dce3ec]"><input type="text" id="mInv2" placeholder="-" class="w-full px-2 py-1.5 rounded-lg border border-[#dce3ec] text-center font-mono text-xs outline-none" /></td>
+                <td class="px-2 py-2 border-r border-[#dce3ec]"><input type="text" id="mAwal2" placeholder="-" class="w-full px-2 py-1.5 rounded-lg border border-[#dce3ec] text-center text-xs outline-none" /></td>
+                <td class="px-2 py-2"><select id="mMult2" class="w-full px-2 py-1.5 rounded-lg border border-[#cbd5e1] bg-[#e6eef8] text-xs font-bold text-[var(--brand-primary)] outline-none"></select></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-[#dce3ec]">
+          <button type="button" id="btnCancelModal" class="px-4 py-2 rounded-xl border border-[#dce3ec] bg-white hover:bg-[#f4f7fa] text-[#1e293b] text-xs sm:text-sm font-bold cursor-pointer">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[var(--brand-accent)] hover:bg-[var(--brand-primary)] text-white text-xs sm:text-sm font-bold cursor-pointer shadow-sm">Simpan Produk</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL RENAME -->
+  <div id="renameModal" class="hidden fixed inset-0 z-[9995] bg-slate-950/60 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-[#dce3ec] w-full max-w-sm overflow-hidden">
+      <div class="bg-[var(--brand-accent)] text-white px-4 py-3 font-bold text-sm flex items-center justify-between">
+        <span id="renameModalTitle">Ganti Nama Tab 3</span>
+        <button type="button" id="btnCloseRename" class="hover:bg-white/20 rounded-lg p-1 cursor-pointer">✕</button>
+      </div>
+      <div class="p-4 space-y-3">
+        <div>
+          <label for="inputRename" id="renameModalLabel" class="block text-xs font-bold text-[var(--brand-primary)] mb-1">Nama Baru</label>
+          <input type="text" id="inputRename" maxlength="32" placeholder="Masukkan nama baru..." class="w-full px-3 py-2 rounded-xl border border-[#cbd5e1] text-sm outline-none" />
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" id="btnCancelRename" class="px-3 py-1.5 rounded-xl border border-[#dce3ec] text-xs font-bold text-[#64748b] cursor-pointer">Batal</button>
+          <button type="button" id="btnSaveRename" class="px-3.5 py-1.5 rounded-xl bg-[var(--brand-accent)] text-white text-xs font-bold cursor-pointer">Simpan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-[9995] bg-slate-950/60 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-[#dce3ec] w-full max-w-sm overflow-hidden">
+      <div class="bg-[var(--brand-primary)] text-white px-4 py-3 font-bold text-sm" id="confirmTitle">Konfirmasi</div>
+      <div class="p-4 space-y-4">
+        <p id="confirmMessage" class="text-sm text-[#1e293b] leading-relaxed"></p>
+        <div class="flex justify-end gap-2">
+          <button type="button" id="btnConfirmCancel" class="px-3.5 py-1.5 rounded-xl border border-[#dce3ec] text-xs font-bold text-[#64748b] cursor-pointer">Batal</button>
+          <button type="button" id="btnConfirmOk" class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">Ya, Lanjutkan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERLAY LOGIN -->
+  <div id="loginOverlay" class="fixed inset-0 z-[9999] flex items-center justify-center p-4"
+    style="background: linear-gradient(135deg, #051124 0%, #091e3a 45%, #1e3a8a 100%);">
+    <div class="bg-white rounded-2xl shadow-2xl border border-[#dce3ec] w-full max-w-sm overflow-hidden">
+      <div class="bg-[var(--bg-subtle)] px-6 py-5 border-b border-[#dce3ec] text-center">
+        <div class="w-14 h-14 mx-auto rounded-2xl text-white flex items-center justify-center shadow-md mb-3"
+          style="background: linear-gradient(135deg, #091e3a, #1e3a8a);">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-[#90E0EF]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+        <h2 class="text-lg font-extrabold text-[var(--brand-primary)] leading-tight">STOCK MATERIAL PACKING</h2>
+        <p class="text-xs text-[#64748b] mt-1">Silakan masuk dengan akun Anda</p>
+      </div>
+      <form id="loginForm" class="p-6 space-y-4">
+        <div>
+          <label for="loginUsername" class="block text-xs font-bold text-[var(--brand-primary)] mb-1">Username</label>
+          <input type="text" id="loginUsername" required autocomplete="username" placeholder="Masukkan username..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd5e1] bg-[var(--bg-subtle)]/50 focus:bg-white focus:border-[var(--brand-accent)] focus:ring-2 focus:ring-blue-200 text-sm outline-none transition" />
+        </div>
+        <div>
+          <label for="loginPassword" class="block text-xs font-bold text-[var(--brand-primary)] mb-1">Password</label>
+          <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Masukkan password..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-[#cbd5e1] bg-[var(--bg-subtle)]/50 focus:bg-white focus:border-[var(--brand-accent)] focus:ring-2 focus:ring-blue-200 text-sm outline-none transition" />
+        </div>
+        <div id="loginError" class="hidden px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 text-xs font-bold text-center"></div>
+        <button type="submit" class="w-full py-2.5 rounded-xl text-white text-sm font-extrabold shadow-md transition cursor-pointer"
+          style="background: linear-gradient(135deg, #091e3a, #1e3a8a);">
+          Masuk ke Aplikasi
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- OVERLAY ANIMASI LOADING 2 DETIK -->
+  <div id="loadingOverlay"
+    class="hidden fixed inset-0 z-[10000] items-center justify-center p-4 transition-opacity duration-500"
+    style="background: linear-gradient(135deg, rgba(5, 17, 36, 0.96), rgba(9, 30, 58, 0.95), rgba(30, 58, 138, 0.92)); backdrop-filter: blur(8px);">
+    <div class="flex flex-col items-center text-center gap-4">
+      <div class="relative w-16 h-16 flex items-center justify-center">
+        <div class="w-16 h-16 rounded-full border-4 border-sky-400/20 border-t-[#38bdf8] border-r-[#90E0EF]"
+          style="animation: smpSpin 0.85s linear infinite;"></div>
+        <div class="absolute w-9 h-9 rounded-full border-2 border-white/15 border-b-white/90"
+          style="animation: smpSpinReverse 1.2s linear infinite;"></div>
+      </div>
+      <div class="space-y-1.5">
+        <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-[#90E0EF]">Login Berhasil</p>
+        <h2 id="loadingWelcomeText" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Welcome, Admin</h2>
+        <p id="loadingSubText" class="text-xs sm:text-sm text-blue-200/90 font-medium">Memuat halaman Stock Material Packing...</p>
+      </div>
+      <div class="w-48 h-1.5 rounded-full bg-white/15 overflow-hidden mt-1">
+        <div id="loadingProgressBar" class="h-full rounded-full bg-gradient-to-r from-[#38bdf8] via-[#90E0EF] to-white" style="width: 0%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERLAY ANIMASI LOGOUT 3 DETIK -->
+  <div id="logoutOverlay"
+    class="hidden fixed inset-0 z-[10000] items-center justify-center p-4 transition-opacity duration-500"
+    style="background: linear-gradient(135deg, rgba(5, 17, 36, 0.96), rgba(9, 30, 58, 0.95), rgba(30, 58, 138, 0.92)); backdrop-filter: blur(8px);">
+    <div class="flex flex-col items-center text-center gap-4 max-w-md">
+      <div class="relative w-16 h-16 flex items-center justify-center">
+        <div class="w-16 h-16 rounded-full border-4 border-sky-400/20 border-t-[#90E0EF] border-r-[#38bdf8]"
+          style="animation: smpSpin 0.95s linear infinite;"></div>
+        <div class="absolute w-9 h-9 rounded-full border-2 border-white/15 border-b-white/90"
+          style="animation: smpSpinReverse 1.35s linear infinite;"></div>
+      </div>
+      <div class="space-y-1.5">
+        <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-[#90E0EF]">Sesi Diakhiri</p>
+        <h2 id="logoutFarewellText" class="logout-aesthetic-title text-3xl sm:text-4xl text-white leading-snug">Thank you Admin</h2>
+        <p id="logoutSubText" class="text-xs sm:text-sm text-blue-200/95 font-medium italic">If u need me, i'm always here for you</p>
+      </div>
+      <div class="w-52 h-1.5 rounded-full bg-white/15 overflow-hidden mt-1">
+        <div id="logoutProgressBar" class="h-full rounded-full bg-gradient-to-r from-[#90E0EF] via-[#38bdf8] to-white" style="width: 0%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KELOLA AKUN -->
+  <div id="usersModal" class="hidden fixed inset-0 z-[9995] bg-slate-950/60 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-[#dce3ec] w-full max-w-xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="text-white px-5 py-3.5 flex items-center justify-between" style="background: linear-gradient(90deg, #091e3a, #1e3a8a);">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">Kelola Akun Pengguna</h2>
+          <p class="text-[11px] sm:text-xs text-blue-200">Buat &amp; hapus akun Admin atau User (Lihat Saja)</p>
+        </div>
+        <button type="button" id="btnCloseUsersModal" class="w-8 h-8 rounded-lg hover:bg-white/20 flex items-center justify-center transition cursor-pointer">✕</button>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4">
+        <form id="addUserForm" class="bg-[var(--bg-subtle)] p-3.5 rounded-xl border border-[#dce3ec] space-y-3">
+          <h3 class="text-xs font-extrabold text-[var(--brand-primary)] uppercase tracking-wider">Tambah Akun Baru</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label for="newUsername" class="block text-[11px] font-bold text-[var(--brand-primary)] mb-1">Username</label>
+              <input type="text" id="newUsername" required placeholder="cth: budi" class="w-full px-3 py-1.5 rounded-lg border border-[#cbd5e1] bg-white text-xs outline-none" />
+            </div>
+            <div>
+              <label for="newPassword" class="block text-[11px] font-bold text-[var(--brand-primary)] mb-1">Password</label>
+              <input type="text" id="newPassword" required placeholder="min. 4 karakter" class="w-full px-3 py-1.5 rounded-lg border border-[#cbd5e1] bg-white text-xs outline-none" />
+            </div>
+            <div>
+              <label for="newRole" class="block text-[11px] font-bold text-[var(--brand-primary)] mb-1">Hak Akses</label>
+              <select id="newRole" class="w-full px-3 py-1.5 rounded-lg border border-[#cbd5e1] bg-white text-xs font-bold text-[var(--brand-primary)] outline-none">
+                <option value="user">User (Lihat Saja)</option>
+                <option value="admin">Admin (Akses Penuh)</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button type="submit" class="px-4 py-1.5 rounded-xl bg-[var(--brand-accent)] hover:bg-[var(--brand-primary)] text-white text-xs font-bold cursor-pointer">+ Tambah Akun</button>
+          </div>
+        </form>
+        <div class="rounded-xl border border-[#dce3ec] overflow-x-auto">
+          <table class="w-full text-xs text-center border-collapse min-w-[420px]">
+            <thead>
+              <tr class="bg-[var(--brand-primary)] text-white font-bold">
+                <th class="px-3 py-2 border-r border-blue-300/30">No</th>
+                <th class="px-3 py-2 border-r border-blue-300/30 text-left">Username</th>
+                <th class="px-3 py-2 border-r border-blue-300/30">Password</th>
+                <th class="px-3 py-2 border-r border-blue-300/30">Hak Akses</th>
+                <th class="px-3 py-2">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody" class="divide-y divide-[#dce3ec]"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="no-print fixed bottom-4 right-4 z-[10001] flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    const ROW2_ITEMS = ['-', 'DISP', 'Disp', 'Header', 'label', 'Tube', 'bag', 'Toples'];
+    const ROW3_ITEMS = ['-', 'Fold', 'fold', 'label', 'bag', 'toples', 'sticker'];
+    const MULTIPLIERS = Array.from({ length: 21 }, (_, i) => i);
+
+    const FREEZE_STORAGE_KEY = 'smp8_freeze_panes_v1';
+    const SIDEBAR_COLLAPSED_KEY = 'smp8_sidebar_collapsed_v1';
+    const TAB3_NAME_STORAGE_KEY = 'smp8_tab3_custom_name_v1';
+    const ACTIVE_TAB_STORAGE_KEY = 'smp8_active_tab_v1';
+    const ACTIVE_DATE_STORAGE_KEY = 'smp8_active_date_v1';
+    const ACTIVE_OPNAME_SUBTAB_STORAGE_KEY = 'smp8_active_opname_subtab_v1';
+    const TOTAL_SO_META_STORAGE_KEY = 'smp8_opname_total_so_meta_v1';
+    const PLANING_SUBTABS_KEY = 'smp8_planing_subtabs_v1';
+    const ACTIVE_PLANING_SUBTAB_KEY = 'smp8_active_planing_subtab_v1';
+    const PLANING_DATA_PREFIX = 'smp8_planing_data_';
+    const USERS_STORAGE_KEY = 'smp8_users_v1';
+    const SESSION_STORAGE_KEY = 'smp8_session_v1';
+    const DEFAULT_ISO_DATE = '2026-12-21';
+
+    const DEFAULT_USERS = [
+      { username: 'admin', password: 'admin123', role: 'admin' },
+      { username: 'user', password: 'user123', role: 'user' }
+    ];
+
+    const OPNAME_AREA_SUBTABS = [
+      { id: 'line6_atas', label: 'Line 6 Atas', area: 'Opname', line: 'Line 6 Atas', storageKey: 'smp8_opname_line6_atas_v1' },
+      { id: 'line6_bawah', label: 'Line 6 Bawah', area: 'Opname', line: 'Line 6 Bawah', storageKey: 'smp8_opname_line6_bawah_v1' },
+      { id: 'line7_atas', label: 'Line 7 Atas', area: 'Opname', line: 'Line 7 Atas', storageKey: 'smp8_opname_line7_atas_v1' },
+      { id: 'line7_bawah', label: 'Line 7 Bawah', area: 'Opname', line: 'Line 7 Bawah', storageKey: 'smp8_opname_line7_bawah_v1' },
+      { id: 'ruang_antara', label: 'Ruang Antara', area: 'Opname', line: 'Ruang Antara', storageKey: 'smp8_opname_ruang_antara_v1' },
+      { id: 'stamping', label: 'Stamping', area: 'Opname', line: 'Stamping', storageKey: 'smp8_opname_stamping_v1' }
+    ];
+    const OPNAME_SUBTABS = [
+      ...OPNAME_AREA_SUBTABS,
+      { id: 'total_so', label: 'Total SO', area: 'Rekap SO', line: 'Semua Area (6 Line)', storageKey: TOTAL_SO_META_STORAGE_KEY, isSummary: true }
+    ];
+    const DEFAULT_PLANING_SUBTABS = [
+      { id: 'planing_1', name: 'Planing 1' },
+      { id: 'planing_2', name: 'Planing 2' }
+    ];
+
+    const PLANING_REQUIRED_HEADERS = [
+      'NPN', 'No.PSDD', 'ITEM', 'DOM/OF', 'Box', 'Kg',
+      'PP', 'VB', 'M.bag', 'Partisi', 'T.Partisi',
+      'Sticker 1', 'T.Sticker 1', 'Sticker 2', 'T.Sticker 2',
+      'Sticker 3', 'T.Sticker 3', 'Blister', 'Srink'
+    ];
+    const PLANING_HEADER_TO_KEY = {
+      'NPN': 'npn', 'No.PSDD': 'noPsdd', 'ITEM': 'item', 'DOM/OF': 'domOf',
+      'Box': 'box', 'Kg': 'kg', 'PP': 'pp', 'VB': 'vb', 'M.bag': 'mBag',
+      'Partisi': 'partisi', 'T.Partisi': 'tPartisi', 'Sticker 1': 'sticker1',
+      'T.Sticker 1': 'tSticker1', 'Sticker 2': 'sticker2', 'T.Sticker 2': 'tSticker2',
+      'Sticker 3': 'sticker3', 'T.Sticker 3': 'tSticker3', 'Blister': 'blister', 'Srink': 'srink'
+    };
+
+    function createSeedProducts() {
+      return [
+        {
+          id: 'prod-1', nama: 'Pizza 72 gr', kode: '1365 ADM', selesai: false,
+          rows: [
+            { item: 'BOX', noInv: '', awal1: '39 (48)', s1: { m: '', p: '', r: '' }, s2: { m: '', p: '', r: '' }, s3: { m: '', p: '', r: '' } },
+            { item: 'DISP', noInv: 'V215 091 190', awal1: '63', mult: { s1: 0, s2: 0, s3: 0 }, s1: { m: '', r: '' }, s2: { m: '', r: '' }, s3: { m: '', r: '' } },
+            { item: 'Fold', noInv: '', awal1: '', mult: { s1: 0, s2: 0, s3: 0 }, s1: { m: '', r: '' }, s2: { m: '', r: '' }, s3: { m: '', r: '' } }
+          ]
+        },
+        {
+          id: 'prod-2', nama: 'Pizza 88 gr', kode: '1058 AHP', selesai: false,
+          rows: [
+            { item: 'BOX', noInv: 'V216 091 118', awal1: '643 (48)', s1: { m: '', p: '', r: '' }, s2: { m: '', p: '', r: '' }, s3: { m: '', p: '', r: '' } },
+            { item: 'DISP', noInv: '', awal1: '', mult: { s1: 0, s2: 0, s3: 0 }, s1: { m: '', r: '' }, s2: { m: '', r: '' }, s3: { m: '', r: '' } },
+            { item: 'Fold', noInv: '', awal1: '', mult: { s1: 0, s2: 0, s3: 0 }, s1: { m: '', r: '' }, s2: { m: '', r: '' }, s3: { m: '', r: '' } }
+          ]
+        }
+      ];
+    }
+
+    const SEED_STOCKROLL = [
+      { id: 'roll-1', inventory: 'R215 091 001', item: 'Roll OPP Pizza 72 gr', gramasi: '72', c1_l6: '', c1_l7: '', c1_m: '', c2_l6: '', c2_l7: '', c2_m: '', c3_l6: '', c3_l7: '', c3_m: '', c4_l6: '', c4_l7: '' },
+      { id: 'roll-2', inventory: 'R215 091 002', item: 'Roll OPP Pizza 88 gr', gramasi: '88', c1_l6: '', c1_l7: '', c1_m: '', c2_l6: '', c2_l7: '', c2_m: '', c3_l6: '', c3_l7: '', c3_m: '', c4_l6: '', c4_l7: '' }
+    ];
+    const SEED_STOCKSTICKER = [
+      { id: 'stk-1', inventory: 'S215 091 001', item: 'Sticker Pizza 72 gr', awal1: '500', s1: { m: '', p: '', r: '' }, s2: { m: '', p: '', r: '' }, s3: { m: '', p: '', r: '' } },
+      { id: 'stk-2', inventory: 'S215 091 002', item: 'Sticker Pizza 88 gr', awal1: '350', s1: { m: '', p: '', r: '' }, s2: { m: '', p: '', r: '' }, s3: { m: '', p: '', r: '' } }
+    ];
+    const SEED_RUMUSROLL = [
+      { id: 'rr-1', inventory: 'R215 091 001', item: 'Roll OPP Pizza 72 gr', panjang: '12000', eyeMark: '15', gramasi: '72' },
+      { id: 'rr-2', inventory: 'R215 091 002', item: 'Roll OPP Pizza 88 gr', panjang: '15000', eyeMark: '20', gramasi: '88' }
+    ];
+    function createSeedOpnameRows(subLabel) {
+      return [
+        { id: `op-${subLabel}-1`, produk: 'Pizza 72 gr', inventory: 'V216 091 118', item: 'BOX', c1: '', c2: '', c3: '', c4: '', c5: '', c6: '', c7: '' },
+        { id: `op-${subLabel}-2`, produk: 'Pizza 88 gr', inventory: 'V215 091 190', item: 'DISP', c1: '', c2: '', c3: '', c4: '', c5: '', c6: '', c7: '' }
+      ];
+    }
+    function createSeedPlaningRows(subId) {
+      if (subId === 'planing_1') {
+        return [
+          { id: 'pl-1', npn: 'NPN-001', noPsdd: 'PSDD-101', item: 'Pizza 72 gr', domOf: 'DOM', box: '40', kg: '115.2', pp: 'R215 091 001', vb: 'R215 091 002', mBag: '', partisi: '', tPartisi: '', sticker1: '', tSticker1: '', sticker2: '', tSticker2: '', sticker3: '', tSticker3: '', blister: '', srink: '', selesai: false },
+          { id: 'pl-2', npn: 'NPN-002', noPsdd: 'PSDD-102', item: 'Pizza 88 gr', domOf: 'OF', box: '25', kg: '132', pp: 'R215 091 002', vb: 'R215 091 001', mBag: '', partisi: '', tPartisi: '', sticker1: '', tSticker1: '', sticker2: '', tSticker2: '', sticker3: '', tSticker3: '', blister: '', srink: '', selesai: false }
+        ];
+      }
+      return [{ id: `pl-${Date.now()}`, npn: '', noPsdd: '', item: '', domOf: '', box: '', kg: '', pp: '', vb: '', mBag: '', partisi: '', tPartisi: '', sticker1: '', tSticker1: '', sticker2: '', tSticker2: '', sticker3: '', tSticker3: '', blister: '', srink: '', selesai: false }];
+    }
+
+    const TAB_CONFIG = {
+      domestik: { type: 'packing', storageKey: 'smp8_data_domestik_v1', defaultName: 'Stock Material Domestik', defaultMeta: { tanggal: '', area: 'Domestik', line: 'Line 07', dokNo: 'FRM.PACK.09.03 (Rev. 08)' } },
+      ekspor: { type: 'packing', storageKey: 'smp8_data_ekspor_v1', defaultName: 'Stock Material Ekspor', defaultMeta: { tanggal: '', area: 'Export 1', line: 'Line 07', dokNo: 'FRM.PACK.09.03 (Rev. 08)' } },
+      salinan3: { type: 'packing', storageKey: 'smp8_data_salinan3_v1', defaultName: 'Salinan 3', defaultMeta: { tanggal: '', area: 'Area 3', line: 'Line 07', dokNo: 'FRM.PACK.09.03 (Rev. 08)' } },
+      stockroll: { type: 'roll', storageKey: 'smp8_data_stockroll_v1', defaultName: 'Stock Roll', defaultMeta: { tanggal: '', area: 'Roll', line: 'Line 06 & 07', dokNo: 'FRM.PACK.09.03 (Rev. 08)' } },
+      stocksticker: { type: 'sticker', storageKey: 'smp8_data_stocksticker_v1', defaultName: 'Stock Sticker', defaultMeta: { tanggal: '', area: 'Sticker', line: 'Line 07', dokNo: 'FRM.PACK.09.03 (Rev. 08)' } },
+      rumusroll: { type: 'rumusroll', storageKey: 'smp8_data_rumusroll_v1', defaultName: 'Rumus Roll', defaultMeta: { tanggal: '', area: 'Roll', line: 'Line 06 & 07', dokNo: 'FRM.PACK.09.03 (Rev. 08)' } },
+      stockopname: { type: 'opname', defaultName: 'Stock Opname', defaultMeta: { tanggal: '', area: 'Opname', line: 'Line 6 Atas', dokNo: 'FRM.PACK.09.03 (Rev. 08)' } },
+      planing: { type: 'planing', defaultName: 'Planing', defaultMeta: { tanggal: '-', area: 'Planing', line: 'Planing 1', dokNo: 'FRM.PACK.09.03 (Rev. 08)' } }
+    };
+
+    let activeTab = 'domestik';
+    let activeOpnameSubtab = 'line6_atas';
+    let planingSubtabs = JSON.parse(JSON.stringify(DEFAULT_PLANING_SUBTABS));
+    let activePlaningSubtab = 'planing_1';
+    let planingStatusFilter = 'all';
+    let activeDateIso = DEFAULT_ISO_DATE;
+
+    let freezePanes = true;
+    let tab3CustomName = 'Salinan 3';
+    let editingProductId = null;
+    let confirmCallback = null;
+    let renameTarget = { type: 'tab3', subId: null };
+
+    let usersList = [];
+    let currentUser = null;
+
+    let packingState = { meta: { ...TAB_CONFIG.domestik.defaultMeta }, products: createSeedProducts() };
+    let rollState = { meta: { ...TAB_CONFIG.stockroll.defaultMeta }, rows: JSON.parse(JSON.stringify(SEED_STOCKROLL)) };
+    let stickerState = { meta: { ...TAB_CONFIG.stocksticker.defaultMeta }, rows: JSON.parse(JSON.stringify(SEED_STOCKSTICKER)) };
+    let rumusRollState = { meta: { ...TAB_CONFIG.rumusroll.defaultMeta }, rows: JSON.parse(JSON.stringify(SEED_RUMUSROLL)) };
+    let opnameState = { meta: { ...TAB_CONFIG.stockopname.defaultMeta }, rows: createSeedOpnameRows('line6_atas') };
+    let totalSoMeta = { tanggal: '', area: 'Rekap SO', line: 'Semua Area (6 Line)', dokNo: 'FRM.PACK.09.03 (Rev. 08)' };
+    let planingState = { meta: { ...TAB_CONFIG.planing.defaultMeta }, rows: createSeedPlaningRows('planing_1') };
+
+    function isRollTab() { return activeTab === 'stockroll'; }
+    function isStickerTab() { return activeTab === 'stocksticker'; }
+    function isRumusRollTab() { return activeTab === 'rumusroll'; }
+    function isOpnameTab() { return activeTab === 'stockopname'; }
+    function isTotalSoSubtab() { return activeTab === 'stockopname' && activeOpnameSubtab === 'total_so'; }
+    function isPlaningTab() { return activeTab === 'planing'; }
+    function isAdmin() { return currentUser && currentUser.role === 'admin'; }
+
+    function dateKey(baseKey, iso = activeDateIso) { return `${baseKey}_${iso}`; }
+    function getOpnameSubtabConfig(subId = activeOpnameSubtab) { return OPNAME_SUBTABS.find(s => s.id === subId) || OPNAME_SUBTABS[0]; }
+    function getPlaningSubtabConfig(subId = activePlaningSubtab) { return planingSubtabs.find(s => s.id === subId) || planingSubtabs[0]; }
+    function getTabDisplayName(tabId) { return tabId === 'salinan3' ? (tab3CustomName || 'Salinan 3') : (TAB_CONFIG[tabId]?.defaultName || tabId); }
+    function getCurrentMeta() {
+      if (isRollTab()) return rollState.meta;
+      if (isStickerTab()) return stickerState.meta;
+      if (isRumusRollTab()) return rumusRollState.meta;
+      if (isTotalSoSubtab()) return totalSoMeta;
+      if (isOpnameTab()) return opnameState.meta;
+      if (isPlaningTab()) return planingState.meta;
+      return packingState.meta;
+    }
+
+    function parseIsoDate(iso) { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); }
+    function formatIsoDate(dt) { return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`; }
+    function addDaysIso(iso, delta) { const dt = parseIsoDate(iso); dt.setDate(dt.getDate() + delta); return formatIsoDate(dt); }
+    function formatIndonesianDate(dt) {
+      const hari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      return `${hari[dt.getDay()]}, ${String(dt.getDate()).padStart(2, '0')} - ${String(dt.getMonth() + 1).padStart(2, '0')} - ${dt.getFullYear()}`;
+    }
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+    function toNum(val) {
+      if (val === null || val === undefined || val === '') return 0;
+      const n = parseFloat(String(val).replace(/,/g, '.').trim());
+      return isNaN(n) ? 0 : n;
+    }
+    function parseBracketValue(raw) {
+      const str = String(raw ?? '').trim();
+      if (!str || str === '-') return { main: 0, bracket: null, hasValue: false };
+      const match = str.match(/^(-?\d+(?:\.\d+)?)\s*\(([^)]+)\)$/);
+      if (match) return { main: parseFloat(match[1]) || 0, bracket: match[2].trim(), hasValue: true };
+      const num = parseFloat(str.replace(/,/g, '.'));
+      if (!isNaN(num)) return { main: num, bracket: null, hasValue: true };
+      return { main: 0, bracket: null, hasValue: false };
+    }
+    function formatStockWithBadge(num, bracket, showDash) {
+      if (showDash) return '<span class="text-slate-300 font-medium">-</span>';
+      const rounded = Math.round(num * 100) / 100;
+      if (bracket !== null && bracket !== undefined && bracket !== '') {
+        return `<span class="inline-flex items-center justify-center gap-1.5 font-bold text-[#1e293b]"><span>${rounded}</span><span class="bracket-badge">${escapeHtml(bracket)}</span></span>`;
+      }
+      return `<span class="font-bold text-[#1e293b]">${rounded}</span>`;
+    }
+    function formatCalcDecimal(num, showDash, maxDec = 2) {
+      if (showDash) return '<span class="text-slate-300 font-medium">-</span>';
+      const factor = Math.pow(10, maxDec);
+      return `<span class="font-bold text-[#1e293b]">${Math.round(num * factor) / factor}</span>`;
+    }
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const cls = type === 'error' ? 'bg-rose-600 text-white border-rose-700' : type === 'info' ? 'bg-[var(--brand-primary)] text-white border-[var(--brand-dark)]' : 'bg-[var(--brand-accent)] text-white border-[var(--brand-primary)]';
+      el.className = `toast-anim pointer-events-auto px-4 py-2.5 rounded-xl border shadow-lg text-xs sm:text-sm font-semibold ${cls}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s ease'; setTimeout(() => el.remove(), 260); }, 2500);
+    }
+    function openConfirm(title, message, onOk) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      confirmCallback = onOk;
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      modal.style.display = 'flex';
+    }
+    function closeConfirm() {
+      const modal = document.getElementById('confirmModal');
+      modal.classList.add('hidden');
+      modal.style.display = 'none';
+      confirmCallback = null;
+    }
+    function updateDateStatusBadge(text, isCarryover = false) {
+      const badge = document.getElementById('dateStatusBadge');
+      if (!badge) return;
+      badge.textContent = text;
+      badge.className = isCarryover
+        ? 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fef3c7] border border-[#d97706]/60 text-[#92400e] text-[11px] font-bold'
+        : 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#e6eef8] border border-[#dce3ec] text-[var(--brand-primary)] text-[11px] font-bold';
+    }
+
+    function computeProduct(prod) {
+      const r0 = prod.rows[0], r1 = prod.rows[1], r2 = prod.rows[2];
+      const p1_b = toNum(r0.s1?.p), p2_b = toNum(r0.s2?.p), p3_b = toNum(r0.s3?.p);
+      const r1_p1 = p1_b * toNum(r1.mult?.s1), r1_p2 = p2_b * toNum(r1.mult?.s2), r1_p3 = p3_b * toNum(r1.mult?.s3);
+      const r2_p1 = r1_p1 * toNum(r2.mult?.s1), r2_p2 = r1_p2 * toNum(r2.mult?.s2), r2_p3 = r1_p3 * toNum(r2.mult?.s3);
+      const pRows = [{ s1: p1_b, s2: p2_b, s3: p3_b }, { s1: r1_p1, s2: r1_p2, s3: r1_p3 }, { s1: r2_p1, s2: r2_p2, s3: r2_p3 }];
+      return prod.rows.map((row, idx) => {
+        const parsed = parseBracketValue(row.awal1);
+        const m1 = toNum(row.s1?.m), rj1 = toNum(row.s1?.r), pk1 = pRows[idx].s1;
+        const m2 = toNum(row.s2?.m), rj2 = toNum(row.s2?.r), pk2 = pRows[idx].s2;
+        const m3 = toNum(row.s3?.m), rj3 = toNum(row.s3?.r), pk3 = pRows[idx].s3;
+        const awal2 = parsed.main + m1 - pk1 - rj1;
+        const awal3 = awal2 + m2 - pk2 - rj2;
+        const akhir3 = awal3 + m3 - pk3 - rj3;
+        const hasAny = parsed.hasValue || m1 !== 0 || pk1 !== 0 || rj1 !== 0 || m2 !== 0 || pk2 !== 0 || rj2 !== 0 || m3 !== 0 || pk3 !== 0 || rj3 !== 0;
+        const keepBracket = (idx === 0) ? parsed.bracket : null;
+        return { awal1Main: parsed.main, awal1Bracket: parsed.bracket, keepBracket, hasAny, pakai: pRows[idx], awal2, awal3, akhir3 };
+      });
+    }
+    function computeStickerRow(row) {
+      const a1 = toNum(row.awal1);
+      const m1 = toNum(row.s1?.m), p1 = toNum(row.s1?.p), r1 = toNum(row.s1?.r);
+      const m2 = toNum(row.s2?.m), p2 = toNum(row.s2?.p), r2 = toNum(row.s2?.r);
+      const m3 = toNum(row.s3?.m), p3 = toNum(row.s3?.p), r3 = toNum(row.s3?.r);
+      const awal2 = a1 + m1 - p1 - r1, awal3 = awal2 + m2 - p2 - r2, akhir3 = awal3 + m3 - p3 - r3;
+      const hasAny = (row.awal1 !== '' && row.awal1 !== undefined) || m1 || p1 || r1 || m2 || p2 || r2 || m3 || p3 || r3;
+      return { awal2, awal3, akhir3, hasAny };
+    }
+    function computeRumusRollRow(row) {
+      const panjang = toNum(row.panjang), eyeMark = toNum(row.eyeMark), gramasi = toNum(row.gramasi);
+      const validEye = eyeMark > 0;
+      const jumlahPP = validEye ? (panjang / eyeMark) : 0;
+      const produkKg = validEye ? ((gramasi * jumlahPP) / 1000) : 0;
+      const hasInput = (row.panjang !== '' && row.panjang !== undefined) || (row.eyeMark !== '' && row.eyeMark !== undefined) || (row.gramasi !== '' && row.gramasi !== undefined);
+      return { jumlahPP, produkKg, validEye, hasInput };
+    }
+    function computeOpnameRow(row) {
+      let total = 0, hasAny = false;
+      ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7'].forEach(c => {
+        if (row[c] !== '' && row[c] !== null && row[c] !== undefined) hasAny = true;
+        total += toNum(row[c]);
+      });
+      return { total, hasAny };
+    }
+    function getRumusRollMapForPlaning() {
+      const map = new Map();
+      let rows = [];
+      try {
+        const raw = localStorage.getItem(dateKey(TAB_CONFIG.rumusroll.storageKey));
+        if (raw) { const parsed = JSON.parse(raw); if (Array.isArray(parsed?.rows)) rows = parsed.rows; }
+      } catch (e) {}
+      if (rows.length === 0) rows = SEED_RUMUSROLL;
+      rows.forEach(r => {
+        const inv = String(r.inventory ?? '').trim();
+        if (!inv) return;
+        const c = computeRumusRollRow(r);
+        if (c.validEye && c.produkKg > 0) map.set(inv.toLowerCase(), { inv, produkKg: c.produkKg });
+      });
+      return map;
+    }
+    function refreshRumusRollDatalist() {
+      const dl = document.getElementById('rumusRollInvList');
+      if (!dl) return;
+      dl.innerHTML = Array.from(getRumusRollMapForPlaning().values()).map(v => `<option value="${escapeHtml(v.inv)}">${Math.round(v.produkKg * 1000) / 1000} kg</option>`).join('');
+    }
+    function computePlaningCell(kgRaw, codeRaw, rollMap) {
+      const code = String(codeRaw ?? '').trim(), kg = toNum(kgRaw);
+      if (!code) return { status: 'empty', valid: false, text: '-' };
+      const match = rollMap.get(code.toLowerCase());
+      if (!match || match.produkKg <= 0) return { status: 'missing', valid: false, text: '-' };
+      if (kgRaw === '' || kgRaw === null || kgRaw === undefined || kg === 0) return { status: 'nokg', valid: false, text: '-' };
+      const val = Math.round((kg / match.produkKg) * 100) / 100;
+      return { status: 'ok', valid: true, value: val, text: String(val), divisor: Math.round(match.produkKg * 1000) / 1000 };
+    }
+    function formatPlaningCalcHtml(res) {
+      if (res.status === 'ok') return `<div class="flex flex-col items-center leading-tight"><span class="font-extrabold text-[var(--brand-primary)]">${res.text}</span><span class="text-[9px] text-[#64748b]">÷ ${res.divisor}</span></div>`;
+      if (res.status === 'missing') return `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-amber-100 border border-amber-300 text-amber-800 text-[9px] font-bold">! Kode</span>`;
+      return `<span class="text-slate-300 font-medium">-</span>`;
+    }
+
+    function loadPreferences() {
+      try {
+        const sf = localStorage.getItem(FREEZE_STORAGE_KEY); if (sf !== null) freezePanes = sf === 'true';
+        const sc = localStorage.getItem(SIDEBAR_COLLAPSED_KEY);
+        if (sc === 'true') document.getElementById('appSidebar').classList.add('sidebar-collapsed');
+        const sn = localStorage.getItem(TAB3_NAME_STORAGE_KEY); if (sn && sn.trim()) tab3CustomName = sn.trim();
+        const st = localStorage.getItem(ACTIVE_TAB_STORAGE_KEY); if (st && TAB_CONFIG[st]) activeTab = st;
+        const sd = localStorage.getItem(ACTIVE_DATE_STORAGE_KEY); if (sd && /^\d{4}-\d{2}-\d{2}$/.test(sd)) activeDateIso = sd;
+        const ss = localStorage.getItem(ACTIVE_OPNAME_SUBTAB_STORAGE_KEY); if (ss && OPNAME_SUBTABS.some(s => s.id === ss)) activeOpnameSubtab = ss;
+        const ps = localStorage.getItem(PLANING_SUBTABS_KEY);
+        if (ps) { const parsed = JSON.parse(ps); if (Array.isArray(parsed) && parsed.length > 0) planingSubtabs = parsed; }
+        const aps = localStorage.getItem(ACTIVE_PLANING_SUBTAB_KEY);
+        activePlaningSubtab = (aps && planingSubtabs.some(s => s.id === aps)) ? aps : planingSubtabs[0].id;
+      } catch (e) {}
+    }
+    function savePlaningSubtabs() { try { localStorage.setItem(PLANING_SUBTABS_KEY, JSON.stringify(planingSubtabs)); } catch (e) {} }
+    function findLatestSavedBefore(baseKey, targetIso) {
+      let bestDate = null;
+      const prefix = `${baseKey}_`;
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (!k || !k.startsWith(prefix)) continue;
+          const d = k.slice(prefix.length);
+          if (/^\d{4}-\d{2}-\d{2}$/.test(d) && d < targetIso && (!bestDate || d > bestDate)) bestDate = d;
+        }
+      } catch (e) {}
+      if (!bestDate) return null;
+      try { const raw = localStorage.getItem(`${baseKey}_${bestDate}`); return raw ? { date: bestDate, data: JSON.parse(raw) } : null; } catch (e) { return null; }
+    }
+    function getOpnameAreaRowsFromStorage(subCfg) {
+      try { const raw = localStorage.getItem(dateKey(subCfg.storageKey)); if (raw) { const p = JSON.parse(raw); if (Array.isArray(p?.rows)) return p.rows; } } catch (e) {}
+      return createSeedOpnameRows(subCfg.id);
+    }
+    function loadOpnameSubtabState(subId = activeOpnameSubtab) {
+      const subCfg = getOpnameSubtabConfig(subId);
+      const indoDate = formatIndonesianDate(parseIsoDate(activeDateIso));
+      if (subId === 'total_so') {
+        try { const raw = localStorage.getItem(dateKey(TOTAL_SO_META_STORAGE_KEY)); if (raw) { totalSoMeta = { ...totalSoMeta, ...JSON.parse(raw) }; updateDateStatusBadge(`Total SO • ${activeDateIso}`, false); return; } } catch (e) {}
+        totalSoMeta = { tanggal: indoDate, area: 'Rekap SO', line: 'Semua Area (6 Line)', dokNo: 'FRM.PACK.09.03 (Rev. 08)' };
+        updateDateStatusBadge(`Total SO • ${activeDateIso}`, false); return;
+      }
+      try { const raw = localStorage.getItem(dateKey(subCfg.storageKey)); if (raw) { const p = JSON.parse(raw); if (p?.meta && Array.isArray(p.rows)) { opnameState = p; updateDateStatusBadge(`Data tersimpan • ${activeDateIso}`, false); return; } } } catch (e) {}
+      opnameState = { meta: { tanggal: indoDate, area: subCfg.area, line: subCfg.label, dokNo: 'FRM.PACK.09.03 (Rev. 08)' }, rows: createSeedOpnameRows(subCfg.id) };
+      updateDateStatusBadge(`Data awal • ${activeDateIso}`, false);
+    }
+    function loadPlaningSubtabState(subId = activePlaningSubtab) {
+      const subCfg = getPlaningSubtabConfig(subId);
+      const storageKey = `${PLANING_DATA_PREFIX}${subCfg.id}`;
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p?.meta && Array.isArray(p.rows)) {
+            planingState = p;
+            updateDateStatusBadge(`Sub-halaman ${subCfg.name} tersimpan`, false);
+            return;
+          }
+        }
+      } catch (e) {}
+      planingState = {
+        meta: { tanggal: '-', area: 'Planing', line: subCfg.name, dokNo: 'FRM.PACK.09.03 (Rev. 08)' },
+        rows: createSeedPlaningRows(subCfg.id)
+      };
+      updateDateStatusBadge(`Sub-halaman ${subCfg.name}`, false);
+    }
+    function loadTabState(tabId) {
+      const cfg = TAB_CONFIG[tabId]; if (!cfg) return;
+      const indoDate = formatIndonesianDate(parseIsoDate(activeDateIso));
+      if (tabId === 'stockopname') { loadOpnameSubtabState(activeOpnameSubtab); return; }
+      if (tabId === 'planing') { refreshRumusRollDatalist(); loadPlaningSubtabState(activePlaningSubtab); return; }
+      try {
+        const raw = localStorage.getItem(dateKey(cfg.storageKey));
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (tabId === 'stockroll' && parsed?.meta && Array.isArray(parsed.rows)) { rollState = parsed; updateDateStatusBadge(`Data tersimpan • ${activeDateIso}`, false); return; }
+          if (tabId === 'stocksticker' && parsed?.meta && Array.isArray(parsed.rows)) { stickerState = parsed; updateDateStatusBadge(`Data tersimpan • ${activeDateIso}`, false); return; }
+          if (tabId === 'rumusroll' && parsed?.meta && Array.isArray(parsed.rows)) { rumusRollState = parsed; updateDateStatusBadge(`Data tersimpan • ${activeDateIso}`, false); return; }
+          if (cfg.type === 'packing' && parsed?.meta && Array.isArray(parsed.products)) { packingState = parsed; updateDateStatusBadge(`Data tersimpan • ${activeDateIso}`, false); return; }
+        }
+      } catch (e) {}
+      if (cfg.type === 'packing') {
+        const prev = findLatestSavedBefore(cfg.storageKey, activeDateIso);
+        if (prev?.data?.products) {
+          const carried = JSON.parse(JSON.stringify(prev.data.products));
+          carried.forEach(p => {
+            const calcArr = computeProduct(p);
+            p.rows.forEach((r, rIdx) => {
+              const c = calcArr[rIdx];
+              r.awal1 = c.hasAny ? (c.keepBracket ? `${Math.round(c.akhir3 * 100) / 100} (${c.keepBracket})` : String(Math.round(c.akhir3 * 100) / 100)) : '';
+              r.s1 = rIdx === 0 ? { m: '', p: '', r: '' } : { m: '', r: '' };
+              r.s2 = rIdx === 0 ? { m: '', p: '', r: '' } : { m: '', r: '' };
+              r.s3 = rIdx === 0 ? { m: '', p: '', r: '' } : { m: '', r: '' };
+            });
+          });
+          packingState = { meta: { ...cfg.defaultMeta, tanggal: indoDate }, products: carried };
+          updateDateStatusBadge(`Carryover dari ${prev.date} → ${activeDateIso}`, true); return;
+        }
+        packingState = { meta: { ...cfg.defaultMeta, tanggal: indoDate }, products: createSeedProducts() };
+        updateDateStatusBadge(`Data awal • ${activeDateIso}`, false); return;
+      }
+      if (tabId === 'stocksticker') {
+        const prev = findLatestSavedBefore(cfg.storageKey, activeDateIso);
+        if (prev?.data?.rows) {
+          const carried = JSON.parse(JSON.stringify(prev.data.rows));
+          carried.forEach(r => { const c = computeStickerRow(r); r.awal1 = c.hasAny ? String(Math.round(c.akhir3 * 100) / 100) : ''; r.s1 = { m: '', p: '', r: '' }; r.s2 = { m: '', p: '', r: '' }; r.s3 = { m: '', p: '', r: '' }; });
+          stickerState = { meta: { ...cfg.defaultMeta, tanggal: indoDate }, rows: carried };
+          updateDateStatusBadge(`Carryover dari ${prev.date} → ${activeDateIso}`, true); return;
+        }
+        stickerState = { meta: { ...cfg.defaultMeta, tanggal: indoDate }, rows: JSON.parse(JSON.stringify(SEED_STOCKSTICKER)) };
+        updateDateStatusBadge(`Data awal • ${activeDateIso}`, false); return;
+      }
+      if (tabId === 'stockroll') rollState = { meta: { ...cfg.defaultMeta, tanggal: indoDate }, rows: JSON.parse(JSON.stringify(SEED_STOCKROLL)) };
+      else if (tabId === 'rumusroll') rumusRollState = { meta: { ...cfg.defaultMeta, tanggal: indoDate }, rows: JSON.parse(JSON.stringify(SEED_RUMUSROLL)) };
+      updateDateStatusBadge(`Data awal • ${activeDateIso}`, false);
+    }
+    function saveState() {
+      try {
+        if (isRollTab()) localStorage.setItem(dateKey(TAB_CONFIG.stockroll.storageKey), JSON.stringify(rollState));
+        else if (isStickerTab()) localStorage.setItem(dateKey(TAB_CONFIG.stocksticker.storageKey), JSON.stringify(stickerState));
+        else if (isRumusRollTab()) localStorage.setItem(dateKey(TAB_CONFIG.rumusroll.storageKey), JSON.stringify(rumusRollState));
+        else if (isTotalSoSubtab()) localStorage.setItem(dateKey(TOTAL_SO_META_STORAGE_KEY), JSON.stringify(totalSoMeta));
+        else if (isOpnameTab()) localStorage.setItem(dateKey(getOpnameSubtabConfig().storageKey), JSON.stringify(opnameState));
+        else if (isPlaningTab()) localStorage.setItem(`${PLANING_DATA_PREFIX}${getPlaningSubtabConfig().id}`, JSON.stringify(planingState));
+        else localStorage.setItem(dateKey(TAB_CONFIG[activeTab].storageKey), JSON.stringify(packingState));
+        updateDateStatusBadge(isPlaningTab() ? `Sub-halaman ${getPlaningSubtabConfig().name} tersimpan` : `Data tersimpan • ${activeDateIso}`, false);
+      } catch (e) {}
+    }
+
+    function applyFreezeUI() {
+      ['stockTable', 'rollTable', 'stickerTable', 'rumusRollTable', 'opnameTable', 'totalSoTable', 'planingTable'].forEach(id => {
+        const tbl = document.getElementById(id); if (tbl) tbl.classList.toggle('no-freeze', !freezePanes);
+      });
+      const btn = document.getElementById('btnToggleFreeze');
+      const iconEl = document.getElementById('freezeIcon');
+      const textEl = document.getElementById('freezeText');
+      if (freezePanes) {
+        btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--brand-accent)] bg-[#e6eef8] text-[var(--brand-primary)] text-xs font-bold transition cursor-pointer shadow-xs';
+        iconEl.textContent = '🔒'; textEl.textContent = 'Bekukan Panel: Aktif';
+      } else {
+        btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#dce3ec] bg-[#f4f7fa] text-[#64748b] text-xs font-bold transition cursor-pointer shadow-xs';
+        iconEl.textContent = '🔓'; textEl.textContent = 'Bekukan Panel: Mati';
+      }
+    }
+    function renderMeta() {
+      const m = getCurrentMeta();
+      document.getElementById('pageDatePicker').value = activeDateIso;
+      document.getElementById('metaTanggal').value = m.tanggal || (isPlaningTab() ? '-' : formatIndonesianDate(parseIsoDate(activeDateIso)));
+      document.getElementById('metaArea').value = m.area || '';
+      document.getElementById('metaLine').value = m.line || '';
+      document.getElementById('metaDokNo').value = m.dokNo || '';
+    }
+    function updateOpnameSubtabsUI() {
+      document.querySelectorAll('.subtab-btn').forEach(btn => {
+        const subId = btn.dataset.subtab, isActive = subId === activeOpnameSubtab, isTotal = subId === 'total_so';
+        if (isActive) btn.className = isTotal ? 'subtab-btn px-3 py-1.5 rounded-xl text-xs font-bold border bg-[var(--brand-primary)] text-white border-[var(--brand-dark)] inline-flex items-center gap-1.5 cursor-pointer' : 'subtab-btn px-3 py-1.5 rounded-xl text-xs font-bold border bg-[var(--brand-accent)] text-white border-[var(--brand-primary)] cursor-pointer';
+        else btn.className = isTotal ? 'subtab-btn px-3 py-1.5 rounded-xl text-xs font-bold border bg-[#fef3c7] text-[#92400e] border-[#d97706]/50 inline-flex items-center gap-1.5 cursor-pointer' : 'subtab-btn px-3 py-1.5 rounded-xl text-xs font-bold border bg-white text-[var(--brand-primary)] border-[#dce3ec] cursor-pointer';
+      });
+    }
+    function renderPlaningSubtabsUI() {
+      const listEl = document.getElementById('planingSubtabsList'); if (!listEl) return;
+      listEl.innerHTML = planingSubtabs.map(sub => {
+        const isActive = sub.id === activePlaningSubtab;
+        const cls = isActive ? 'bg-[var(--brand-accent)] text-white border-[var(--brand-primary)]' : 'bg-white text-[var(--brand-primary)] border-[#dce3ec]';
+        return `<div class="inline-flex items-center rounded-xl border ${cls} overflow-hidden">
+          <button type="button" data-pl-subtab="${sub.id}" class="px-3 py-1.5 text-xs font-bold cursor-pointer whitespace-nowrap">${escapeHtml(sub.name)}</button>
+          <button type="button" data-pl-rename="${sub.id}" class="px-1.5 py-1.5 border-l ${isActive ? 'border-white/25' : 'border-[#dce3ec]'} cursor-pointer text-[10px]">✎</button>
+          ${planingSubtabs.length > 1 ? `<button type="button" data-pl-delete="${sub.id}" class="px-1.5 py-1.5 border-l ${isActive ? 'border-white/25' : 'border-[#dce3ec] text-rose-500'} cursor-pointer text-[10px]">✕</button>` : ''}
+        </div>`;
+      }).join('');
+    }
+    function updateHeaderAndTabsUI() {
+      document.getElementById('tabNameSalinan3').textContent = tab3CustomName;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === activeTab;
+        if (isActive) {
+          btn.classList.add('bg-white/20', 'text-white', 'border', 'border-white/30', 'shadow-sm');
+          btn.classList.remove('text-blue-100/85', 'hover:bg-white/10');
+        } else {
+          btn.classList.remove('bg-white/20', 'text-white', 'border', 'border-white/30', 'shadow-sm');
+          btn.classList.add('text-blue-100/85', 'hover:bg-white/10');
+        }
+      });
+      document.getElementById('opnameSubNavSection').classList.toggle('hidden', !isOpnameTab());
+      if (isOpnameTab()) updateOpnameSubtabsUI();
+      document.getElementById('planingSubNavSection').classList.toggle('hidden', !isPlaningTab());
+      if (isPlaningTab()) renderPlaningSubtabsUI();
+
+      const dateNav = document.getElementById('dateNavSection');
+      if (dateNav) dateNav.classList.toggle('hidden', isPlaningTab());
+
+      const btnAdd = document.getElementById('btnAddProduct');
+      const btnNext = document.getElementById('btnNextDay');
+      const badgeLegend = document.getElementById('badgeLegend');
+      const totalSoInfo = document.getElementById('totalSoInfoBadge');
+      ['packingTableWrapper', 'rollTableWrapper', 'stickerTableWrapper', 'rumusRollTableWrapper', 'opnameTableWrapper', 'totalSoTableWrapper', 'planingTableWrapper'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      btnAdd.classList.remove('hidden'); totalSoInfo.classList.add('hidden');
+
+      if (isRollTab()) {
+        document.getElementById('headerTitle').textContent = 'STOCK ROLL';
+        document.getElementById('btnAddLabel').textContent = 'Tambah Baris';
+        btnNext.classList.add('hidden'); badgeLegend.classList.add('hidden');
+        document.getElementById('helperNote').textContent = 'Semua sel dapat diedit langsung dan tersimpan otomatis';
+        document.getElementById('rollTableWrapper').classList.remove('hidden');
+      } else if (isStickerTab()) {
+        document.getElementById('headerTitle').textContent = 'STOCK STICKER';
+        document.getElementById('btnAddLabel').textContent = 'Tambah Baris';
+        btnNext.classList.remove('hidden'); badgeLegend.classList.add('hidden');
+        document.getElementById('helperNote').textContent = 'Salin Akhir Shift 3 → Awal Shift 1 hari berikutnya';
+        document.getElementById('stickerTableWrapper').classList.remove('hidden');
+      } else if (isRumusRollTab()) {
+        document.getElementById('headerTitle').textContent = 'RUMUS ROLL';
+        document.getElementById('btnAddLabel').textContent = 'Tambah Baris';
+        btnNext.classList.add('hidden'); badgeLegend.classList.add('hidden');
+        document.getElementById('helperNote').textContent = 'PP (pcs) = Panjang ÷ Eye Mark • Produk (kg) = Gramasi × PP ÷ 1000';
+        document.getElementById('rumusRollTableWrapper').classList.remove('hidden');
+      } else if (isTotalSoSubtab()) {
+        document.getElementById('headerTitle').textContent = 'STOCK OPNAME — TOTAL SO';
+        btnAdd.classList.add('hidden'); btnNext.classList.add('hidden'); badgeLegend.classList.add('hidden'); totalSoInfo.classList.remove('hidden');
+        document.getElementById('helperNote').textContent = 'Rekap otomatis dari 6 area berdasarkan Inventory';
+        document.getElementById('totalSoTableWrapper').classList.remove('hidden');
+      } else if (isOpnameTab()) {
+        document.getElementById('headerTitle').textContent = `STOCK OPNAME — ${getOpnameSubtabConfig().label.toUpperCase()}`;
+        document.getElementById('btnAddLabel').textContent = 'Tambah Baris';
+        btnNext.classList.add('hidden'); badgeLegend.classList.add('hidden');
+        document.getElementById('helperNote').textContent = 'Total = 1 + 2 + 3 + 4 + 5 + 6 + 7 (otomatis masuk ke Total SO)';
+        document.getElementById('opnameTableWrapper').classList.remove('hidden');
+      } else if (isPlaningTab()) {
+        document.getElementById('headerTitle').textContent = `PLANING — ${getPlaningSubtabConfig().name.toUpperCase()}`;
+        document.getElementById('btnAddLabel').textContent = 'Tambah Baris';
+        btnNext.classList.add('hidden'); badgeLegend.classList.add('hidden');
+        document.getElementById('helperNote').textContent = 'T.PP & T.VB = Kg ÷ Produk (kg) dari Rumus Roll';
+        document.getElementById('planingTableWrapper').classList.remove('hidden');
+      } else {
+        const displayName = getTabDisplayName(activeTab).toUpperCase();
+        const lineText = (packingState.meta.line || '').trim();
+        document.getElementById('headerTitle').textContent = lineText ? `${displayName} — ${lineText}` : displayName;
+        document.getElementById('btnAddLabel').textContent = 'Tambah Produk';
+        btnNext.classList.remove('hidden'); badgeLegend.classList.remove('hidden');
+        document.getElementById('helperNote').textContent = 'Salin Akhir Shift 3 → Awal Shift 1 hari berikutnya';
+        document.getElementById('packingTableWrapper').classList.remove('hidden');
+      }
+    }
+    function closeMobileSidebar() {
+      document.getElementById('appSidebar').classList.remove('mobile-open');
+      document.getElementById('sidebarBackdrop').classList.add('hidden');
+    }
+    function switchTab(tabId) {
+      if (!TAB_CONFIG[tabId]) return;
+      activeTab = tabId; try { localStorage.setItem(ACTIVE_TAB_STORAGE_KEY, tabId); } catch (e) {}
+      document.getElementById('searchInput').value = '';
+      loadTabState(tabId); renderMeta(); updateHeaderAndTabsUI(); applyFreezeUI(); renderActiveTable();
+      closeMobileSidebar();
+    }
+    function switchOpnameSubtab(subId) {
+      if (!OPNAME_SUBTABS.some(s => s.id === subId)) return;
+      activeOpnameSubtab = subId; try { localStorage.setItem(ACTIVE_OPNAME_SUBTAB_STORAGE_KEY, subId); } catch (e) {}
+      document.getElementById('searchInput').value = '';
+      loadOpnameSubtabState(subId); renderMeta(); updateHeaderAndTabsUI(); applyFreezeUI(); renderActiveTable();
+    }
+    function switchPlaningSubtab(subId) {
+      if (!planingSubtabs.some(s => s.id === subId)) return;
+      activePlaningSubtab = subId; try { localStorage.setItem(ACTIVE_PLANING_SUBTAB_KEY, subId); } catch (e) {}
+      document.getElementById('searchInput').value = '';
+      refreshRumusRollDatalist(); loadPlaningSubtabState(subId); renderMeta(); updateHeaderAndTabsUI(); applyFreezeUI(); renderActiveTable();
+    }
+    function changeActiveDate(newIso) {
+      if (!newIso || !/^\d{4}-\d{2}-\d{2}$/.test(newIso)) return;
+      activeDateIso = newIso; try { localStorage.setItem(ACTIVE_DATE_STORAGE_KEY, newIso); } catch (e) {}
+      loadTabState(activeTab); renderMeta(); updateHeaderAndTabsUI(); renderActiveTable();
+    }
+    function renderActiveTable() {
+      if (isRollTab()) renderRollTable();
+      else if (isStickerTab()) renderStickerTable();
+      else if (isRumusRollTab()) renderRumusRollTable();
+      else if (isTotalSoSubtab()) renderTotalSoTable();
+      else if (isOpnameTab()) renderOpnameTable();
+      else if (isPlaningTab()) renderPlaningTable();
+      else renderPackingTable();
+    }
+
+    function buildMultiplierOptions(sel) { return MULTIPLIERS.map(n => `<option value="${n}" ${Number(sel) === n ? 'selected' : ''}>×${n}</option>`).join(''); }
+
+    function renderPackingTable() {
+      const tbody = document.getElementById('stockTableBody');
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      document.getElementById('btnClearSearch').classList.toggle('hidden', !query);
+      const filtered = packingState.products.filter(p => !query || (p.nama || '').toLowerCase().includes(query) || (p.kode || '').toLowerCase().includes(query) || p.rows.some(r => (r.noInv || '').toLowerCase().includes(query)));
+      document.getElementById('tableSummary').textContent = `Menampilkan ${filtered.length} dari ${packingState.products.length} produk (${filtered.length * 3} baris item)`;
+      if (filtered.length === 0) { tbody.innerHTML = `<tr><td colspan="17" class="py-10 text-[#94a3b8] text-sm">Tidak ada produk yang cocok.</td></tr>`; return; }
+
+      let html = '';
+      filtered.forEach((prod, pDisplayIdx) => {
+        const pIdx = packingState.products.findIndex(x => x.id === prod.id);
+        const calcArr = computeProduct(prod);
+        const rowBgClass = pDisplayIdx % 2 === 0 ? 'bg-white' : 'bg-zebra';
+        const baseNo = pDisplayIdx * 3;
+        prod.rows.forEach((row, rIdx) => {
+          const calc = calcArr[rIdx];
+          const borderBottom = rIdx === 2 ? 'border-b-2 border-[var(--brand-accent)]/50' : 'border-b border-[#dce3ec]';
+          html += `<tr class="${rowBgClass} ${borderBottom} transition-colors">`;
+          html += `<td class="sticky-col-no border-r border-[#dce3ec] px-2 py-2 font-semibold text-[#64748b] w-[44px] min-w-[44px]">${baseNo + rIdx + 1}</td>`;
+          if (rIdx === 0) {
+            html += `<td rowspan="3" class="sticky-col-produk border-r border-[#dce3ec] px-2 py-2 w-[180px] min-w-[180px] align-middle">
+              <div class="flex flex-col items-center gap-1.5">
+                <div class="font-extrabold text-[#1e293b] text-xs sm:text-[13px] leading-tight">${escapeHtml(prod.nama)} ${prod.selesai ? '<span class="ml-1 inline-block px-1.5 py-0.5 rounded bg-[#e6f4ec] text-[#248249] text-[10px] font-bold">Selesai</span>' : ''}</div>
+                <div class="px-2 py-0.5 rounded-md bg-[#e6eef8] border border-[#dce3ec] text-[var(--brand-primary)] font-mono font-bold text-[11px]">${escapeHtml(prod.kode)}</div>
+                <div class="no-print flex flex-wrap items-center justify-center gap-1 mt-0.5">
+                  <button type="button" data-action="copy-prod" data-id="${prod.id}" class="px-2 py-1 rounded-md border border-[#cbd5e1] bg-[var(--bg-subtle)] text-[var(--brand-primary)] text-[10px] font-bold cursor-pointer">Salin</button>
+                  <button type="button" data-action="edit-prod" data-id="${prod.id}" class="px-2 py-1 rounded-md border border-[#cbd5e1] bg-white text-[var(--brand-accent)] text-[10px] font-bold cursor-pointer">Edit</button>
+                  <button type="button" data-action="del-prod" data-id="${prod.id}" class="px-2 py-1 rounded-md border border-rose-200 bg-rose-50 text-rose-600 text-[10px] font-bold cursor-pointer">Hapus</button>
+                </div>
+              </div>
+            </td>`;
+          }
+          if (rIdx === 0) {
+            html += `<td class="sticky-col-item border-r border-[#dce3ec] px-2 py-2 font-extrabold text-[#1e293b] w-[110px] min-w-[110px]">BOX</td>`;
+          } else {
+            const opts = (rIdx === 1 ? ROW2_ITEMS : ROW3_ITEMS).map(opt => `<option value="${opt}" ${row.item === opt ? 'selected' : ''}>${opt}</option>`).join('');
+            html += `<td class="sticky-col-item border-r border-[#dce3ec] px-1.5 py-1.5 w-[110px] min-w-[110px]"><select data-pidx="${pIdx}" data-ridx="${rIdx}" data-field="item" class="w-full px-1.5 py-1 rounded-lg border border-[#cbd5e1] bg-[var(--bg-subtle)] text-[var(--brand-primary)] font-bold text-xs outline-none cursor-pointer">${opts}</select></td>`;
+          }
+          html += `<td class="sticky-col-inv border-r border-[#dce3ec] px-1.5 py-1.5 w-[140px] min-w-[140px]"><input type="text" data-pidx="${pIdx}" data-ridx="${rIdx}" data-field="noInv" value="${escapeHtml(row.noInv)}" placeholder="-" class="w-full text-center px-1.5 py-1 rounded bg-transparent font-mono text-xs outline-none" /></td>`;
+          html += `<td class="border-r border-[var(--brand-accent)]/30 px-2 py-2">${formatStockWithBadge(calc.awal1Main, calc.awal1Bracket, !parseBracketValue(row.awal1).hasValue)}</td>`;
+          ['s1', 's2', 's3'].forEach(sk => {
+            const sd = row[sk] || {};
+            html += `<td class="border-r border-[#dce3ec] px-1 py-1"><input type="number" step="any" data-pidx="${pIdx}" data-ridx="${rIdx}" data-shift="${sk}" data-field="m" value="${escapeHtml(sd.m)}" placeholder="-" class="w-full text-center px-1 py-1 rounded bg-transparent text-xs outline-none" /></td>`;
+            if (rIdx === 0) html += `<td class="border-r border-[#dce3ec] px-1 py-1"><input type="number" step="any" data-pidx="${pIdx}" data-ridx="${rIdx}" data-shift="${sk}" data-field="p" value="${escapeHtml(sd.p)}" placeholder="-" class="w-full text-center px-1 py-1 rounded bg-transparent text-xs font-bold text-[var(--brand-primary)] outline-none" /></td>`;
+            else html += `<td class="border-r border-[#dce3ec] px-1.5 py-1"><div class="flex items-center justify-center gap-1.5"><select data-pidx="${pIdx}" data-ridx="${rIdx}" data-shift="${sk}" data-field="mult" class="px-1.5 py-0.5 rounded-md border border-[#cbd5e1] bg-[#e6eef8] text-[var(--brand-primary)] font-bold text-[11px] outline-none cursor-pointer">${buildMultiplierOptions(row.mult?.[sk] ?? 0)}</select><span data-calc="pakai-${sk}" data-pidx="${pIdx}" data-ridx="${rIdx}" class="min-w-[28px] text-right font-bold text-xs">${Math.round(calc.pakai[sk] * 100) / 100}</span></div></td>`;
+            html += `<td class="border-r border-[var(--brand-accent)]/30 px-1 py-1"><input type="number" step="any" data-pidx="${pIdx}" data-ridx="${rIdx}" data-shift="${sk}" data-field="r" value="${escapeHtml(sd.r)}" placeholder="-" class="w-full text-center px-1 py-1 rounded bg-transparent text-xs text-rose-600 outline-none" /></td>`;
+            if (sk === 's1') html += `<td data-calc="awal2" data-pidx="${pIdx}" data-ridx="${rIdx}" class="border-r border-[var(--brand-accent)]/30 px-2 py-2">${formatStockWithBadge(calc.awal2, calc.keepBracket, !calc.hasAny)}</td>`;
+            else if (sk === 's2') html += `<td data-calc="awal3" data-pidx="${pIdx}" data-ridx="${rIdx}" class="border-r border-[var(--brand-accent)]/30 px-2 py-2">${formatStockWithBadge(calc.awal3, calc.keepBracket, !calc.hasAny)}</td>`;
+            else html += `<td data-calc="akhir3" data-pidx="${pIdx}" data-ridx="${rIdx}" class="px-2 py-2 bg-[#e6eef8]/55">${formatStockWithBadge(calc.akhir3, calc.keepBracket, !calc.hasAny)}</td>`;
+          });
+          html += `</tr>`;
+        });
+      });
+      tbody.innerHTML = html;
+    }
+
+    function updatePackingCalculatedDOM(pIdx) {
+      const prod = packingState.products[pIdx]; if (!prod) return;
+      const calcArr = computeProduct(prod), tbody = document.getElementById('stockTableBody');
+      calcArr.forEach((calc, rIdx) => {
+        ['s1', 's2', 's3'].forEach(sk => { const el = tbody.querySelector(`[data-calc="pakai-${sk}"][data-pidx="${pIdx}"][data-ridx="${rIdx}"]`); if (el) el.textContent = Math.round(calc.pakai[sk] * 100) / 100; });
+        const a2 = tbody.querySelector(`[data-calc="awal2"][data-pidx="${pIdx}"][data-ridx="${rIdx}"]`);
+        const a3 = tbody.querySelector(`[data-calc="awal3"][data-pidx="${pIdx}"][data-ridx="${rIdx}"]`);
+        const ak = tbody.querySelector(`[data-calc="akhir3"][data-pidx="${pIdx}"][data-ridx="${rIdx}"]`);
+        if (a2) a2.innerHTML = formatStockWithBadge(calc.awal2, calc.keepBracket, !calc.hasAny);
+        if (a3) a3.innerHTML = formatStockWithBadge(calc.awal3, calc.keepBracket, !calc.hasAny);
+        if (ak) ak.innerHTML = formatStockWithBadge(calc.akhir3, calc.keepBracket, !calc.hasAny);
+      });
+    }
+
+    function renderRollTable() {
+      const tbody = document.getElementById('rollTableBody');
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      document.getElementById('btnClearSearch').classList.toggle('hidden', !query);
+      const filtered = rollState.rows.filter(r => !query || (r.inventory || '').toLowerCase().includes(query) || (r.item || '').toLowerCase().includes(query) || (r.gramasi || '').toLowerCase().includes(query));
+      document.getElementById('tableSummary').textContent = `Menampilkan ${filtered.length} dari ${rollState.rows.length} baris Stock Roll`;
+      if (filtered.length === 0) { tbody.innerHTML = `<tr><td colspan="16" class="py-10 text-[#94a3b8] text-sm">Tidak ada baris Stock Roll.</td></tr>`; return; }
+      const rollFields = ['c1_l6', 'c1_l7', 'c1_m', 'c2_l6', 'c2_l7', 'c2_m', 'c3_l6', 'c3_l7', 'c3_m', 'c4_l6', 'c4_l7'];
+      tbody.innerHTML = filtered.map((row, dIdx) => {
+        const idx = rollState.rows.findIndex(x => x.id === row.id);
+        const bg = dIdx % 2 === 0 ? 'bg-white' : 'bg-zebra';
+        return `<tr class="${bg} border-b border-[#dce3ec]">
+          <td class="sticky-roll-no border-r border-[#dce3ec] px-2 py-2 font-semibold text-[#64748b]">${dIdx + 1}</td>
+          <td class="sticky-roll-inv border-r border-[#dce3ec] px-1.5 py-1.5"><input type="text" data-roll-field="inventory" data-rollidx="${idx}" value="${escapeHtml(row.inventory)}" class="w-full text-center px-1.5 py-1 rounded bg-transparent font-mono text-xs outline-none" /></td>
+          <td class="sticky-roll-item border-r border-[#dce3ec] px-1.5 py-1.5"><input type="text" data-roll-field="item" data-rollidx="${idx}" value="${escapeHtml(row.item)}" class="w-full text-left px-2 py-1 rounded bg-transparent font-semibold text-xs outline-none" /></td>
+          <td class="sticky-roll-gramasi border-r border-[#dce3ec] px-1.5 py-1.5"><input type="text" data-roll-field="gramasi" data-rollidx="${idx}" value="${escapeHtml(row.gramasi)}" class="w-full text-center px-1 py-1 rounded bg-transparent text-xs font-bold text-[var(--brand-primary)] outline-none" /></td>
+          ${rollFields.map(f => `<td class="border-r border-[#dce3ec] px-1 py-1"><input type="text" data-roll-field="${f}" data-rollidx="${idx}" value="${escapeHtml(row[f])}" placeholder="-" class="w-full text-center px-1 py-1 rounded bg-transparent text-xs outline-none" /></td>`).join('')}
+          <td class="no-print px-1.5 py-1.5"><button type="button" data-roll-action="delete" data-id="${row.id}" class="px-2 py-1 rounded border border-rose-200 bg-rose-50 text-rose-600 text-[11px] font-bold cursor-pointer">Hapus</button></td>
+        </tr>`;
+      }).join('');
+    }
+
+    function renderStickerTable() {
+      const tbody = document.getElementById('stickerTableBody');
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      document.getElementById('btnClearSearch').classList.toggle('hidden', !query);
+      const filtered = stickerState.rows.filter(r => !query || (r.inventory || '').toLowerCase().includes(query) || (r.item || '').toLowerCase().includes(query));
+      document.getElementById('tableSummary').textContent = `Menampilkan ${filtered.length} dari ${stickerState.rows.length} baris Stock Sticker`;
+      if (filtered.length === 0) { tbody.innerHTML = `<tr><td colspan="17" class="py-10 text-[#94a3b8] text-sm">Tidak ada baris Stock Sticker.</td></tr>`; return; }
+      tbody.innerHTML = filtered.map((row, dIdx) => {
+        const idx = stickerState.rows.findIndex(x => x.id === row.id);
+        const bg = dIdx % 2 === 0 ? 'bg-white' : 'bg-zebra';
+        const c = computeStickerRow(row);
+        return `<tr class="${bg} border-b border-[#dce3ec]">
+          <td class="sticky-stk-no border-r border-[#dce3ec] px-2 py-2 font-semibold text-[#64748b]">${dIdx + 1}</td>
+          <td class="sticky-stk-inv border-r border-[#dce3ec] px-1.5 py-1.5"><input type="text" data-stk-field="inventory" data-stkidx="${idx}" value="${escapeHtml(row.inventory)}" class="w-full text-center px-1.5 py-1 rounded bg-transparent font-mono text-xs outline-none" /></td>
+          <td class="sticky-stk-item border-r border-[#dce3ec] px-1.5 py-1.5"><input type="text" data-stk-field="item" data-stkidx="${idx}" value="${escapeHtml(row.item)}" class="w-full text-left px-2 py-1 rounded bg-transparent font-semibold text-xs outline-none" /></td>
+          <td class="border-r border-[var(--brand-accent)]/35 px-1.5 py-1"><input type="number" step="any" data-stk-field="awal1" data-stkidx="${idx}" value="${escapeHtml(row.awal1)}" placeholder="0" class="w-full text-center px-1 py-1 rounded bg-transparent text-xs font-bold outline-none" /></td>
+          ${['s1', 's2', 's3'].map(sk => {
+            const sd = row[sk] || {};
+            const cells = ['m', 'p', 'r'].map(f => `<td class="border-r border-[#dce3ec] px-1 py-1"><input type="number" step="any" data-stk-shift="${sk}" data-stk-field="${f}" data-stkidx="${idx}" value="${escapeHtml(sd[f])}" placeholder="-" class="w-full text-center px-1 py-1 rounded bg-transparent text-xs ${f === 'r' ? 'text-rose-600' : ''} outline-none" /></td>`).join('');
+            const bal = sk === 's1' ? `<td data-stk-calc="awal2" data-stkidx="${idx}" class="border-r border-[var(--brand-accent)]/35 px-2 py-2">${formatCalcDecimal(c.awal2, !c.hasAny, 2)}</td>`
+              : sk === 's2' ? `<td data-stk-calc="awal3" data-stkidx="${idx}" class="border-r border-[var(--brand-accent)]/35 px-2 py-2">${formatCalcDecimal(c.awal3, !c.hasAny, 2)}</td>`
+              : `<td data-stk-calc="akhir3" data-stkidx="${idx}" class="border-r border-[#dce3ec] px-2 py-2 bg-[#e6eef8]/55">${formatCalcDecimal(c.akhir3, !c.hasAny, 2)}</td>`;
+            return cells + bal;
+          }).join('')}
+          <td class="no-print px-1.5 py-1.5"><button type="button" data-stk-action="delete" data-id="${row.id}" class="px-2 py-1 rounded border border-rose-200 bg-rose-50 text-rose-600 text-[11px] font-bold cursor-pointer">Hapus</button></td>
+        </tr>`;
+      }).join('');
+    }
+
+    function renderRumusRollTable() {
+      const tbody = document.getElementById('rumusRollTableBody');
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      document.getElementById('btnClearSearch').classList.toggle('hidden', !query);
+      const filtered = rumusRollState.rows.filter(r => !query || (r.inventory || '').toLowerCase().includes(query) || (r.item || '').toLowerCase().includes(query));
+      document.getElementById('tableSummary').textContent = `Menampilkan ${filtered.length} dari ${rumusRollState.rows.length} baris Rumus Roll`;
+      if (filtered.length === 0) { tbody.innerHTML = `<tr><td colspan="9" class="py-10 text-[#94a3b8] text-sm">Tidak ada baris Rumus Roll.</td></tr>`; return; }
+      tbody.innerHTML = filtered.map((row, dIdx) => {
+        const idx = rumusRollState.rows.findIndex(x => x.id === row.id);
+        const bg = dIdx % 2 === 0 ? 'bg-white' : 'bg-zebra';
+        const c = computeRumusRollRow(row);
+        return `<tr class="${bg} border-b border-[#dce3ec]">
+          <td class="sticky-rr-no border-r border-[#dce3ec] px-2 py-2 font-semibold text-[#64748b]">${dIdx + 1}</td>
+          <td class="sticky-rr-inv border-r border-[#dce3ec] px-1.5 py-1.5"><input type="text" data-rr-field="inventory" data-rridx="${idx}" value="${escapeHtml(row.inventory)}" class="w-full text-center px-1.5 py-1 rounded bg-transparent font-mono text-xs outline-none" /></td>
+          <td class="sticky-rr-item border-r border-[#dce3ec] px-1.5 py-1.5"><input type="text" data-rr-field="item" data-rridx="${idx}" value="${escapeHtml(row.item)}" class="w-full text-left px-2 py-1 rounded bg-transparent font-semibold text-xs outline-none" /></td>
+          <td class="border-r border-[#dce3ec] px-1.5 py-1.5"><input type="number" step="any" data-rr-field="panjang" data-rridx="${idx}" value="${escapeHtml(row.panjang)}" class="w-full text-center px-1.5 py-1 rounded bg-transparent text-xs outline-none" /></td>
+          <td class="border-r border-[#dce3ec] px-1.5 py-1.5"><input type="number" step="any" data-rr-field="eyeMark" data-rridx="${idx}" value="${escapeHtml(row.eyeMark)}" class="w-full text-center px-1.5 py-1 rounded bg-transparent text-xs outline-none" /></td>
+          <td class="border-r border-[var(--brand-accent)]/35 px-1.5 py-1.5"><input type="number" step="any" data-rr-field="gramasi" data-rridx="${idx}" value="${escapeHtml(row.gramasi)}" class="w-full text-center px-1.5 py-1 rounded bg-transparent text-xs font-bold text-[var(--brand-primary)] outline-none" /></td>
+          <td data-rr-calc="jumlahPP" data-rridx="${idx}" class="border-r border-[#dce3ec] px-2 py-2">${formatCalcDecimal(c.jumlahPP, !c.hasInput || !c.validEye, 2)}</td>
+          <td data-rr-calc="produkKg" data-rridx="${idx}" class="border-r border-[#dce3ec] px-2 py-2 bg-[#e6eef8]/55">${formatCalcDecimal(c.produkKg, !c.hasInput || !c.validEye, 3)}</td>
+          <td class="no-print px-1.5 py-1.5"><button type="button" data-rr-action="delete" data-id="${row.id}" class="px-2 py-1 rounded border border-rose-200 bg-rose-50 text-rose-600 text-[11px] font-bold cursor-pointer">Hapus</button></td>
+        </tr>`;
+      }).join('');
+    }
+
+    function computeTotalSoData() {
+      const map = new Map();
+      OPNAME_AREA_SUBTABS.forEach(subCfg => {
+        getOpnameAreaRowsFromStorage(subCfg).forEach(row => {
+          const invRaw = String(row.inventory ?? '').trim(); if (!invRaw) return;
+          const key = invRaw.toLowerCase(), calc = computeOpnameRow(row);
+          if (!map.has(key)) map.set(key, { inventory: invRaw, produk: String(row.produk ?? '').trim(), item: String(row.item ?? '').trim(), stockTotal: 0, hasAny: false });
+          const entry = map.get(key);
+          if (!entry.produk && row.produk) entry.produk = String(row.produk).trim();
+          if (!entry.item && row.item) entry.item = String(row.item).trim();
+          entry.stockTotal += calc.total; if (calc.hasAny) entry.hasAny = true;
+        });
+      });
+      return Array.from(map.values());
+    }
+
+    function renderOpnameTable() {
+      const tbody = document.getElementById('opnameTableBody');
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      document.getElementById('btnClearSearch').classList.toggle('hidden', !query);
+      const subCfg = getOpnameSubtabConfig();
+      const filtered = opnameState.rows.filter(r => !query || (r.produk || '').toLowerCase().includes(query) || (r.inventory || '').toLowerCase().includes(query) || (r.item || '').toLowerCase().includes(query));
+      document.getElementById('tableSummary').textContent = `Stock Opname (${subCfg.label}): ${filtered.length} dari ${opnameState.rows.length} baris`;
+      if (filtered.length === 0) { tbody.innerHTML = `<tr><td colspan="13" class="py-10 text-[#94a3b8] text-sm">Tidak ada baris Stock Opname.</td></tr>`; return; }
+      tbody.innerHTML = filtered.map((row, dIdx) => {
+        const idx = opnameState.rows.findIndex(x => x.id === row.id);
+        const bg = dIdx % 2 === 0 ? 'bg-white' : 'bg-zebra';
+        const c = computeOpnameRow(row);
+        return `<tr class="${bg} border-b border-[#dce3ec]">
+          <td class="sticky-so-no border-r border-[#dce3ec] px-2 py-2 font-semibold text-[#64748b]">${dIdx + 1}</td>
+          <td class="sticky-so-produk border-r border-[#dce3ec] px-1.5 py-1.5"><input type="text" data-op-field="produk" data-opidx="${idx}" value="${escapeHtml(row.produk)}" class="w-full text-left px-2 py-1 rounded bg-transparent font-semibold text-xs outline-none" /></td>
+          <td class="sticky-so-inv border-r border-[#dce3ec] px-1.5 py-1.5"><input type="text" data-op-field="inventory" data-opidx="${idx}" value="${escapeHtml(row.inventory)}" class="w-full text-center px-1.5 py-1 rounded bg-transparent font-mono text-xs outline-none" /></td>
+          <td class="sticky-so-item border-r border-[#dce3ec] px-1.5 py-1.5"><input type="text" list="opnameItemList" data-op-field="item" data-opidx="${idx}" value="${escapeHtml(row.item)}" class="w-full text-center px-1.5 py-1 rounded bg-transparent font-bold text-xs text-[var(--brand-primary)] outline-none" /></td>
+          ${['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7'].map(ck => `<td class="border-r border-[#dce3ec] px-1 py-1"><input type="number" step="any" data-op-field="${ck}" data-opidx="${idx}" value="${escapeHtml(row[ck])}" placeholder="-" class="w-full text-center px-1 py-1 rounded bg-transparent text-xs outline-none" /></td>`).join('')}
+          <td data-op-calc="total" data-opidx="${idx}" class="border-r border-[#dce3ec] px-2 py-2 bg-[#e6eef8]/55">${formatCalcDecimal(c.total, !c.hasAny, 2)}</td>
+          <td class="no-print px-1.5 py-1.5"><button type="button" data-op-action="delete" data-id="${row.id}" class="px-2 py-1 rounded border border-rose-200 bg-rose-50 text-rose-600 text-[11px] font-bold cursor-pointer">Hapus</button></td>
+        </tr>`;
+      }).join('');
+    }
+
+    function renderTotalSoTable() {
+      const tbody = document.getElementById('totalSoTableBody');
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      document.getElementById('btnClearSearch').classList.toggle('hidden', !query);
+      const filtered = computeTotalSoData().filter(r => !query || (r.produk || '').toLowerCase().includes(query) || (r.inventory || '').toLowerCase().includes(query) || (r.item || '').toLowerCase().includes(query));
+      const grand = Math.round(filtered.reduce((s, r) => s + r.stockTotal, 0) * 100) / 100;
+      document.getElementById('tableSummary').textContent = `Total SO: ${filtered.length} Inventory unik • Jumlah Stock Total: ${grand}`;
+      if (filtered.length === 0) { tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-[#94a3b8] text-sm">Belum ada data Inventory dari 6 area Stock Opname.</td></tr>`; return; }
+      tbody.innerHTML = filtered.map((row, idx) => {
+        const bg = idx % 2 === 0 ? 'bg-white' : 'bg-zebra';
+        return `<tr class="${bg} border-b border-[#dce3ec]">
+          <td class="sticky-so-no border-r border-[#dce3ec] px-2 py-2.5 font-semibold text-[#64748b]">${idx + 1}</td>
+          <td class="sticky-so-produk border-r border-[#dce3ec] px-3 py-2.5 text-left font-semibold">${escapeHtml(row.produk || '-')}</td>
+          <td class="sticky-so-inv border-r border-[#dce3ec] px-3 py-2.5 font-mono text-xs">${escapeHtml(row.inventory)}</td>
+          <td class="sticky-so-item border-r border-[#dce3ec] px-3 py-2.5 font-bold text-[var(--brand-primary)]">${escapeHtml(row.item || '-')}</td>
+          <td class="px-3 py-2.5 bg-[#e6eef8]/55 font-extrabold text-[var(--brand-primary)] text-sm">${row.hasAny ? Math.round(row.stockTotal * 100) / 100 : '-'}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function updatePlaningFilterUI() {
+      document.querySelectorAll('.pl-filter-btn').forEach(btn => {
+        const f = btn.dataset.plFilter, isActive = f === planingStatusFilter;
+        btn.className = isActive
+          ? (f === 'done' ? 'pl-filter-btn px-3 py-1 rounded-xl text-xs font-bold border bg-[#2e9e5b] text-white border-emerald-700 cursor-pointer' : 'pl-filter-btn px-3 py-1 rounded-xl text-xs font-bold border bg-[var(--brand-accent)] text-white border-[var(--brand-primary)] cursor-pointer')
+          : 'pl-filter-btn px-3 py-1 rounded-xl text-xs font-bold border bg-white text-[var(--brand-primary)] border-[#dce3ec] cursor-pointer';
+      });
+    }
+    function updatePlaningCalcDOM(idx) {
+      const row = planingState.rows[idx]; if (!row) return;
+      const rollMap = getRumusRollMapForPlaning(), tbody = document.getElementById('planingTableBody');
+      const tpp = tbody.querySelector(`[data-pl-calc="tpp"][data-plidx="${idx}"]`);
+      const tvb = tbody.querySelector(`[data-pl-calc="tvb"][data-plidx="${idx}"]`);
+      if (tpp) tpp.innerHTML = formatPlaningCalcHtml(computePlaningCell(row.kg, row.pp, rollMap));
+      if (tvb) tvb.innerHTML = formatPlaningCalcHtml(computePlaningCell(row.kg, row.vb, rollMap));
+    }
+    function renderPlaningTable() {
+      const tbody = document.getElementById('planingTableBody');
+      const doneTbody = document.getElementById('planingDoneTableBody');
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      document.getElementById('btnClearSearch').classList.toggle('hidden', !query);
+      const rollMap = getRumusRollMapForPlaning(), subCfg = getPlaningSubtabConfig();
+      const matches = r => !query || ['npn', 'noPsdd', 'item', 'domOf', 'pp', 'vb'].some(k => (r[k] || '').toLowerCase().includes(query));
+      const totalActive = planingState.rows.filter(r => !r.selesai).length;
+      const totalDone = planingState.rows.filter(r => !!r.selesai).length;
+      document.getElementById('plCountAll').textContent = planingState.rows.length;
+      document.getElementById('plCountActive').textContent = totalActive;
+      document.getElementById('plCountDone').textContent = totalDone;
+      document.getElementById('planingDoneBadge').textContent = totalDone;
+      updatePlaningFilterUI();
+      document.getElementById('planingActiveSection').classList.toggle('hidden', planingStatusFilter === 'done');
+      document.getElementById('planingDoneSection').classList.toggle('hidden', planingStatusFilter === 'active');
+      const activeFiltered = planingState.rows.filter(r => !r.selesai && matches(r));
+      const doneFiltered = planingState.rows.filter(r => !!r.selesai && matches(r));
+      document.getElementById('tableSummary').textContent = `Planing (${subCfg.name}): ${totalActive} Aktif • ${totalDone} Selesai`;
+      const manualCols = ['mBag', 'partisi', 'tPartisi', 'sticker1', 'tSticker1', 'sticker2', 'tSticker2', 'sticker3', 'tSticker3', 'blister', 'srink'];
+      tbody.innerHTML = activeFiltered.length === 0
+        ? `<tr><td colspan="23" class="py-8 text-[#94a3b8] text-sm">Tidak ada produk aktif.</td></tr>`
+        : activeFiltered.map((row, dIdx) => {
+            const idx = planingState.rows.findIndex(x => x.id === row.id);
+            const bg = dIdx % 2 === 0 ? 'bg-white' : 'bg-zebra';
+            return `<tr class="${bg} border-b border-[#dce3ec]">
+              <td class="sticky-pl-no border-r border-[#dce3ec] px-2 py-2 font-semibold text-[#64748b]">${dIdx + 1}</td>
+              <td class="sticky-pl-npn border-r border-[#dce3ec] px-1.5 py-1.5"><input type="text" data-pl-field="npn" data-plidx="${idx}" value="${escapeHtml(row.npn)}" placeholder="-" class="w-full text-center px-1 py-1 bg-transparent font-mono text-xs outline-none" /></td>
+              <td class="sticky-pl-psdd border-r border-[#dce3ec] px-1.5 py-1.5"><input type="text" data-pl-field="noPsdd" data-plidx="${idx}" value="${escapeHtml(row.noPsdd)}" placeholder="-" class="w-full text-center px-1 py-1 bg-transparent font-mono text-xs outline-none" /></td>
+              <td class="sticky-pl-item border-r border-[#dce3ec] px-1.5 py-1.5"><input type="text" data-pl-field="item" data-plidx="${idx}" value="${escapeHtml(row.item)}" placeholder="Nama item" class="w-full text-left px-2 py-1 bg-transparent font-semibold text-xs outline-none" /></td>
+              <td class="border-r border-[#dce3ec] px-1 py-1"><input type="text" data-pl-field="domOf" data-plidx="${idx}" value="${escapeHtml(row.domOf)}" placeholder="DOM/OF" class="w-full text-center px-1 py-1 bg-transparent text-xs font-bold text-[var(--brand-primary)] outline-none" /></td>
+              <td class="border-r border-[#dce3ec] px-1 py-1"><input type="text" data-pl-field="box" data-plidx="${idx}" value="${escapeHtml(row.box)}" placeholder="-" class="w-full text-center px-1 py-1 bg-transparent text-xs outline-none" /></td>
+              <td class="border-r border-[var(--brand-accent)]/35 px-1 py-1"><input type="number" step="any" data-pl-field="kg" data-plidx="${idx}" value="${escapeHtml(row.kg)}" placeholder="0" class="w-full text-center px-1 py-1 bg-transparent text-xs font-bold outline-none" /></td>
+              <td class="border-r border-[#dce3ec] px-1 py-1"><input type="text" list="rumusRollInvList" data-pl-field="pp" data-plidx="${idx}" value="${escapeHtml(row.pp)}" placeholder="Kode Inv" class="w-full text-center px-1 py-1 bg-transparent font-mono text-xs outline-none" /></td>
+              <td data-pl-calc="tpp" data-plidx="${idx}" class="border-r border-[var(--brand-accent)]/35 px-2 py-2 bg-[#e6eef8]/55">${formatPlaningCalcHtml(computePlaningCell(row.kg, row.pp, rollMap))}</td>
+              <td class="border-r border-[#dce3ec] px-1 py-1"><input type="text" list="rumusRollInvList" data-pl-field="vb" data-plidx="${idx}" value="${escapeHtml(row.vb)}" placeholder="Kode Inv" class="w-full text-center px-1 py-1 bg-transparent font-mono text-xs outline-none" /></td>
+              <td data-pl-calc="tvb" data-plidx="${idx}" class="border-r border-[var(--brand-accent)]/35 px-2 py-2 bg-[#e6eef8]/55">${formatPlaningCalcHtml(computePlaningCell(row.kg, row.vb, rollMap))}</td>
+              ${manualCols.map(mc => `<td class="border-r border-[#dce3ec] px-1 py-1"><input type="text" data-pl-field="${mc}" data-plidx="${idx}" value="${escapeHtml(row[mc])}" placeholder="-" class="w-full text-center px-1 py-1 bg-transparent text-xs outline-none" /></td>`).join('')}
+              <td class="no-print px-2 py-1.5">
+                <div class="flex items-center justify-center gap-1.5">
+                  <button type="button" data-pl-action="toggle-done" data-id="${row.id}" class="px-2.5 py-1 rounded-lg border border-[#8ed0a8] bg-[#e6f4ec] text-[#248249] text-[11px] font-bold cursor-pointer">✓ Selesai</button>
+                  <button type="button" data-pl-action="delete" data-id="${row.id}" class="px-2 py-1 rounded-lg border border-rose-200 bg-rose-50 text-rose-600 text-[11px] font-bold cursor-pointer">Hapus</button>
+                </div>
+              </td>
+            </tr>`;
+          }).join('');
+      doneTbody.innerHTML = doneFiltered.length === 0
+        ? `<tr><td colspan="13" class="py-7 text-[#248249]/70 text-xs sm:text-sm font-medium">Belum ada produk yang selesai.</td></tr>`
+        : doneFiltered.map((row, dIdx) => {
+            const tpp = computePlaningCell(row.kg, row.pp, rollMap), tvb = computePlaningCell(row.kg, row.vb, rollMap);
+            return `<tr class="bg-[#e6f4ec] border-b border-emerald-100">
+              <td class="border-r border-emerald-100 px-2 py-2 font-semibold text-[#1d6b3c]">${dIdx + 1}</td>
+              <td class="border-r border-emerald-100 px-2 py-2 font-mono text-xs">${escapeHtml(row.npn || '-')}</td>
+              <td class="border-r border-emerald-100 px-2 py-2 font-mono text-xs">${escapeHtml(row.noPsdd || '-')}</td>
+              <td class="border-r border-emerald-100 px-2 py-2 text-left font-bold">${escapeHtml(row.item || '-')}</td>
+              <td class="border-r border-emerald-100 px-2 py-2 font-bold text-[var(--brand-primary)]">${escapeHtml(row.domOf || '-')}</td>
+              <td class="border-r border-emerald-100 px-2 py-2">${escapeHtml(row.box || '-')}</td>
+              <td class="border-r border-emerald-100 px-2 py-2 font-bold">${escapeHtml(row.kg || '-')}</td>
+              <td class="border-r border-emerald-100 px-2 py-2 font-mono text-xs">${escapeHtml(row.pp || '-')}</td>
+              <td class="border-r border-emerald-100 px-2 py-2 font-bold text-[var(--brand-primary)]">${tpp.valid ? tpp.text : '-'}</td>
+              <td class="border-r border-emerald-100 px-2 py-2 font-mono text-xs">${escapeHtml(row.vb || '-')}</td>
+              <td class="border-r border-emerald-100 px-2 py-2 font-bold text-[var(--brand-primary)]">${tvb.valid ? tvb.text : '-'}</td>
+              <td class="border-r border-emerald-100 px-2 py-2"><span class="px-2 py-0.5 rounded-full bg-white border border-[#8ed0a8] text-[#1d6b3c] text-[11px] font-bold">✓ Selesai</span></td>
+              <td class="no-print px-2 py-2">
+                <div class="flex items-center justify-center gap-1.5">
+                  <button type="button" data-pl-action="toggle-done" data-id="${row.id}" class="px-2.5 py-1 rounded-lg border border-[#cbd5e1] bg-white text-[var(--brand-primary)] text-[11px] font-bold cursor-pointer">Kembalikan</button>
+                  <button type="button" data-pl-action="delete" data-id="${row.id}" class="px-2 py-1 rounded-lg border border-rose-200 bg-rose-50 text-rose-600 text-[11px] font-bold cursor-pointer">Hapus</button>
+                </div>
+              </td>
+            </tr>`;
+          }).join('');
+    }
+
+    function openProductModal(prodId) {
+      editingProductId = prodId;
+      document.getElementById('mMult1').innerHTML = buildMultiplierOptions(0);
+      document.getElementById('mMult2').innerHTML = buildMultiplierOptions(0);
+      if (!prodId) {
+        document.getElementById('modalTitle').textContent = 'Tambah Produk';
+        document.getElementById('inputNamaProduk').value = ''; document.getElementById('inputKodeProduk').value = ''; document.getElementById('inputSelesai').checked = false;
+        document.getElementById('mInv0').value = ''; document.getElementById('mAwal0').value = '';
+        document.getElementById('mItem1').value = '-'; document.getElementById('mInv1').value = ''; document.getElementById('mAwal1').value = ''; document.getElementById('mMult1').value = '0';
+        document.getElementById('mItem2').value = '-'; document.getElementById('mInv2').value = ''; document.getElementById('mAwal2').value = ''; document.getElementById('mMult2').value = '0';
+      } else {
+        const prod = packingState.products.find(p => p.id === prodId); if (!prod) return;
+        document.getElementById('modalTitle').textContent = `Edit Produk — ${prod.nama}`;
+        document.getElementById('inputNamaProduk').value = prod.nama || ''; document.getElementById('inputKodeProduk').value = prod.kode || ''; document.getElementById('inputSelesai').checked = !!prod.selesai;
+        document.getElementById('mInv0').value = prod.rows[0].noInv || ''; document.getElementById('mAwal0').value = prod.rows[0].awal1 || '';
+        document.getElementById('mItem1').value = prod.rows[1].item || '-'; document.getElementById('mInv1').value = prod.rows[1].noInv || ''; document.getElementById('mAwal1').value = prod.rows[1].awal1 || ''; document.getElementById('mMult1').value = String(prod.rows[1].mult?.s1 ?? 0);
+        document.getElementById('mItem2').value = prod.rows[2].item || '-'; document.getElementById('mInv2').value = prod.rows[2].noInv || ''; document.getElementById('mAwal2').value = prod.rows[2].awal1 || ''; document.getElementById('mMult2').value = String(prod.rows[2].mult?.s1 ?? 0);
+      }
+      const modal = document.getElementById('productModal');
+      modal.classList.remove('hidden');
+      modal.style.display = 'flex';
+    }
+    function closeProductModal() {
+      const modal = document.getElementById('productModal');
+      modal.classList.add('hidden');
+      modal.style.display = 'none';
+      editingProductId = null;
+    }
+
+    function downloadCSV(rows, filename) {
+      const csv = rows.map(r => r.map(c => `"${String(c ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+    }
+    function exportCurrentTabCSV() {
+      const suffix = `_${activeDateIso}.csv`;
+      if (isRollTab()) {
+        const rows = [['STOCK ROLL'], [], ['No', 'Inventory', 'Item', 'Gramasi', 'L6', 'L7', 'Masuk', 'L6', 'L7', 'Masuk', 'L6', 'L7', 'Masuk', 'L6', 'L7']];
+        rollState.rows.forEach((r, i) => rows.push([i + 1, r.inventory, r.item, r.gramasi, r.c1_l6, r.c1_l7, r.c1_m, r.c2_l6, r.c2_l7, r.c2_m, r.c3_l6, r.c3_l7, r.c3_m, r.c4_l6, r.c4_l7]));
+        downloadCSV(rows, 'Stock_Roll' + suffix);
+      } else if (isStickerTab()) {
+        const rows = [['STOCK STICKER'], [], ['No', 'Inventory', 'Item', 'Awal 1', 'M1', 'P1', 'R1', 'Awal 2', 'M2', 'P2', 'R2', 'Awal 3', 'M3', 'P3', 'R3', 'Akhir 3']];
+        stickerState.rows.forEach((r, i) => { const c = computeStickerRow(r); rows.push([i + 1, r.inventory, r.item, r.awal1 || '-', r.s1?.m || '-', r.s1?.p || '-', r.s1?.r || '-', c.hasAny ? c.awal2 : '-', r.s2?.m || '-', r.s2?.p || '-', r.s2?.r || '-', c.hasAny ? c.awal3 : '-', r.s3?.m || '-', r.s3?.p || '-', r.s3?.r || '-', c.hasAny ? c.akhir3 : '-']); });
+        downloadCSV(rows, 'Stock_Sticker' + suffix);
+      } else if (isRumusRollTab()) {
+        const rows = [['RUMUS ROLL'], [], ['No', 'Inventory', 'Item', 'Panjang (cm)', 'Eye Mark', 'Gramasi (g)', 'Jumlah PP (pcs)', 'Produk (kg)']];
+        rumusRollState.rows.forEach((r, i) => { const c = computeRumusRollRow(r); rows.push([i + 1, r.inventory, r.item, r.panjang || '-', r.eyeMark || '-', r.gramasi || '-', (c.hasInput && c.validEye) ? Math.round(c.jumlahPP * 100) / 100 : '-', (c.hasInput && c.validEye) ? Math.round(c.produkKg * 1000) / 1000 : '-']); });
+        downloadCSV(rows, 'Rumus_Roll' + suffix);
+      } else if (isTotalSoSubtab()) {
+        const rows = [['TOTAL SO'], [], ['No', 'Produk', 'Inventory', 'Item', 'Stock Total']];
+        computeTotalSoData().forEach((r, i) => rows.push([i + 1, r.produk || '-', r.inventory, r.item || '-', r.hasAny ? Math.round(r.stockTotal * 100) / 100 : '-']));
+        downloadCSV(rows, 'Stock_Opname_Total_SO' + suffix);
+      } else if (isOpnameTab()) {
+        const subCfg = getOpnameSubtabConfig();
+        const rows = [[`STOCK OPNAME — ${subCfg.label}`], [], ['No', 'Produk', 'Inventory', 'Item', '1', '2', '3', '4', '5', '6', '7', 'Total']];
+        opnameState.rows.forEach((r, i) => { const c = computeOpnameRow(r); rows.push([i + 1, r.produk, r.inventory, r.item, r.c1 || '-', r.c2 || '-', r.c3 || '-', r.c4 || '-', r.c5 || '-', r.c6 || '-', r.c7 || '-', c.hasAny ? Math.round(c.total * 100) / 100 : '-']); });
+        downloadCSV(rows, `Stock_Opname_${subCfg.id}` + suffix);
+      } else if (isPlaningTab()) {
+        const subCfg = getPlaningSubtabConfig(), rollMap = getRumusRollMapForPlaning();
+        const rows = [[`PLANING — ${subCfg.name}`], [], ['No', 'NPN', 'No.PSDD', 'ITEM', 'DOM/OF', 'Box', 'Kg', 'PP', 'T.PP', 'VB', 'T.VB', 'Status']];
+        planingState.rows.forEach((r, i) => {
+          const tpp = computePlaningCell(r.kg, r.pp, rollMap), tvb = computePlaningCell(r.kg, r.vb, rollMap);
+          rows.push([i + 1, r.npn, r.noPsdd, r.item, r.domOf, r.box, r.kg, r.pp, tpp.valid ? tpp.text : '-', r.vb, tvb.valid ? tvb.text : '-', r.selesai ? 'Selesai' : 'Aktif']);
+        });
+        downloadCSV(rows, `Planing_${subCfg.name.replace(/\s+/g, '_')}.csv`);
+      } else {
+        const tabName = getTabDisplayName(activeTab);
+        const rows = [[tabName.toUpperCase()], [], ['NO', 'Produk', 'Kode', 'Item', 'NO INVENTORY', 'AWAL 1', 'M1', 'P1', 'R1', 'AWAL 2', 'M2', 'P2', 'R2', 'AWAL 3', 'M3', 'P3', 'R3', 'AKHIR 3']];
+        let no = 1;
+        packingState.products.forEach(p => {
+          const calcArr = computeProduct(p);
+          p.rows.forEach((r, rIdx) => {
+            const c = calcArr[rIdx];
+            rows.push([no++, p.nama, p.kode, r.item, r.noInv || '-', r.awal1 || '-', r.s1?.m || '-', Math.round(c.pakai.s1 * 100) / 100, r.s1?.r || '-', c.hasAny ? c.awal2 : '-', r.s2?.m || '-', Math.round(c.pakai.s2 * 100) / 100, r.s2?.r || '-', c.hasAny ? c.awal3 : '-', r.s3?.m || '-', Math.round(c.pakai.s3 * 100) / 100, r.s3?.r || '-', c.hasAny ? c.akhir3 : '-']);
+          });
+        });
+        downloadCSV(rows, `${tabName.replace(/\s+/g, '_')}` + suffix);
+      }
+      showToast('File CSV berhasil diunduh!');
+    }
+
+    function copyToNextDay() {
+      const nextIso = addDaysIso(activeDateIso, 1);
+      if (isStickerTab()) {
+        openConfirm('Salin ke Hari Berikutnya', `Salin Akhir Shift 3 tanggal ${activeDateIso} ke ${nextIso}?`, () => {
+          const nextRows = JSON.parse(JSON.stringify(stickerState.rows));
+          nextRows.forEach(r => { const c = computeStickerRow(r); r.awal1 = c.hasAny ? String(Math.round(c.akhir3 * 100) / 100) : ''; r.s1 = { m: '', p: '', r: '' }; r.s2 = { m: '', p: '', r: '' }; r.s3 = { m: '', p: '', r: '' }; });
+          activeDateIso = nextIso; stickerState = { meta: { ...stickerState.meta, tanggal: formatIndonesianDate(parseIsoDate(nextIso)) }, rows: nextRows };
+          saveState(); renderMeta(); updateHeaderAndTabsUI(); renderStickerTable(); showToast(`Berhasil disalin ke ${nextIso}!`);
+        });
+        return;
+      }
+      openConfirm('Salin ke Hari Berikutnya', `Salin Akhir Shift 3 tanggal ${activeDateIso} ke ${nextIso}?`, () => {
+        const nextProds = JSON.parse(JSON.stringify(packingState.products));
+        nextProds.forEach(p => {
+          const calcArr = computeProduct(p);
+          p.rows.forEach((r, rIdx) => {
+            const c = calcArr[rIdx];
+            r.awal1 = c.hasAny ? (c.keepBracket ? `${Math.round(c.akhir3 * 100) / 100} (${c.keepBracket})` : String(Math.round(c.akhir3 * 100) / 100)) : '';
+            r.s1 = rIdx === 0 ? { m: '', p: '', r: '' } : { m: '', r: '' };
+            r.s2 = rIdx === 0 ? { m: '', p: '', r: '' } : { m: '', r: '' };
+            r.s3 = rIdx === 0 ? { m: '', p: '', r: '' } : { m: '', r: '' };
+          });
+        });
+        activeDateIso = nextIso; packingState = { meta: { ...packingState.meta, tanggal: formatIndonesianDate(parseIsoDate(nextIso)) }, products: nextProds };
+        saveState(); renderMeta(); updateHeaderAndTabsUI(); renderPackingTable(); showToast(`Berhasil disalin ke ${nextIso}!`);
+      });
+    }
+
+    function loadUsers() {
+      try {
+        const raw = localStorage.getItem(USERS_STORAGE_KEY);
+        if (raw) { const p = JSON.parse(raw); if (Array.isArray(p)) { usersList = p; return; } }
+      } catch (e) {}
+      usersList = JSON.parse(JSON.stringify(DEFAULT_USERS));
+    }
+    function saveUsers() {
+      try { localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(usersList)); } catch (e) {}
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run
+          .withFailureHandler(function () {
+            showToast('Gagal menyinkronkan perubahan akun ke database', 'error');
+          })
+          .saveUsersToSheet(usersList);
+      }
+    }
+
+    function getValidSessionUser() {
+      try {
+        const raw = window.sessionStorage.getItem(SESSION_STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.username || !parsed.role) return null;
+        const found = usersList.find(u => u.username.toLowerCase() === String(parsed.username).toLowerCase() && u.role === parsed.role);
+        return found ? { username: found.username, role: found.role } : null;
+      } catch (e) { return null; }
+    }
+
+    function applyAuthUI() {
+      const overlay = document.getElementById('loginOverlay');
+      const badge = document.getElementById('currentUserBadge');
+      const banner = document.getElementById('readOnlyBanner');
+      if (!currentUser) {
+        document.body.classList.add('auth-locked');
+        document.body.classList.remove('role-admin', 'role-user');
+        if (banner) banner.classList.add('hidden');
+        if (overlay) { overlay.classList.remove('hidden'); overlay.classList.add('auth-visible'); }
+        return;
+      }
+      document.body.classList.remove('auth-locked');
+      if (overlay) { overlay.classList.remove('auth-visible'); overlay.classList.add('hidden'); }
+      const roleLabel = currentUser.role === 'admin' ? 'Admin' : 'User';
+      if (badge) badge.textContent = `${currentUser.username} (${roleLabel})`;
+      if (currentUser.role === 'admin') {
+        document.body.classList.add('role-admin'); document.body.classList.remove('role-user');
+        if (banner) banner.classList.add('hidden');
+      } else {
+        document.body.classList.add('role-user'); document.body.classList.remove('role-admin');
+        if (banner) banner.classList.remove('hidden');
+      }
+    }
+
+    function renderUsersTable() {
+      const tbody = document.getElementById('usersTableBody'); if (!tbody) return;
+      tbody.innerHTML = usersList.map((u, idx) => {
+        const isSelf = currentUser && currentUser.username.toLowerCase() === u.username.toLowerCase();
+        const roleBadge = u.role === 'admin' ? '<span class="px-2 py-0.5 rounded-full bg-[#e6eef8] text-[var(--brand-primary)] text-[10px] font-bold">Admin</span>' : '<span class="px-2 py-0.5 rounded-full bg-[#f4f7fa] text-[#64748b] text-[10px] font-bold">User</span>';
+        return `<tr class="${idx % 2 === 0 ? 'bg-white' : 'bg-zebra'}">
+          <td class="px-3 py-2 border-r border-[#dce3ec] font-semibold text-[#64748b]">${idx + 1}</td>
+          <td class="px-3 py-2 border-r border-[#dce3ec] text-left font-bold">${escapeHtml(u.username)} ${isSelf ? '<span class="text-[10px] text-[#2e9e5b]">(Aktif)</span>' : ''}</td>
+          <td class="px-3 py-2 border-r border-[#dce3ec] font-mono text-[#64748b]">${escapeHtml(u.password)}</td>
+          <td class="px-3 py-2 border-r border-[#dce3ec]">${roleBadge}</td>
+          <td class="px-3 py-2">${isSelf ? '<span class="text-[10px] text-[#94a3b8]">Dipakai</span>' : `<button type="button" data-del-user="${escapeHtml(u.username)}" class="px-2.5 py-1 rounded-lg border border-rose-200 bg-rose-50 text-rose-600 text-[11px] font-bold cursor-pointer">Hapus</button>`}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadUsers();
+      currentUser = getValidSessionUser();
+      applyAuthUI();
+
+      loadPreferences();
+      if (currentUser) {
+        activeTab = 'domestik';
+        try { localStorage.setItem(ACTIVE_TAB_STORAGE_KEY, 'domestik'); } catch (e) {}
+        loadTabState('domestik');
+      }
+      renderMeta();
+      updateHeaderAndTabsUI();
+      applyFreezeUI();
+      renderActiveTable();
+
+      document.getElementById('loginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const u = document.getElementById('loginUsername').value.trim();
+        const p = document.getElementById('loginPassword').value.trim();
+        const errEl = document.getElementById('loginError');
+        const found = usersList.find(x => x.username.toLowerCase() === u.toLowerCase() && x.password === p);
+        if (!found) {
+          errEl.textContent = 'Username atau password salah.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        errEl.classList.add('hidden');
+        currentUser = { username: found.username, role: found.role };
+        try { window.sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(currentUser)); } catch (err) {}
+
+        const loadingEl = document.getElementById('loadingOverlay');
+        const welcomeEl = document.getElementById('loadingWelcomeText');
+        const barEl = document.getElementById('loadingProgressBar');
+        if (welcomeEl) welcomeEl.textContent = `Welcome, ${found.username}`;
+        if (barEl) { barEl.classList.remove('loading-bar-run'); void barEl.offsetWidth; barEl.classList.add('loading-bar-run'); }
+        if (loadingEl) { loadingEl.classList.remove('hidden'); loadingEl.style.display = 'flex'; loadingEl.style.opacity = '1'; }
+
+        activeTab = 'domestik';
+        try { localStorage.setItem(ACTIVE_TAB_STORAGE_KEY, 'domestik'); } catch (err) {}
+        loadTabState('domestik');
+
+        setTimeout(() => {
+          applyAuthUI(); renderMeta(); updateHeaderAndTabsUI(); applyFreezeUI(); renderActiveTable();
+          if (loadingEl) {
+            loadingEl.style.opacity = '0';
+            setTimeout(() => { loadingEl.classList.add('hidden'); loadingEl.style.display = 'none'; loadingEl.style.opacity = '1'; showToast(`Selamat datang, ${found.username}!`); }, 350);
+          }
+        }, 2000);
+      });
+
+      document.getElementById('btnLogout').addEventListener('click', () => {
+        const username = currentUser ? currentUser.username : 'Pengguna';
+        closeMobileSidebar();
+        const usersModal = document.getElementById('usersModal');
+        if (usersModal) { usersModal.classList.add('hidden'); usersModal.style.display = 'none'; }
+
+        const logoutEl = document.getElementById('logoutOverlay');
+        const farewellEl = document.getElementById('logoutFarewellText');
+        const subEl = document.getElementById('logoutSubText');
+        const barEl = document.getElementById('logoutProgressBar');
+        if (farewellEl) farewellEl.textContent = `Thank you ${username}`;
+        if (subEl) subEl.textContent = "If u need me, i'm always here for you";
+        if (barEl) { barEl.classList.remove('logout-bar-run'); void barEl.offsetWidth; barEl.classList.add('logout-bar-run'); }
+        if (logoutEl) { logoutEl.classList.remove('hidden'); logoutEl.style.display = 'flex'; logoutEl.style.opacity = '1'; }
+
+        currentUser = null;
+        try { window.sessionStorage.removeItem(SESSION_STORAGE_KEY); window.localStorage.removeItem(SESSION_STORAGE_KEY); } catch (e) {}
+
+        setTimeout(() => {
+          applyAuthUI();
+          if (logoutEl) {
+            logoutEl.style.opacity = '0';
+            setTimeout(() => { logoutEl.classList.add('hidden'); logoutEl.style.display = 'none'; logoutEl.style.opacity = '1'; showToast('Anda telah keluar dari akun', 'info'); }, 350);
+          } else showToast('Anda telah keluar dari akun', 'info');
+        }, 3000);
+      });
+
+      document.getElementById('btnManageUsers').addEventListener('click', () => {
+        if (!isAdmin()) { showToast('Hanya Admin yang dapat mengelola akun', 'error'); return; }
+        closeMobileSidebar(); renderUsersTable();
+        const modal = document.getElementById('usersModal'); modal.classList.remove('hidden'); modal.style.display = 'flex';
+      });
+      document.getElementById('btnCloseUsersModal').addEventListener('click', () => {
+        const modal = document.getElementById('usersModal'); modal.classList.add('hidden'); modal.style.display = 'none';
+      });
+      document.getElementById('addUserForm').addEventListener('submit', (e) => {
+        e.preventDefault(); if (!isAdmin()) return;
+        const u = document.getElementById('newUsername').value.trim(), p = document.getElementById('newPassword').value.trim(), r = document.getElementById('newRole').value === 'admin' ? 'admin' : 'user';
+        if (!u || p.length < 4) { showToast('Username wajib diisi & password min. 4 karakter', 'error'); return; }
+        if (usersList.some(x => x.username.toLowerCase() === u.toLowerCase())) { showToast('Username sudah terdaftar', 'error'); return; }
+        usersList.push({ username: u, password: p, role: r }); saveUsers();
+        document.getElementById('newUsername').value = ''; document.getElementById('newPassword').value = '';
+        renderUsersTable(); showToast(`Akun "${u}" berhasil dibuat & disimpan permanen`);
+      });
+      document.getElementById('usersTableBody').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-del-user]'); if (!btn || !isAdmin()) return;
+        const target = btn.dataset.delUser;
+        const targetObj = usersList.find(u => u.username.toLowerCase() === target.toLowerCase());
+        if (targetObj && targetObj.role === 'admin') {
+          const adminCount = usersList.filter(u => u.role === 'admin').length;
+          if (adminCount <= 1) {
+            showToast('Minimal harus ada 1 akun Admin aktif', 'error');
+            return;
+          }
+        }
+        openConfirm('Hapus Akun', `Yakin hapus akun "${target}"?`, () => {
+          usersList = usersList.filter(u => u.username.toLowerCase() !== target.toLowerCase());
+          saveUsers(); renderUsersTable(); showToast(`Akun "${target}" dihapus`);
+        });
+      });
+
+      document.getElementById('btnToggleSidebarCollapse').addEventListener('click', () => {
+        const sb = document.getElementById('appSidebar');
+        sb.classList.toggle('sidebar-collapsed');
+        try { localStorage.setItem(SIDEBAR_COLLAPSED_KEY, String(sb.classList.contains('sidebar-collapsed'))); } catch (e) {}
+      });
+      document.getElementById('btnOpenMobileSidebar').addEventListener('click', () => {
+        document.getElementById('appSidebar').classList.add('mobile-open');
+        document.getElementById('sidebarBackdrop').classList.remove('hidden');
+      });
+      document.getElementById('btnCloseMobileSidebar').addEventListener('click', closeMobileSidebar);
+      document.getElementById('sidebarBackdrop').addEventListener('click', closeMobileSidebar);
+
+      document.getElementById('btnPrevDate').addEventListener('click', () => changeActiveDate(addDaysIso(activeDateIso, -1)));
+      document.getElementById('btnNextDate').addEventListener('click', () => changeActiveDate(addDaysIso(activeDateIso, 1)));
+      document.getElementById('btnTodayDate').addEventListener('click', () => changeActiveDate(formatIsoDate(new Date())));
+      document.getElementById('pageDatePicker').addEventListener('change', (e) => { if (e.target.value) changeActiveDate(e.target.value); });
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+      document.querySelectorAll('.subtab-btn').forEach(btn => btn.addEventListener('click', () => switchOpnameSubtab(btn.dataset.subtab)));
+
+      document.getElementById('btnAddPlaningSubtab').addEventListener('click', () => {
+        const newId = 'planing_' + Date.now(), newName = `Planing ${planingSubtabs.length + 1}`;
+        planingSubtabs.push({ id: newId, name: newName }); savePlaningSubtabs(); switchPlaningSubtab(newId);
+      });
+      document.getElementById('planingSubtabsList').addEventListener('click', (e) => {
+        const sw = e.target.closest('[data-pl-subtab]'); if (sw) { switchPlaningSubtab(sw.dataset.plSubtab); return; }
+        const rn = e.target.closest('[data-pl-rename]');
+        if (rn) {
+          const sub = planingSubtabs.find(s => s.id === rn.dataset.plRename); if (!sub) return;
+          renameTarget = { type: 'planingSubtab', subId: sub.id };
+          document.getElementById('renameModalTitle').textContent = 'Ganti Nama Sub-Halaman';
+          document.getElementById('inputRename').value = sub.name;
+          const rm = document.getElementById('renameModal'); rm.classList.remove('hidden'); rm.style.display = 'flex'; return;
+        }
+        const dl = e.target.closest('[data-pl-delete]');
+        if (dl && planingSubtabs.length > 1) {
+          const sub = planingSubtabs.find(s => s.id === dl.dataset.plDelete); if (!sub) return;
+          openConfirm('Hapus Sub-Halaman', `Hapus "${sub.name}"?`, () => {
+            planingSubtabs = planingSubtabs.filter(s => s.id !== sub.id); savePlaningSubtabs();
+            if (activePlaningSubtab === sub.id) activePlaningSubtab = planingSubtabs[0].id;
+            switchPlaningSubtab(activePlaningSubtab);
+          });
+        }
+      });
+
+      const btnImportPlaningExcel = document.getElementById('btnImportPlaningExcel');
+      const planingExcelInput = document.getElementById('planingExcelInput');
+      if (btnImportPlaningExcel && planingExcelInput) {
+        btnImportPlaningExcel.addEventListener('click', () => {
+          if (!isAdmin()) { showToast('Hanya Admin yang dapat mengimpor Excel', 'error'); return; }
+          if (!isPlaningTab()) return;
+          if (typeof XLSX === 'undefined') { showToast('Library Excel belum termuat', 'error'); return; }
+          planingExcelInput.value = '';
+          planingExcelInput.click();
+        });
+        planingExcelInput.addEventListener('change', (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            try {
+              const data = new Uint8Array(ev.target.result);
+              const workbook = XLSX.read(data, { type: 'array' });
+              const worksheet = workbook.Sheets[workbook.SheetNames[0]];
+              const aoa = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: '' });
+              if (!aoa || aoa.length < 2) { showToast('File Excel kosong atau tidak ada data.', 'error'); return; }
+
+              const fileHeaders = aoa[0].map(h => String(h ?? '').trim());
+              const fileHeaderMap = {};
+              fileHeaders.forEach((h, idx) => { if (h) fileHeaderMap[h.toLowerCase()] = idx; });
+
+              const missingHeaders = PLANING_REQUIRED_HEADERS.filter(req => fileHeaderMap[req.toLowerCase()] === undefined);
+              if (missingHeaders.length > 0) {
+                showToast(`Nama kolom tidak sesuai! Kurang: ${missingHeaders.slice(0, 5).join(', ')}${missingHeaders.length > 5 ? '...' : ''}`, 'error');
+                return;
+              }
+
+              const newRows = [];
+              for (let r = 1; r < aoa.length; r++) {
+                const rawRow = aoa[r];
+                if (!rawRow || rawRow.every(cell => String(cell ?? '').trim() === '')) continue;
+                const rowObj = { id: 'pl-xl-' + Date.now() + '-' + r, selesai: false };
+                PLANING_REQUIRED_HEADERS.forEach(h => {
+                  const colIdx = fileHeaderMap[h.toLowerCase()];
+                  const key = PLANING_HEADER_TO_KEY[h];
+                  rowObj[key] = rawRow[colIdx] !== undefined && rawRow[colIdx] !== null ? String(rawRow[colIdx]).trim() : '';
+                });
+                newRows.push(rowObj);
+              }
+              if (newRows.length === 0) { showToast('Tidak ada baris data valid di file Excel.', 'error'); return; }
+
+              openConfirm('Import Data Excel', `Ditemukan ${newRows.length} baris dari "${file.name}". Tambahkan ke tabel Planing aktif?`, () => {
+                planingState.rows.push(...newRows);
+                saveState();
+                renderPlaningTable();
+                showToast(`Berhasil mengimpor ${newRows.length} baris!`);
+              });
+            } catch (err) {
+              showToast('Gagal membaca file Excel.', 'error');
+            }
+          };
+          reader.readAsArrayBuffer(file);
+        });
+      }
+
+      document.getElementById('btnRenameTab3').addEventListener('click', (e) => {
+        e.stopPropagation(); renameTarget = { type: 'tab3', subId: null };
+        document.getElementById('renameModalTitle').textContent = 'Ganti Nama Tab 3';
+        document.getElementById('inputRename').value = tab3CustomName;
+        const rm = document.getElementById('renameModal'); rm.classList.remove('hidden'); rm.style.display = 'flex';
+      });
+      const closeRenameModal = () => { const rm = document.getElementById('renameModal'); rm.classList.add('hidden'); rm.style.display = 'none'; };
+      document.getElementById('btnCloseRename').addEventListener('click', closeRenameModal);
+      document.getElementById('btnCancelRename').addEventListener('click', closeRenameModal);
+      document.getElementById('btnSaveRename').addEventListener('click', () => {
+        const val = document.getElementById('inputRename').value.trim(); if (!val) return;
+        if (renameTarget.type === 'tab3') { tab3CustomName = val; try { localStorage.setItem(TAB3_NAME_STORAGE_KEY, val); } catch (e) {} }
+        else { const sub = planingSubtabs.find(s => s.id === renameTarget.subId); if (sub) { sub.name = val; savePlaningSubtabs(); if (activePlaningSubtab === sub.id) { planingState.meta.line = val; saveState(); renderMeta(); } } }
+        closeRenameModal(); updateHeaderAndTabsUI();
+      });
+
+      document.getElementById('btnToggleFreeze').addEventListener('click', () => {
+        freezePanes = !freezePanes; try { localStorage.setItem(FREEZE_STORAGE_KEY, String(freezePanes)); } catch (e) {} applyFreezeUI();
+      });
+      document.getElementById('btnAddProduct').addEventListener('click', () => {
+        if (isTotalSoSubtab()) return;
+        if (isRollTab()) { rollState.rows.push({ id: 'roll-' + Date.now(), inventory: '', item: '', gramasi: '', c1_l6: '', c1_l7: '', c1_m: '', c2_l6: '', c2_l7: '', c2_m: '', c3_l6: '', c3_l7: '', c3_m: '', c4_l6: '', c4_l7: '' }); saveState(); renderRollTable(); }
+        else if (isStickerTab()) { stickerState.rows.push({ id: 'stk-' + Date.now(), inventory: '', item: '', awal1: '', s1: { m: '', p: '', r: '' }, s2: { m: '', p: '', r: '' }, s3: { m: '', p: '', r: '' } }); saveState(); renderStickerTable(); }
+        else if (isRumusRollTab()) { rumusRollState.rows.push({ id: 'rr-' + Date.now(), inventory: '', item: '', panjang: '', eyeMark: '', gramasi: '' }); saveState(); renderRumusRollTable(); }
+        else if (isOpnameTab()) { opnameState.rows.push({ id: 'op-' + Date.now(), produk: '', inventory: '', item: '', c1: '', c2: '', c3: '', c4: '', c5: '', c6: '', c7: '' }); saveState(); renderOpnameTable(); }
+        else if (isPlaningTab()) { planingState.rows.push({ id: 'pl-' + Date.now(), npn: '', noPsdd: '', item: '', domOf: '', box: '', kg: '', pp: '', vb: '', mBag: '', partisi: '', tPartisi: '', sticker1: '', tSticker1: '', sticker2: '', tSticker2: '', sticker3: '', tSticker3: '', blister: '', srink: '', selesai: false }); saveState(); renderPlaningTable(); }
+        else openProductModal(null);
+      });
+      document.getElementById('btnNextDay').addEventListener('click', copyToNextDay);
+      document.getElementById('btnExportCSV').addEventListener('click', exportCurrentTabCSV);
+      document.getElementById('btnPrint').addEventListener('click', () => window.print());
+      document.getElementById('btnBackupData').addEventListener('click', () => {
+        if (!isAdmin()) return;
+        const data = {}; let count = 0;
+        for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith('smp8_') && k !== SESSION_STORAGE_KEY) { data[k] = localStorage.getItem(k); count++; } }
+        const blob = new Blob([JSON.stringify({ app: 'STOCK MATERIAL PACKING', exportedAt: new Date().toISOString(), data }, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `Backup_Stock_Material_${formatIsoDate(new Date())}.json`; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+        showToast(`Cadangan disimpan (${count} item)`);
+      });
+      const restoreInput = document.getElementById('restoreFileInput');
+      document.getElementById('btnRestoreData').addEventListener('click', () => { if (!isAdmin()) return; restoreInput.value = ''; restoreInput.click(); });
+      restoreInput.addEventListener('change', (e) => {
+        const file = e.target.files?.[0]; if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(String(ev.target.result || ''));
+            const entries = parsed?.data || parsed;
+            const keys = Object.keys(entries).filter(k => k.startsWith('smp8_') && k !== SESSION_STORAGE_KEY);
+            if (keys.length === 0) { showToast('File tidak berisi data valid', 'error'); return; }
+            openConfirm('Muat Cadangan Data', `Pulihkan ${keys.length} item data dari "${file.name}"?`, () => {
+              keys.forEach(k => localStorage.setItem(k, String(entries[k])));
+              if (typeof google !== 'undefined' && google.script && google.script.run) {
+                google.script.run.saveBatch(entries);
+                if (entries[USERS_STORAGE_KEY]) {
+                  try {
+                    const parsedUsers = JSON.parse(entries[USERS_STORAGE_KEY]);
+                    if (Array.isArray(parsedUsers)) google.script.run.saveUsersToSheet(parsedUsers);
+                  } catch (errUsers) {}
+                }
+              }
+              loadUsers(); loadPreferences(); loadTabState(activeTab); renderMeta(); updateHeaderAndTabsUI(); applyFreezeUI(); renderActiveTable();
+              showToast(`Berhasil memulihkan ${keys.length} item!`);
+            });
+          } catch (err) { showToast('File JSON rusak', 'error'); }
+        };
+        reader.readAsText(file, 'utf-8');
+      });
+
+      document.getElementById('btnConfirmCancel').addEventListener('click', closeConfirm);
+      document.getElementById('btnConfirmOk').addEventListener('click', () => { const fn = confirmCallback; closeConfirm(); if (fn) fn(); });
+      document.getElementById('searchInput').addEventListener('input', renderActiveTable);
+      document.getElementById('btnClearSearch').addEventListener('click', () => { document.getElementById('searchInput').value = ''; renderActiveTable(); });
+      ['metaTanggal', 'metaArea', 'metaLine', 'metaDokNo'].forEach(id => {
+        document.getElementById(id).addEventListener('input', (e) => {
+          const map = { metaTanggal: 'tanggal', metaArea: 'area', metaLine: 'line', metaDokNo: 'dokNo' };
+          getCurrentMeta()[map[id]] = e.target.value; saveState();
+          if (!isRollTab() && !isStickerTab() && !isRumusRollTab() && !isOpnameTab() && !isPlaningTab() && id === 'metaLine') updateHeaderAndTabsUI();
+        });
+      });
+
+      document.getElementById('btnCloseModal').addEventListener('click', closeProductModal);
+      document.getElementById('btnCancelModal').addEventListener('click', closeProductModal);
+      document.getElementById('productForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nama = document.getElementById('inputNamaProduk').value.trim(), kode = document.getElementById('inputKodeProduk').value.trim(), selesai = document.getElementById('inputSelesai').checked;
+        const m1 = Number(document.getElementById('mMult1').value) || 0, m2 = Number(document.getElementById('mMult2').value) || 0;
+        if (!editingProductId) {
+          packingState.products.push({
+            id: 'prod-' + Date.now(), nama, kode, selesai,
+            rows: [
+              { item: 'BOX', noInv: document.getElementById('mInv0').value.trim(), awal1: document.getElementById('mAwal0').value.trim(), s1: { m: '', p: '', r: '' }, s2: { m: '', p: '', r: '' }, s3: { m: '', p: '', r: '' } },
+              { item: document.getElementById('mItem1').value, noInv: document.getElementById('mInv1').value.trim(), awal1: document.getElementById('mAwal1').value.trim(), mult: { s1: m1, s2: m1, s3: m1 }, s1: { m: '', r: '' }, s2: { m: '', r: '' }, s3: { m: '', r: '' } },
+              { item: document.getElementById('mItem2').value, noInv: document.getElementById('mInv2').value.trim(), awal1: document.getElementById('mAwal2').value.trim(), mult: { s1: m2, s2: m2, s3: m2 }, s1: { m: '', r: '' }, s2: { m: '', r: '' }, s3: { m: '', r: '' } }
+            ]
+          });
+        } else {
+          const p = packingState.products.find(x => x.id === editingProductId);
+          if (p) {
+            p.nama = nama; p.kode = kode; p.selesai = selesai;
+            p.rows[0].noInv = document.getElementById('mInv0').value.trim(); p.rows[0].awal1 = document.getElementById('mAwal0').value.trim();
+            p.rows[1].item = document.getElementById('mItem1').value; p.rows[1].noInv = document.getElementById('mInv1').value.trim(); p.rows[1].awal1 = document.getElementById('mAwal1').value.trim(); p.rows[1].mult = { s1: m1, s2: m1, s3: m1 };
+            p.rows[2].item = document.getElementById('mItem2').value; p.rows[2].noInv = document.getElementById('mInv2').value.trim(); p.rows[2].awal1 = document.getElementById('mAwal2').value.trim(); p.rows[2].mult = { s1: m2, s2: m2, s3: m2 };
+          }
+        }
+        saveState(); closeProductModal(); renderPackingTable();
+      });
+
+      const stockBody = document.getElementById('stockTableBody');
+      stockBody.addEventListener('input', (e) => {
+        const pIdx = parseInt(e.target.dataset.pidx, 10), rIdx = parseInt(e.target.dataset.ridx, 10);
+        if (isNaN(pIdx) || isNaN(rIdx) || !packingState.products[pIdx]) return;
+        const row = packingState.products[pIdx].rows[rIdx];
+        if (e.target.dataset.field === 'noInv') row.noInv = e.target.value;
+        else if (e.target.dataset.shift && e.target.dataset.field !== 'mult') { if (!row[e.target.dataset.shift]) row[e.target.dataset.shift] = {}; row[e.target.dataset.shift][e.target.dataset.field] = e.target.value; }
+        saveState(); updatePackingCalculatedDOM(pIdx);
+      });
+      stockBody.addEventListener('change', (e) => {
+        const pIdx = parseInt(e.target.dataset.pidx, 10), rIdx = parseInt(e.target.dataset.ridx, 10);
+        if (isNaN(pIdx) || isNaN(rIdx) || !packingState.products[pIdx]) return;
+        const row = packingState.products[pIdx].rows[rIdx];
+        if (e.target.dataset.field === 'item') { row.item = e.target.value; saveState(); }
+        else if (e.target.dataset.field === 'mult' && e.target.dataset.shift) { if (!row.mult) row.mult = { s1: 0, s2: 0, s3: 0 }; row.mult[e.target.dataset.shift] = Number(e.target.value) || 0; saveState(); updatePackingCalculatedDOM(pIdx); }
+      });
+      stockBody.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]'); if (!btn) return;
+        const prod = packingState.products.find(p => p.id === btn.dataset.id); if (!prod) return;
+        if (btn.dataset.action === 'edit-prod') openProductModal(prod.id);
+        else if (btn.dataset.action === 'copy-prod') { const clone = JSON.parse(JSON.stringify(prod)); clone.id = 'prod-' + Date.now(); clone.nama += ' (Salinan)'; packingState.products.push(clone); saveState(); renderPackingTable(); }
+        else if (btn.dataset.action === 'del-prod') openConfirm('Hapus Produk', `Hapus "${prod.nama}"?`, () => { packingState.products = packingState.products.filter(p => p.id !== prod.id); saveState(); renderPackingTable(); });
+      });
+
+      document.getElementById('rollTableBody').addEventListener('input', (e) => {
+        const idx = parseInt(e.target.dataset.rollidx, 10); if (!e.target.dataset.rollField || isNaN(idx) || !rollState.rows[idx]) return;
+        rollState.rows[idx][e.target.dataset.rollField] = e.target.value; saveState();
+      });
+      document.getElementById('rollTableBody').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-roll-action="delete"]'); if (!btn) return;
+        openConfirm('Hapus Baris', 'Hapus baris Stock Roll ini?', () => { rollState.rows = rollState.rows.filter(r => r.id !== btn.dataset.id); saveState(); renderRollTable(); });
+      });
+
+      document.getElementById('stickerTableBody').addEventListener('input', (e) => {
+        const idx = parseInt(e.target.dataset.stkidx, 10); if (isNaN(idx) || !stickerState.rows[idx]) return;
+        const row = stickerState.rows[idx], sh = e.target.dataset.stkShift, fl = e.target.dataset.stkField;
+        if (sh && fl) { if (!row[sh]) row[sh] = { m: '', p: '', r: '' }; row[sh][fl] = e.target.value; } else if (fl) row[fl] = e.target.value;
+        saveState();
+        const c = computeStickerRow(row), tb = document.getElementById('stickerTableBody');
+        tb.querySelector(`[data-stk-calc="awal2"][data-stkidx="${idx}"]`).innerHTML = formatCalcDecimal(c.awal2, !c.hasAny, 2);
+        tb.querySelector(`[data-stk-calc="awal3"][data-stkidx="${idx}"]`).innerHTML = formatCalcDecimal(c.awal3, !c.hasAny, 2);
+        tb.querySelector(`[data-stk-calc="akhir3"][data-stkidx="${idx}"]`).innerHTML = formatCalcDecimal(c.akhir3, !c.hasAny, 2);
+      });
+      document.getElementById('stickerTableBody').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-stk-action="delete"]'); if (!btn) return;
+        openConfirm('Hapus Baris', 'Hapus baris Stock Sticker ini?', () => { stickerState.rows = stickerState.rows.filter(r => r.id !== btn.dataset.id); saveState(); renderStickerTable(); });
+      });
+
+      document.getElementById('rumusRollTableBody').addEventListener('input', (e) => {
+        const idx = parseInt(e.target.dataset.rridx, 10); if (!e.target.dataset.rrField || isNaN(idx) || !rumusRollState.rows[idx]) return;
+        rumusRollState.rows[idx][e.target.dataset.rrField] = e.target.value; saveState();
+        const c = computeRumusRollRow(rumusRollState.rows[idx]), tb = document.getElementById('rumusRollTableBody');
+        tb.querySelector(`[data-rr-calc="jumlahPP"][data-rridx="${idx}"]`).innerHTML = formatCalcDecimal(c.jumlahPP, !c.hasInput || !c.validEye, 2);
+        tb.querySelector(`[data-rr-calc="produkKg"][data-rridx="${idx}"]`).innerHTML = formatCalcDecimal(c.produkKg, !c.hasInput || !c.validEye, 3);
+      });
+      document.getElementById('rumusRollTableBody').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-rr-action="delete"]'); if (!btn) return;
+        openConfirm('Hapus Baris', 'Hapus baris Rumus Roll ini?', () => { rumusRollState.rows = rumusRollState.rows.filter(r => r.id !== btn.dataset.id); saveState(); renderRumusRollTable(); });
+      });
+
+      document.getElementById('opnameTableBody').addEventListener('input', (e) => {
+        const idx = parseInt(e.target.dataset.opidx, 10); if (!e.target.dataset.opField || isNaN(idx) || !opnameState.rows[idx]) return;
+        opnameState.rows[idx][e.target.dataset.opField] = e.target.value; saveState();
+        const c = computeOpnameRow(opnameState.rows[idx]);
+        document.getElementById('opnameTableBody').querySelector(`[data-op-calc="total"][data-opidx="${idx}"]`).innerHTML = formatCalcDecimal(c.total, !c.hasAny, 2);
+      });
+      document.getElementById('opnameTableBody').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-op-action="delete"]'); if (!btn) return;
+        openConfirm('Hapus Baris', 'Hapus baris Stock Opname ini?', () => { opnameState.rows = opnameState.rows.filter(r => r.id !== btn.dataset.id); saveState(); renderOpnameTable(); });
+      });
+
+      document.getElementById('planingTableWrapper').addEventListener('click', (e) => {
+        const fb = e.target.closest('[data-pl-filter]'); if (fb) { planingStatusFilter = fb.dataset.plFilter; renderPlaningTable(); return; }
+        const ab = e.target.closest('[data-pl-action]'); if (!ab) return;
+        if (ab.dataset.plAction === 'toggle-done') {
+          const r = planingState.rows.find(x => x.id === ab.dataset.id); if (r) { r.selesai = !r.selesai; saveState(); renderPlaningTable(); }
+        } else if (ab.dataset.plAction === 'delete') {
+          openConfirm('Hapus Baris', 'Hapus baris Planing ini?', () => { planingState.rows = planingState.rows.filter(x => x.id !== ab.dataset.id); saveState(); renderPlaningTable(); });
+        }
+      });
+      document.getElementById('planingTableBody').addEventListener('input', (e) => {
+        const idx = parseInt(e.target.dataset.plidx, 10), fl = e.target.dataset.plField; if (!fl || isNaN(idx) || !planingState.rows[idx]) return;
+        planingState.rows[idx][fl] = e.target.value; saveState();
+        if (fl === 'kg' || fl === 'pp' || fl === 'vb') updatePlaningCalcDOM(idx);
+      });
+    });
+
+    (function () {
+      if (typeof google === 'undefined' || !google.script || !google.script.run) return;
+      const originalSetItem = localStorage.setItem.bind(localStorage);
+      localStorage.setItem = function (key, value) {
+        originalSetItem(key, value);
+        const kStr = String(key);
+        if (kStr.startsWith('smp8_') && kStr !== SESSION_STORAGE_KEY && kStr !== USERS_STORAGE_KEY) {
+          google.script.run.saveKey(kStr, String(value));
+        }
+      };
+
+      google.script.run
+        .withSuccessHandler(function (dbUsers) {
+          if (Array.isArray(dbUsers)) {
+            usersList = dbUsers;
+            originalSetItem(USERS_STORAGE_KEY, JSON.stringify(dbUsers));
+            currentUser = getValidSessionUser();
+            applyAuthUI();
+            const usersModal = document.getElementById('usersModal');
+            if (usersModal && !usersModal.classList.contains('hidden')) {
+              renderUsersTable();
+            }
+          }
+        })
+        .getUsersFromSheet();
+
+      google.script.run
+        .withSuccessHandler(function (cloudData) {
+          if (cloudData && typeof cloudData === 'object') {
+            let changed = false;
+            Object.keys(cloudData).forEach(function (k) {
+              if (k.startsWith('smp8_') && k !== SESSION_STORAGE_KEY && k !== USERS_STORAGE_KEY && localStorage.getItem(k) !== cloudData[k]) {
+                originalSetItem(k, cloudData[k]);
+                changed = true;
+              }
+            });
+            if (changed) {
+              loadPreferences();
+              if (currentUser) { loadTabState(activeTab); renderMeta(); updateHeaderAndTabsUI(); applyFreezeUI(); renderActiveTable(); }
+            }
+          }
+        })
+        .getAllData();
+    })();
+  </script>
+</body>
+</html>
