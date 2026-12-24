@@ -1058,22 +1058,6 @@ function isAutoFollowToday() {
   }
 }
 
-function applyDateToApp(isoDate, { syncStorage = true } = {}) {
-  currentDate = isoDate; // sesuaikan dengan nama variabel tanggal aktif Anda
-  if (syncStorage) {
-    try { localStorage.setItem('smp8_active_date_v1', isoDate); } catch (e) {}
-  }
-
-  const labelEl = document.getElementById('tanggalLabel'); // atau elemen "Tanggal: ..."
-  if (labelEl) labelEl.textContent = formatTanggalID(isoDate);
-
-  const pickerEl = document.getElementById('datePicker'); // input/select tanggal
-  if (pickerEl) pickerEl.value = isoDate;
-
-  loadTabState(activeTab);
-  renderMeta();
-  renderActiveTable();
-}
 
 function syncDateAutoFollow() {
   const today = getTodayISO();
