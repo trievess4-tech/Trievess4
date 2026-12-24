@@ -507,7 +507,7 @@
           </button>
         </div>
         <span id="dateStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#e6eef8] border border-[#dce3ec] text-[var(--brand-primary)] text-[11px] font-bold">
-          Data tersimpan • 2026-12-21
+          Data tersimpan
         </span>
       </section>
 
@@ -1055,7 +1055,8 @@
     const PLANING_DATA_PREFIX = 'smp8_planing_data_';
     const USERS_STORAGE_KEY = 'smp8_users_v1';
     const SESSION_STORAGE_KEY = 'smp8_session_v1';
-    const DEFAULT_ISO_DATE = '2026-12-21';
+    const DEFAULT_ISO_DATE = getTodayISO('Asia/Jakarta');
+
 
     const DEFAULT_USERS = [
       { username: 'admin', password: 'admin123', role: 'admin' },
