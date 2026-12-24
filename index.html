@@ -1015,6 +1015,30 @@
 
   <div id="toastContainer" class="no-print fixed bottom-4 right-4 z-[10001] flex flex-col gap-2 pointer-events-none"></div>
 
+  <script src="./config.js"></script>
+  <script>
+    const APPS_SCRIPT_URL = (window.APP_CONFIG && window.APP_CONFIG.APPS_SCRIPT_URL) || '';
+
+    const remoteApi = {
+      hasFetch: () => /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(APPS_SCRIPT_URL) && !APPS_SCRIPT_URL.includes('GANTI_DENGAN_ID_ANDA'),
+      hasGas: () => typeof google !== 'undefined' && google.script && google.script.run,
+      async get(action) {
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=${encodeURIComponent(action)}&_t=${Date.now()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      },
+      async post(payload) {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      }
+    };
+  </script>
+
   <script>
     const ROW2_ITEMS = ['-', 'DISP', 'Disp', 'Header', 'label', 'Tube', 'bag', 'Toples'];
     const ROW3_ITEMS = ['-', 'Fold', 'fold', 'label', 'bag', 'toples', 'sticker'];
@@ -2021,16 +2045,98 @@
       } catch (e) {}
       usersList = JSON.parse(JSON.stringify(DEFAULT_USERS));
     }
+    
     function saveUsers() {
-      try { localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(usersList)); } catch (e) {}
-      if (typeof google !== 'undefined' && google.script && google.script.run) {
-        google.script.run
-          .withFailureHandler(function () {
-            showToast('Gagal menyinkronkan perubahan akun ke database', 'error');
-          })
-          .saveUsersToSheet(usersList);
+  try { localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(usersList)); } catch (e) {}
+  if (remoteApi.hasFetch()) {
+    remoteApi.post({ action: 'saveUsers', users: usersList }).catch(() => {
+      showToast('Gagal menyinkronkan perubahan akun ke database', 'error');
+    });
+  } else if (remoteApi.hasGas()) {
+    google.script.run
+      .withFailureHandler(() => showToast('Gagal menyinkronkan perubahan akun ke database', 'error'))
+      .saveUsersToSheet(usersList);
+  }
+}
+
+(function () {
+  const originalSetItem = localStorage.setItem.bind(localStorage);
+
+  if (remoteApi.hasFetch()) {
+    localStorage.setItem = function (key, value) {
+      originalSetItem(key, value);
+      const kStr = String(key);
+      if (kStr.startsWith('smp8_') && kStr !== SESSION_STORAGE_KEY && kStr !== USERS_STORAGE_KEY) {
+        remoteApi.post({ action: 'saveKey', key: kStr, value: String(value) }).catch(() => {});
+      }
+    };
+
+    remoteApi.get('getUsers').then((res) => {
+      if (res && res.ok && Array.isArray(res.users)) {
+        const merged = res.users.map(u => {
+          const localMatch = usersList.find(x => x.username.toLowerCase() === String(u.username).toLowerCase());
+          return { username: u.username, role: u.role, password: (localMatch && localMatch.password) || '••••' };
+        });
+        usersList = merged;
+        originalSetItem(USERS_STORAGE_KEY, JSON.stringify(usersList));
+        currentUser = getValidSessionUser();
+        applyAuthUI();
+        const usersModal = document.getElementById('usersModal');
+        if (usersModal && !usersModal.classList.contains('hidden')) renderUsersTable();
+      }
+    }).catch(() => {});
+
+    remoteApi.get('getAllData').then((res) => {
+      const cloudData = res && res.data;
+      if (cloudData && typeof cloudData === 'object') {
+        let changed = false;
+        Object.keys(cloudData).forEach((k) => {
+          if (k.startsWith('smp8_') && k !== SESSION_STORAGE_KEY && k !== USERS_STORAGE_KEY && localStorage.getItem(k) !== cloudData[k]) {
+            originalSetItem(k, cloudData[k]);
+            changed = true;
+          }
+        });
+        if (changed) {
+          loadPreferences();
+          if (currentUser) { loadTabState(activeTab); renderMeta(); updateHeaderAndTabsUI(); applyFreezeUI(); renderActiveTable(); }
+        }
+      }
+    }).catch(() => {});
+    return;
+  }
+
+  if (!remoteApi.hasGas()) return;
+  localStorage.setItem = function (key, value) {
+    originalSetItem(key, value);
+    const kStr = String(key);
+    if (kStr.startsWith('smp8_') && kStr !== SESSION_STORAGE_KEY && kStr !== USERS_STORAGE_KEY) {
+      google.script.run.saveKey(kStr, String(value));
+    }
+  };
+  google.script.run.withSuccessHandler((dbUsers) => {
+    if (Array.isArray(dbUsers)) {
+      usersList = dbUsers;
+      originalSetItem(USERS_STORAGE_KEY, JSON.stringify(dbUsers));
+      currentUser = getValidSessionUser();
+      applyAuthUI();
+    }
+  }).getUsersFromSheet();
+  google.script.run.withSuccessHandler((cloudData) => {
+    if (cloudData && typeof cloudData === 'object') {
+      let changed = false;
+      Object.keys(cloudData).forEach((k) => {
+        if (k.startsWith('smp8_') && k !== SESSION_STORAGE_KEY && k !== USERS_STORAGE_KEY && localStorage.getItem(k) !== cloudData[k]) {
+          originalSetItem(k, cloudData[k]);
+          changed = true;
+        }
+      });
+      if (changed) {
+        loadPreferences();
+        if (currentUser) { loadTabState(activeTab); renderMeta(); updateHeaderAndTabsUI(); applyFreezeUI(); renderActiveTable(); }
       }
     }
+  }).getAllData();
+})();
 
     function getValidSessionUser() {
       try {
@@ -2098,40 +2204,54 @@
       applyFreezeUI();
       renderActiveTable();
 
-      document.getElementById('loginForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const u = document.getElementById('loginUsername').value.trim();
-        const p = document.getElementById('loginPassword').value.trim();
-        const errEl = document.getElementById('loginError');
-        const found = usersList.find(x => x.username.toLowerCase() === u.toLowerCase() && x.password === p);
-        if (!found) {
-          errEl.textContent = 'Username atau password salah.';
-          errEl.classList.remove('hidden');
-          return;
-        }
-        errEl.classList.add('hidden');
-        currentUser = { username: found.username, role: found.role };
-        try { window.sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(currentUser)); } catch (err) {}
+      document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const u = document.getElementById('loginUsername').value.trim();
+  const p = document.getElementById('loginPassword').value.trim();
+  const errEl = document.getElementById('loginError');
 
-        const loadingEl = document.getElementById('loadingOverlay');
-        const welcomeEl = document.getElementById('loadingWelcomeText');
-        const barEl = document.getElementById('loadingProgressBar');
-        if (welcomeEl) welcomeEl.textContent = `Welcome, ${found.username}`;
-        if (barEl) { barEl.classList.remove('loading-bar-run'); void barEl.offsetWidth; barEl.classList.add('loading-bar-run'); }
-        if (loadingEl) { loadingEl.classList.remove('hidden'); loadingEl.style.display = 'flex'; loadingEl.style.opacity = '1'; }
+  let found = null;
+  if (remoteApi.hasFetch()) {
+    try {
+      const res = await remoteApi.post({ action: 'login', username: u, password: p });
+      if (res && res.ok && res.user) found = res.user;
+    } catch (err) {
+      // Fallback ke cache lokal jika offline
+    }
+  }
+  if (!found) {
+    found = usersList.find(x => x.username.toLowerCase() === u.toLowerCase() && x.password === p);
+  }
+  if (!found) {
+    errEl.textContent = 'Username atau password salah.';
+    errEl.classList.remove('hidden');
+    return;
+  }
 
-        activeTab = 'domestik';
-        try { localStorage.setItem(ACTIVE_TAB_STORAGE_KEY, 'domestik'); } catch (err) {}
-        loadTabState('domestik');
+  errEl.classList.add('hidden');
+  currentUser = { username: found.username, role: found.role };
+  try { window.sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(currentUser)); } catch (err) {}
 
-        setTimeout(() => {
-          applyAuthUI(); renderMeta(); updateHeaderAndTabsUI(); applyFreezeUI(); renderActiveTable();
-          if (loadingEl) {
-            loadingEl.style.opacity = '0';
-            setTimeout(() => { loadingEl.classList.add('hidden'); loadingEl.style.display = 'none'; loadingEl.style.opacity = '1'; showToast(`Selamat datang, ${found.username}!`); }, 350);
-          }
-        }, 2000);
-      });
+  const loadingEl = document.getElementById('loadingOverlay');
+  const welcomeEl = document.getElementById('loadingWelcomeText');
+  const barEl = document.getElementById('loadingProgressBar');
+  if (welcomeEl) welcomeEl.textContent = `Welcome, ${found.username}`;
+  if (barEl) { barEl.classList.remove('loading-bar-run'); void barEl.offsetWidth; barEl.classList.add('loading-bar-run'); }
+  if (loadingEl) { loadingEl.classList.remove('hidden'); loadingEl.style.display = 'flex'; loadingEl.style.opacity = '1'; }
+
+  activeTab = 'domestik';
+  try { localStorage.setItem(ACTIVE_TAB_STORAGE_KEY, 'domestik'); } catch (err) {}
+  loadTabState('domestik');
+
+  setTimeout(() => {
+    applyAuthUI(); renderMeta(); updateHeaderAndTabsUI(); applyFreezeUI(); renderActiveTable();
+    if (loadingEl) {
+      loadingEl.style.opacity = '0';
+      setTimeout(() => { loadingEl.classList.add('hidden'); loadingEl.style.display = 'none'; loadingEl.style.opacity = '1'; showToast(`Selamat datang, ${found.username}!`); }, 350);
+    }
+  }, 2000);
+});
+
 
       document.getElementById('btnLogout').addEventListener('click', () => {
         const username = currentUser ? currentUser.username : 'Pengguna';
