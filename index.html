@@ -8,7 +8,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- SheetJS untuk Import Excel (.xlsx / .xls / .csv) -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <!-- Google Fonts: Inter -->
+  <!-- Google Fonts: Inter & Cormorant Garamond -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -18,7 +18,6 @@
       --bg-surface: #ffffff;
       --bg-subtle: #f4f7fa;
       --border-subtle: #dce3ec;
-
       --brand-primary: #0f294a;
       --brand-dark: #051124;
       --brand-mid: #091e3a;
@@ -26,14 +25,11 @@
       --brand-highlight: #1d4ed8;
       --brand-sky: #38bdf8;
       --brand-sky-light: #90E0EF;
-
       --status-success: #2e9e5b;
       --status-success-bg: #e6f4ec;
-
       --text-primary: #1e293b;
       --text-muted: #64748b;
     }
-
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background: linear-gradient(135deg, #e2e8f0 0%, #eef2f6 50%, #dbeafe 100%);
@@ -41,12 +37,10 @@
       -webkit-tap-highlight-color: transparent;
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
-
     .table-scroll {
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-x: contain;
     }
-
     body.auth-locked .print-container,
     body.auth-locked #appSidebar,
     body.auth-locked #sidebarBackdrop,
@@ -57,7 +51,6 @@
       display: flex !important;
       z-index: 9999 !important;
     }
-
     #usersModal:not(.hidden),
     #productModal:not(.hidden),
     #renameModal:not(.hidden),
@@ -65,7 +58,6 @@
       display: flex !important;
       z-index: 9995 !important;
     }
-
     #appSidebar {
       background: linear-gradient(180deg, #051124 0%, #091e3a 35%, #0f294a 70%, #1e3a8a 100%);
       width: 264px;
@@ -94,14 +86,11 @@
       }
       #appSidebar.mobile-open { transform: translateX(0); }
     }
-
     .table-scroll::-webkit-scrollbar { height: 10px; width: 10px; }
     .table-scroll::-webkit-scrollbar-track { background: var(--bg-subtle); border-radius: 6px; }
     .table-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 6px; }
     .table-scroll::-webkit-scrollbar-thumb:hover { background: var(--brand-primary); }
-
     .bg-zebra { background-color: #f8fafc; }
-
     .bracket-badge {
       display: inline-flex;
       align-items: center;
@@ -118,15 +107,12 @@
       line-height: 1;
       vertical-align: middle;
     }
-
     .sticky-col-no, .sticky-roll-no, .sticky-stk-no, .sticky-rr-no, .sticky-so-no, .sticky-pl-no { position: sticky; left: 0; z-index: 20; }
     .sticky-col-produk, .sticky-roll-inv, .sticky-stk-inv, .sticky-rr-inv, .sticky-so-produk, .sticky-pl-npn { position: sticky; left: 44px; z-index: 20; }
     .sticky-col-item, .sticky-roll-item, .sticky-stk-item, .sticky-rr-item, .sticky-so-inv, .sticky-pl-psdd { position: sticky; left: 224px; z-index: 20; }
     .sticky-col-inv, .sticky-roll-gramasi, .sticky-so-item, .sticky-pl-item { position: sticky; left: 334px; z-index: 20; box-shadow: 2px 0 6px -2px rgba(5, 17, 36, 0.2); }
-
     tbody tr.bg-white [class*="sticky-"] { background-color: #ffffff; }
     tbody tr.bg-zebra [class*="sticky-"] { background-color: #f8fafc; }
-
     @media (max-width: 767px) {
       .sticky-col-produk, .sticky-roll-inv, .sticky-stk-inv, .sticky-rr-inv, .sticky-so-produk, .sticky-pl-npn {
         box-shadow: 2px 0 6px -2px rgba(5, 17, 36, 0.2);
@@ -150,27 +136,22 @@
         font-size: 12px;
       }
     }
-
     table.no-freeze [class*="sticky-"] {
       position: static !important;
       left: auto !important;
       box-shadow: none !important;
     }
-
     input[type='number']::-webkit-outer-spin-button,
     input[type='number']::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
     input[type='number'] { -moz-appearance: textfield; }
-
     @keyframes slideUpFade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
     .toast-anim { animation: slideUpFade 0.22s ease-out forwards; }
-
     @keyframes smpSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
     @keyframes smpSpinReverse { 0% { transform: rotate(360deg); } 100% { transform: rotate(0deg); } }
     @keyframes smpProgress2s { 0% { width: 0%; } 100% { width: 100%; } }
     @keyframes smpProgress3s { 0% { width: 0%; } 100% { width: 100%; } }
     .loading-bar-run { animation: smpProgress2s 2s linear forwards; }
     .logout-bar-run { animation: smpProgress3s 3s linear forwards; }
-
     .logout-aesthetic-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
@@ -178,7 +159,6 @@
       letter-spacing: 0.03em;
       text-shadow: 0 4px 20px rgba(144, 224, 239, 0.35);
     }
-
     @media print {
       body { background: #fff !important; padding: 0 !important; }
       .no-print, #appSidebar, #sidebarBackdrop, #loadingOverlay, #logoutOverlay, #loginOverlay, #usersModal { display: none !important; }
@@ -187,7 +167,6 @@
       table { font-size: 9px !important; width: 100% !important; min-width: 0 !important; }
       [class*="sticky-"] { position: static !important; box-shadow: none !important; }
     }
-
     body.role-user #btnAddProduct,
     body.role-user #btnNextDay,
     body.role-user #btnBackupData,
@@ -209,7 +188,6 @@
     body.role-user button[data-pl-action="delete"] {
       display: none !important;
     }
-
     body.role-user table input,
     body.role-user table select,
     body.role-user #metaTanggal,
@@ -229,7 +207,6 @@
   </style>
 </head>
 <body class="min-h-screen flex overflow-x-hidden auth-locked">
-
   <datalist id="opnameItemList">
     <option value="BOX"></option>
     <option value="DISP"></option>
@@ -244,11 +221,11 @@
     <option value="toples"></option>
     <option value="sticker"></option>
   </datalist>
-
   <datalist id="rumusRollInvList"></datalist>
 
   <div id="sidebarBackdrop" class="hidden fixed inset-0 z-[65] bg-slate-950/60 backdrop-blur-[2px] lg:hidden"></div>
 
+  <!-- SIDEBAR -->
   <aside id="appSidebar" class="no-print shrink-0 text-white flex flex-col justify-between shadow-2xl border-r border-white/10 min-h-screen">
     <div>
       <div class="px-4 py-4 flex items-center justify-between border-b border-white/10">
@@ -374,6 +351,7 @@
     </div>
   </aside>
 
+  <!-- KONTEN UTAMA -->
   <div class="print-container flex-1 min-w-0 flex flex-col p-2 sm:p-4 md:p-5">
     <div class="bg-white rounded-2xl shadow-lg border border-[#dce3ec] overflow-hidden flex-1 flex flex-col">
       <div class="no-print h-1.5 w-full" style="background: linear-gradient(90deg, #051124 0%, #091e3a 35%, #1e3a8a 70%, #38bdf8 100%);"></div>
@@ -395,7 +373,6 @@
             </p>
           </div>
         </div>
-
         <div class="no-print flex flex-wrap items-center gap-2">
           <button type="button" id="btnAddProduct"
             class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer"
@@ -405,7 +382,6 @@
             </svg>
             <span id="btnAddLabel">Tambah Produk</span>
           </button>
-
           <button type="button" id="btnNextDay"
             class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#eef2f6] hover:bg-[#dce3ec] text-[var(--brand-primary)] text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer border border-[#cbd5e1]">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -413,22 +389,18 @@
             </svg>
             <span>Salin ke Hari Berikutnya</span>
           </button>
-
           <button type="button" id="btnExportCSV"
             class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#fef3c7] hover:bg-[#fde68a] border border-[#d97706]/40 text-[#92400e] text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer">
             <span>Export CSV</span>
           </button>
-
           <button type="button" id="btnPrint"
             class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-dark)] text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer">
             <span>Cetak</span>
           </button>
-
           <button type="button" id="btnBackupData" title="Simpan semua data & akun ke file cadangan (.json)"
             class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#2e9e5b] hover:bg-[#248249] text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer">
             <span>Simpan Data</span>
           </button>
-
           <button type="button" id="btnRestoreData" title="Pulihkan data dari file cadangan (.json)"
             class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer">
             <span>Muat Data</span>
@@ -703,7 +675,6 @@
           </div>
           <span class="text-[11px] text-[var(--brand-accent)] font-medium">Klik <strong>✓ Selesai</strong> untuk memindahkan produk ke <strong>Daftar Produk Selesai</strong></span>
         </div>
-
         <div id="planingActiveSection" class="table-scroll overflow-x-auto w-full relative">
           <table id="planingTable" class="w-full border-collapse text-center min-w-[2430px]">
             <thead>
@@ -736,7 +707,6 @@
             <tbody id="planingTableBody" class="text-xs sm:text-[13px]"></tbody>
           </table>
         </div>
-
         <div id="planingDoneSection" class="border-t-2 border-[#b7e1c7] bg-[#e6f4ec]/50">
           <div class="px-4 sm:px-6 py-2.5 bg-gradient-to-r from-emerald-50 via-[var(--bg-subtle)] to-emerald-50 border-b border-[#b7e1c7] flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
@@ -1015,10 +985,10 @@
 
   <div id="toastContainer" class="no-print fixed bottom-4 right-4 z-[10001] flex flex-col gap-2 pointer-events-none"></div>
 
-  <script src="./config.js"></script>
+  <!-- Opsional: config.js untuk URL Apps Script eksternal -->
+  <script src="./config.js" onerror="window.APP_CONFIG = window.APP_CONFIG || {};"></script>
   <script>
     const APPS_SCRIPT_URL = (window.APP_CONFIG && window.APP_CONFIG.APPS_SCRIPT_URL) || '';
-
     const remoteApi = {
       hasFetch: () => /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(APPS_SCRIPT_URL) && !APPS_SCRIPT_URL.includes('GANTI_DENGAN_ID_ANDA'),
       hasGas: () => typeof google !== 'undefined' && google.script && google.script.run,
@@ -1038,7 +1008,6 @@
       }
     };
   </script>
-
   <script>
     const ROW2_ITEMS = ['-', 'DISP', 'Disp', 'Header', 'label', 'Tube', 'bag', 'Toples'];
     const ROW3_ITEMS = ['-', 'Fold', 'fold', 'label', 'bag', 'toples', 'sticker'];
@@ -1057,7 +1026,6 @@
     const SESSION_STORAGE_KEY = 'smp8_session_v1';
     const DEFAULT_ISO_DATE = getTodayISO('Asia/Jakarta');
 
-
     const DEFAULT_USERS = [
       { username: 'admin', password: 'admin123', role: 'admin' },
       { username: 'user', password: 'user123', role: 'user' }
@@ -1071,10 +1039,12 @@
       { id: 'ruang_antara', label: 'Ruang Antara', area: 'Opname', line: 'Ruang Antara', storageKey: 'smp8_opname_ruang_antara_v1' },
       { id: 'stamping', label: 'Stamping', area: 'Opname', line: 'Stamping', storageKey: 'smp8_opname_stamping_v1' }
     ];
+
     const OPNAME_SUBTABS = [
       ...OPNAME_AREA_SUBTABS,
       { id: 'total_so', label: 'Total SO', area: 'Rekap SO', line: 'Semua Area (6 Line)', storageKey: TOTAL_SO_META_STORAGE_KEY, isSummary: true }
     ];
+
     const DEFAULT_PLANING_SUBTABS = [
       { id: 'planing_1', name: 'Planing 1' },
       { id: 'planing_2', name: 'Planing 2' }
@@ -1086,6 +1056,7 @@
       'Sticker 1', 'T.Sticker 1', 'Sticker 2', 'T.Sticker 2',
       'Sticker 3', 'T.Sticker 3', 'Blister', 'Srink'
     ];
+
     const PLANING_HEADER_TO_KEY = {
       'NPN': 'npn', 'No.PSDD': 'noPsdd', 'ITEM': 'item', 'DOM/OF': 'domOf',
       'Box': 'box', 'Kg': 'kg', 'PP': 'pp', 'VB': 'vb', 'M.bag': 'mBag',
@@ -1119,20 +1090,24 @@
       { id: 'roll-1', inventory: 'R215 091 001', item: 'Roll OPP Pizza 72 gr', gramasi: '72', c1_l6: '', c1_l7: '', c1_m: '', c2_l6: '', c2_l7: '', c2_m: '', c3_l6: '', c3_l7: '', c3_m: '', c4_l6: '', c4_l7: '' },
       { id: 'roll-2', inventory: 'R215 091 002', item: 'Roll OPP Pizza 88 gr', gramasi: '88', c1_l6: '', c1_l7: '', c1_m: '', c2_l6: '', c2_l7: '', c2_m: '', c3_l6: '', c3_l7: '', c3_m: '', c4_l6: '', c4_l7: '' }
     ];
+
     const SEED_STOCKSTICKER = [
       { id: 'stk-1', inventory: 'S215 091 001', item: 'Sticker Pizza 72 gr', awal1: '500', s1: { m: '', p: '', r: '' }, s2: { m: '', p: '', r: '' }, s3: { m: '', p: '', r: '' } },
       { id: 'stk-2', inventory: 'S215 091 002', item: 'Sticker Pizza 88 gr', awal1: '350', s1: { m: '', p: '', r: '' }, s2: { m: '', p: '', r: '' }, s3: { m: '', p: '', r: '' } }
     ];
+
     const SEED_RUMUSROLL = [
       { id: 'rr-1', inventory: 'R215 091 001', item: 'Roll OPP Pizza 72 gr', panjang: '12000', eyeMark: '15', gramasi: '72' },
       { id: 'rr-2', inventory: 'R215 091 002', item: 'Roll OPP Pizza 88 gr', panjang: '15000', eyeMark: '20', gramasi: '88' }
     ];
+
     function createSeedOpnameRows(subLabel) {
       return [
         { id: `op-${subLabel}-1`, produk: 'Pizza 72 gr', inventory: 'V216 091 118', item: 'BOX', c1: '', c2: '', c3: '', c4: '', c5: '', c6: '', c7: '' },
         { id: `op-${subLabel}-2`, produk: 'Pizza 88 gr', inventory: 'V215 091 190', item: 'DISP', c1: '', c2: '', c3: '', c4: '', c5: '', c6: '', c7: '' }
       ];
     }
+
     function createSeedPlaningRows(subId) {
       if (subId === 'planing_1') {
         return [
@@ -1149,7 +1124,8 @@
       salinan3: { type: 'packing', storageKey: 'smp8_data_salinan3_v1', defaultName: 'Salinan 3', defaultMeta: { tanggal: '', area: 'Area 3', line: 'Line 07', dokNo: 'FRM.PACK.09.03 (Rev. 08)' } },
       stockroll: { type: 'roll', storageKey: 'smp8_data_stockroll_v1', defaultName: 'Stock Roll', defaultMeta: { tanggal: '', area: 'Roll', line: 'Line 06 & 07', dokNo: 'FRM.PACK.09.03 (Rev. 08)' } },
       stocksticker: { type: 'sticker', storageKey: 'smp8_data_stocksticker_v1', defaultName: 'Stock Sticker', defaultMeta: { tanggal: '', area: 'Sticker', line: 'Line 07', dokNo: 'FRM.PACK.09.03 (Rev. 08)' } },
-      rumusroll: { type: 'rumusroll', storageKey: 'smp8_data_rumusroll_v1', defaultName: 'Rumus Roll', defaultMeta: { tanggal: '', area: 'Roll', line: 'Line 06 & 07', dokNo: 'FRM.PACK.09.03 (Rev. 08)' } },
+      // Revisi: Rumus Roll tidak memakai fungsi tanggal (default tanggal '-')
+      rumusroll: { type: 'rumusroll', storageKey: 'smp8_data_rumusroll_v1', defaultName: 'Rumus Roll', defaultMeta: { tanggal: '-', area: 'Roll', line: 'Line 06 & 07', dokNo: 'FRM.PACK.09.03 (Rev. 08)' } },
       stockopname: { type: 'opname', defaultName: 'Stock Opname', defaultMeta: { tanggal: '', area: 'Opname', line: 'Line 6 Atas', dokNo: 'FRM.PACK.09.03 (Rev. 08)' } },
       planing: { type: 'planing', defaultName: 'Planing', defaultMeta: { tanggal: '-', area: 'Planing', line: 'Planing 1', dokNo: 'FRM.PACK.09.03 (Rev. 08)' } }
     };
@@ -1160,13 +1136,11 @@
     let activePlaningSubtab = 'planing_1';
     let planingStatusFilter = 'all';
     let activeDateIso = DEFAULT_ISO_DATE;
-
     let freezePanes = true;
     let tab3CustomName = 'Salinan 3';
     let editingProductId = null;
     let confirmCallback = null;
     let renameTarget = { type: 'tab3', subId: null };
-
     let usersList = [];
     let currentUser = null;
 
@@ -1185,7 +1159,6 @@
     function isTotalSoSubtab() { return activeTab === 'stockopname' && activeOpnameSubtab === 'total_so'; }
     function isPlaningTab() { return activeTab === 'planing'; }
     function isAdmin() { return currentUser && currentUser.role === 'admin'; }
-
     function dateKey(baseKey, iso = activeDateIso) { return `${baseKey}_${iso}`; }
     function getOpnameSubtabConfig(subId = activeOpnameSubtab) { return OPNAME_SUBTABS.find(s => s.id === subId) || OPNAME_SUBTABS[0]; }
     function getPlaningSubtabConfig(subId = activePlaningSubtab) { return planingSubtabs.find(s => s.id === subId) || planingSubtabs[0]; }
@@ -1208,29 +1181,27 @@
       return `${hari[dt.getDay()]}, ${String(dt.getDate()).padStart(2, '0')} - ${String(dt.getMonth() + 1).padStart(2, '0')} - ${dt.getFullYear()}`;
     }
     function getTodayISO(timeZone = 'Asia/Jakarta') {
-  const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit'
-  }).formatToParts(new Date());
-
-  const y = parts.find(p => p.type === 'year')?.value;
-  const m = parts.find(p => p.type === 'month')?.value;
-  const d = parts.find(p => p.type === 'day')?.value;
-  return `${y}-${m}-${d}`;
-}
-
-function formatTanggalID(isoDate) {
-  const [y, m, d] = String(isoDate).split('-').map(Number);
-  const dt = new Date(Date.UTC(y, (m || 1) - 1, d || 1));
-  const hari = new Intl.DateTimeFormat('id-ID', {
-    timeZone: 'Asia/Jakarta',
-    weekday: 'long'
-  }).format(dt);
-  const capHari = hari.charAt(0).toUpperCase() + hari.slice(1);
-  return `${capHari}, ${String(d).padStart(2, '0')} - ${String(m).padStart(2, '0')} - ${y}`;
-}
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone,
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).formatToParts(new Date());
+      const y = parts.find(p => p.type === 'year')?.value;
+      const m = parts.find(p => p.type === 'month')?.value;
+      const d = parts.find(p => p.type === 'day')?.value;
+      return `${y}-${m}-${d}`;
+    }
+    function formatTanggalID(isoDate) {
+      const [y, m, d] = String(isoDate).split('-').map(Number);
+      const dt = new Date(Date.UTC(y, (m || 1) - 1, d || 1));
+      const hari = new Intl.DateTimeFormat('id-ID', {
+        timeZone: 'Asia/Jakarta',
+        weekday: 'long'
+      }).format(dt);
+      const capHari = hari.charAt(0).toUpperCase() + hari.slice(1);
+      return `${capHari}, ${String(d).padStart(2, '0')} - ${String(m).padStart(2, '0')} - ${y}`;
+    }
 
     function escapeHtml(str) {
       if (str === null || str === undefined) return '';
@@ -1339,11 +1310,13 @@ function formatTanggalID(isoDate) {
       });
       return { total, hasAny };
     }
+
+    // Revisi: baca langsung dari kunci tetap tanpa tanggal
     function getRumusRollMapForPlaning() {
       const map = new Map();
       let rows = [];
       try {
-        const raw = localStorage.getItem(dateKey(TAB_CONFIG.rumusroll.storageKey));
+        const raw = localStorage.getItem(TAB_CONFIG.rumusroll.storageKey);
         if (raw) { const parsed = JSON.parse(raw); if (Array.isArray(parsed?.rows)) rows = parsed.rows; }
       } catch (e) {}
       if (rows.length === 0) rows = SEED_RUMUSROLL;
@@ -1355,6 +1328,7 @@ function formatTanggalID(isoDate) {
       });
       return map;
     }
+
     function refreshRumusRollDatalist() {
       const dl = document.getElementById('rumusRollInvList');
       if (!dl) return;
@@ -1391,6 +1365,7 @@ function formatTanggalID(isoDate) {
       } catch (e) {}
     }
     function savePlaningSubtabs() { try { localStorage.setItem(PLANING_SUBTABS_KEY, JSON.stringify(planingSubtabs)); } catch (e) {} }
+
     function findLatestSavedBefore(baseKey, targetIso) {
       let bestDate = null;
       const prefix = `${baseKey}_`;
@@ -1441,21 +1416,41 @@ function formatTanggalID(isoDate) {
       };
       updateDateStatusBadge(`Sub-halaman ${subCfg.name}`, false);
     }
+
     function loadTabState(tabId) {
       const cfg = TAB_CONFIG[tabId]; if (!cfg) return;
       const indoDate = formatIndonesianDate(parseIsoDate(activeDateIso));
       if (tabId === 'stockopname') { loadOpnameSubtabState(activeOpnameSubtab); return; }
       if (tabId === 'planing') { refreshRumusRollDatalist(); loadPlaningSubtabState(activePlaningSubtab); return; }
+
+      // Revisi: Rumus Roll tidak memakai fungsi tanggal (kunci tetap)
+      if (tabId === 'rumusroll') {
+        try {
+          const raw = localStorage.getItem(cfg.storageKey);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed?.meta && Array.isArray(parsed.rows)) {
+              rumusRollState = parsed;
+              updateDateStatusBadge('Data tersimpan (tanpa tanggal)', false);
+              return;
+            }
+          }
+        } catch (e) {}
+        rumusRollState = { meta: { ...cfg.defaultMeta, tanggal: '-' }, rows: JSON.parse(JSON.stringify(SEED_RUMUSROLL)) };
+        updateDateStatusBadge('Data Rumus Roll', false);
+        return;
+      }
+
       try {
         const raw = localStorage.getItem(dateKey(cfg.storageKey));
         if (raw) {
           const parsed = JSON.parse(raw);
           if (tabId === 'stockroll' && parsed?.meta && Array.isArray(parsed.rows)) { rollState = parsed; updateDateStatusBadge(`Data tersimpan • ${activeDateIso}`, false); return; }
           if (tabId === 'stocksticker' && parsed?.meta && Array.isArray(parsed.rows)) { stickerState = parsed; updateDateStatusBadge(`Data tersimpan • ${activeDateIso}`, false); return; }
-          if (tabId === 'rumusroll' && parsed?.meta && Array.isArray(parsed.rows)) { rumusRollState = parsed; updateDateStatusBadge(`Data tersimpan • ${activeDateIso}`, false); return; }
           if (cfg.type === 'packing' && parsed?.meta && Array.isArray(parsed.products)) { packingState = parsed; updateDateStatusBadge(`Data tersimpan • ${activeDateIso}`, false); return; }
         }
       } catch (e) {}
+
       if (cfg.type === 'packing') {
         const prev = findLatestSavedBefore(cfg.storageKey, activeDateIso);
         if (prev?.data?.products) {
@@ -1488,19 +1483,28 @@ function formatTanggalID(isoDate) {
         updateDateStatusBadge(`Data awal • ${activeDateIso}`, false); return;
       }
       if (tabId === 'stockroll') rollState = { meta: { ...cfg.defaultMeta, tanggal: indoDate }, rows: JSON.parse(JSON.stringify(SEED_STOCKROLL)) };
-      else if (tabId === 'rumusroll') rumusRollState = { meta: { ...cfg.defaultMeta, tanggal: indoDate }, rows: JSON.parse(JSON.stringify(SEED_RUMUSROLL)) };
       updateDateStatusBadge(`Data awal • ${activeDateIso}`, false);
     }
+
     function saveState() {
       try {
         if (isRollTab()) localStorage.setItem(dateKey(TAB_CONFIG.stockroll.storageKey), JSON.stringify(rollState));
         else if (isStickerTab()) localStorage.setItem(dateKey(TAB_CONFIG.stocksticker.storageKey), JSON.stringify(stickerState));
-        else if (isRumusRollTab()) localStorage.setItem(dateKey(TAB_CONFIG.rumusroll.storageKey), JSON.stringify(rumusRollState));
+        // Revisi: Rumus Roll disimpan ke kunci tetap tanpa akhiran tanggal
+        else if (isRumusRollTab()) localStorage.setItem(TAB_CONFIG.rumusroll.storageKey, JSON.stringify(rumusRollState));
         else if (isTotalSoSubtab()) localStorage.setItem(dateKey(TOTAL_SO_META_STORAGE_KEY), JSON.stringify(totalSoMeta));
         else if (isOpnameTab()) localStorage.setItem(dateKey(getOpnameSubtabConfig().storageKey), JSON.stringify(opnameState));
         else if (isPlaningTab()) localStorage.setItem(`${PLANING_DATA_PREFIX}${getPlaningSubtabConfig().id}`, JSON.stringify(planingState));
         else localStorage.setItem(dateKey(TAB_CONFIG[activeTab].storageKey), JSON.stringify(packingState));
-        updateDateStatusBadge(isPlaningTab() ? `Sub-halaman ${getPlaningSubtabConfig().name} tersimpan` : `Data tersimpan • ${activeDateIso}`, false);
+
+        updateDateStatusBadge(
+          isPlaningTab()
+            ? `Sub-halaman ${getPlaningSubtabConfig().name} tersimpan`
+            : isRumusRollTab()
+              ? 'Data tersimpan (tanpa tanggal)'
+              : `Data tersimpan • ${activeDateIso}`,
+          false
+        );
       } catch (e) {}
     }
 
@@ -1519,14 +1523,16 @@ function formatTanggalID(isoDate) {
         iconEl.textContent = '🔓'; textEl.textContent = 'Bekukan Panel: Mati';
       }
     }
+
     function renderMeta() {
       const m = getCurrentMeta();
       document.getElementById('pageDatePicker').value = activeDateIso;
-      document.getElementById('metaTanggal').value = m.tanggal || (isPlaningTab() ? '-' : formatIndonesianDate(parseIsoDate(activeDateIso)));
+      document.getElementById('metaTanggal').value = m.tanggal || ((isPlaningTab() || isRumusRollTab()) ? '-' : formatIndonesianDate(parseIsoDate(activeDateIso)));
       document.getElementById('metaArea').value = m.area || '';
       document.getElementById('metaLine').value = m.line || '';
       document.getElementById('metaDokNo').value = m.dokNo || '';
     }
+
     function updateOpnameSubtabsUI() {
       document.querySelectorAll('.subtab-btn').forEach(btn => {
         const subId = btn.dataset.subtab, isActive = subId === activeOpnameSubtab, isTotal = subId === 'total_so';
@@ -1534,6 +1540,7 @@ function formatTanggalID(isoDate) {
         else btn.className = isTotal ? 'subtab-btn px-3 py-1.5 rounded-xl text-xs font-bold border bg-[#fef3c7] text-[#92400e] border-[#d97706]/50 inline-flex items-center gap-1.5 cursor-pointer' : 'subtab-btn px-3 py-1.5 rounded-xl text-xs font-bold border bg-white text-[var(--brand-primary)] border-[#dce3ec] cursor-pointer';
       });
     }
+
     function renderPlaningSubtabsUI() {
       const listEl = document.getElementById('planingSubtabsList'); if (!listEl) return;
       listEl.innerHTML = planingSubtabs.map(sub => {
@@ -1546,6 +1553,7 @@ function formatTanggalID(isoDate) {
         </div>`;
       }).join('');
     }
+
     function updateHeaderAndTabsUI() {
       document.getElementById('tabNameSalinan3').textContent = tab3CustomName;
       document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -1563,8 +1571,9 @@ function formatTanggalID(isoDate) {
       document.getElementById('planingSubNavSection').classList.toggle('hidden', !isPlaningTab());
       if (isPlaningTab()) renderPlaningSubtabsUI();
 
+      // Revisi: Sembunyikan bar navigasi tanggal untuk Planing dan Rumus Roll
       const dateNav = document.getElementById('dateNavSection');
-      if (dateNav) dateNav.classList.toggle('hidden', isPlaningTab());
+      if (dateNav) dateNav.classList.toggle('hidden', isPlaningTab() || isRumusRollTab());
 
       const btnAdd = document.getElementById('btnAddProduct');
       const btnNext = document.getElementById('btnNextDay');
@@ -1572,7 +1581,6 @@ function formatTanggalID(isoDate) {
       const totalSoInfo = document.getElementById('totalSoInfoBadge');
       ['packingTableWrapper', 'rollTableWrapper', 'stickerTableWrapper', 'rumusRollTableWrapper', 'opnameTableWrapper', 'totalSoTableWrapper', 'planingTableWrapper'].forEach(id => document.getElementById(id).classList.add('hidden'));
       btnAdd.classList.remove('hidden'); totalSoInfo.classList.add('hidden');
-
       if (isRollTab()) {
         document.getElementById('headerTitle').textContent = 'STOCK ROLL';
         document.getElementById('btnAddLabel').textContent = 'Tambah Baris';
@@ -1618,6 +1626,7 @@ function formatTanggalID(isoDate) {
         document.getElementById('packingTableWrapper').classList.remove('hidden');
       }
     }
+
     function closeMobileSidebar() {
       document.getElementById('appSidebar').classList.remove('mobile-open');
       document.getElementById('sidebarBackdrop').classList.add('hidden');
@@ -1655,7 +1664,6 @@ function formatTanggalID(isoDate) {
       else if (isPlaningTab()) renderPlaningTable();
       else renderPackingTable();
     }
-
     function buildMultiplierOptions(sel) { return MULTIPLIERS.map(n => `<option value="${n}" ${Number(sel) === n ? 'selected' : ''}>×${n}</option>`).join(''); }
 
     function renderPackingTable() {
@@ -1665,7 +1673,6 @@ function formatTanggalID(isoDate) {
       const filtered = packingState.products.filter(p => !query || (p.nama || '').toLowerCase().includes(query) || (p.kode || '').toLowerCase().includes(query) || p.rows.some(r => (r.noInv || '').toLowerCase().includes(query)));
       document.getElementById('tableSummary').textContent = `Menampilkan ${filtered.length} dari ${packingState.products.length} produk (${filtered.length * 3} baris item)`;
       if (filtered.length === 0) { tbody.innerHTML = `<tr><td colspan="17" class="py-10 text-[#94a3b8] text-sm">Tidak ada produk yang cocok.</td></tr>`; return; }
-
       let html = '';
       filtered.forEach((prod, pDisplayIdx) => {
         const pIdx = packingState.products.findIndex(x => x.id === prod.id);
@@ -1880,6 +1887,7 @@ function formatTanggalID(isoDate) {
       if (tpp) tpp.innerHTML = formatPlaningCalcHtml(computePlaningCell(row.kg, row.pp, rollMap));
       if (tvb) tvb.innerHTML = formatPlaningCalcHtml(computePlaningCell(row.kg, row.vb, rollMap));
     }
+
     function renderPlaningTable() {
       const tbody = document.getElementById('planingTableBody');
       const doneTbody = document.getElementById('planingDoneTableBody');
@@ -1999,9 +2007,10 @@ function formatTanggalID(isoDate) {
         stickerState.rows.forEach((r, i) => { const c = computeStickerRow(r); rows.push([i + 1, r.inventory, r.item, r.awal1 || '-', r.s1?.m || '-', r.s1?.p || '-', r.s1?.r || '-', c.hasAny ? c.awal2 : '-', r.s2?.m || '-', r.s2?.p || '-', r.s2?.r || '-', c.hasAny ? c.awal3 : '-', r.s3?.m || '-', r.s3?.p || '-', r.s3?.r || '-', c.hasAny ? c.akhir3 : '-']); });
         downloadCSV(rows, 'Stock_Sticker' + suffix);
       } else if (isRumusRollTab()) {
+        // Revisi: export CSV Rumus Roll tanpa akhiran tanggal
         const rows = [['RUMUS ROLL'], [], ['No', 'Inventory', 'Item', 'Panjang (cm)', 'Eye Mark', 'Gramasi (g)', 'Jumlah PP (pcs)', 'Produk (kg)']];
         rumusRollState.rows.forEach((r, i) => { const c = computeRumusRollRow(r); rows.push([i + 1, r.inventory, r.item, r.panjang || '-', r.eyeMark || '-', r.gramasi || '-', (c.hasInput && c.validEye) ? Math.round(c.jumlahPP * 100) / 100 : '-', (c.hasInput && c.validEye) ? Math.round(c.produkKg * 1000) / 1000 : '-']); });
-        downloadCSV(rows, 'Rumus_Roll' + suffix);
+        downloadCSV(rows, 'Rumus_Roll.csv');
       } else if (isTotalSoSubtab()) {
         const rows = [['TOTAL SO'], [], ['No', 'Produk', 'Inventory', 'Item', 'Stock Total']];
         computeTotalSoData().forEach((r, i) => rows.push([i + 1, r.produk || '-', r.inventory, r.item || '-', r.hasAny ? Math.round(r.stockTotal * 100) / 100 : '-']));
@@ -2070,98 +2079,96 @@ function formatTanggalID(isoDate) {
       } catch (e) {}
       usersList = JSON.parse(JSON.stringify(DEFAULT_USERS));
     }
-    
     function saveUsers() {
-  try { localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(usersList)); } catch (e) {}
-  if (remoteApi.hasFetch()) {
-    remoteApi.post({ action: 'saveUsers', users: usersList }).catch(() => {
-      showToast('Gagal menyinkronkan perubahan akun ke database', 'error');
-    });
-  } else if (remoteApi.hasGas()) {
-    google.script.run
-      .withFailureHandler(() => showToast('Gagal menyinkronkan perubahan akun ke database', 'error'))
-      .saveUsersToSheet(usersList);
-  }
-}
-
-(function () {
-  const originalSetItem = localStorage.setItem.bind(localStorage);
-
-  if (remoteApi.hasFetch()) {
-    localStorage.setItem = function (key, value) {
-      originalSetItem(key, value);
-      const kStr = String(key);
-      if (kStr.startsWith('smp8_') && kStr !== SESSION_STORAGE_KEY && kStr !== USERS_STORAGE_KEY) {
-        remoteApi.post({ action: 'saveKey', key: kStr, value: String(value) }).catch(() => {});
-      }
-    };
-
-    remoteApi.get('getUsers').then((res) => {
-      if (res && res.ok && Array.isArray(res.users)) {
-        const merged = res.users.map(u => {
-          const localMatch = usersList.find(x => x.username.toLowerCase() === String(u.username).toLowerCase());
-          return { username: u.username, role: u.role, password: (localMatch && localMatch.password) || '••••' };
+      try { localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(usersList)); } catch (e) {}
+      if (remoteApi.hasFetch()) {
+        remoteApi.post({ action: 'saveUsers', users: usersList }).catch(() => {
+          showToast('Gagal menyinkronkan perubahan akun ke database', 'error');
         });
-        usersList = merged;
-        originalSetItem(USERS_STORAGE_KEY, JSON.stringify(usersList));
-        currentUser = getValidSessionUser();
-        applyAuthUI();
-        const usersModal = document.getElementById('usersModal');
-        if (usersModal && !usersModal.classList.contains('hidden')) renderUsersTable();
+      } else if (remoteApi.hasGas()) {
+        google.script.run
+          .withFailureHandler(() => showToast('Gagal menyinkronkan perubahan akun ke database', 'error'))
+          .saveUsersToSheet(usersList);
       }
-    }).catch(() => {});
+    }
 
-    remoteApi.get('getAllData').then((res) => {
-      const cloudData = res && res.data;
-      if (cloudData && typeof cloudData === 'object') {
-        let changed = false;
-        Object.keys(cloudData).forEach((k) => {
-          if (k.startsWith('smp8_') && k !== SESSION_STORAGE_KEY && k !== USERS_STORAGE_KEY && localStorage.getItem(k) !== cloudData[k]) {
-            originalSetItem(k, cloudData[k]);
-            changed = true;
+    // Hook sinkronisasi tunggal (tanpa duplikasi)
+    (function () {
+      const originalSetItem = localStorage.setItem.bind(localStorage);
+      if (remoteApi.hasFetch()) {
+        localStorage.setItem = function (key, value) {
+          originalSetItem(key, value);
+          const kStr = String(key);
+          if (kStr.startsWith('smp8_') && kStr !== SESSION_STORAGE_KEY && kStr !== USERS_STORAGE_KEY) {
+            remoteApi.post({ action: 'saveKey', key: kStr, value: String(value) }).catch(() => {});
           }
-        });
-        if (changed) {
-          loadPreferences();
-          if (currentUser) { loadTabState(activeTab); renderMeta(); updateHeaderAndTabsUI(); applyFreezeUI(); renderActiveTable(); }
-        }
+        };
+        remoteApi.get('getUsers').then((res) => {
+          if (res && res.ok && Array.isArray(res.users)) {
+            const merged = res.users.map(u => {
+              const localMatch = usersList.find(x => x.username.toLowerCase() === String(u.username).toLowerCase());
+              return { username: u.username, role: u.role, password: (localMatch && localMatch.password) || '••••' };
+            });
+            usersList = merged;
+            originalSetItem(USERS_STORAGE_KEY, JSON.stringify(usersList));
+            currentUser = getValidSessionUser();
+            applyAuthUI();
+            const usersModal = document.getElementById('usersModal');
+            if (usersModal && !usersModal.classList.contains('hidden')) renderUsersTable();
+          }
+        }).catch(() => {});
+        remoteApi.get('getAllData').then((res) => {
+          const cloudData = res && res.data;
+          if (cloudData && typeof cloudData === 'object') {
+            let changed = false;
+            Object.keys(cloudData).forEach((k) => {
+              if (k.startsWith('smp8_') && k !== SESSION_STORAGE_KEY && k !== USERS_STORAGE_KEY && localStorage.getItem(k) !== cloudData[k]) {
+                originalSetItem(k, cloudData[k]);
+                changed = true;
+              }
+            });
+            if (changed) {
+              loadPreferences();
+              if (currentUser) { loadTabState(activeTab); renderMeta(); updateHeaderAndTabsUI(); applyFreezeUI(); renderActiveTable(); }
+            }
+          }
+        }).catch(() => {});
+        return;
       }
-    }).catch(() => {});
-    return;
-  }
-
-  if (!remoteApi.hasGas()) return;
-  localStorage.setItem = function (key, value) {
-    originalSetItem(key, value);
-    const kStr = String(key);
-    if (kStr.startsWith('smp8_') && kStr !== SESSION_STORAGE_KEY && kStr !== USERS_STORAGE_KEY) {
-      google.script.run.saveKey(kStr, String(value));
-    }
-  };
-  google.script.run.withSuccessHandler((dbUsers) => {
-    if (Array.isArray(dbUsers)) {
-      usersList = dbUsers;
-      originalSetItem(USERS_STORAGE_KEY, JSON.stringify(dbUsers));
-      currentUser = getValidSessionUser();
-      applyAuthUI();
-    }
-  }).getUsersFromSheet();
-  google.script.run.withSuccessHandler((cloudData) => {
-    if (cloudData && typeof cloudData === 'object') {
-      let changed = false;
-      Object.keys(cloudData).forEach((k) => {
-        if (k.startsWith('smp8_') && k !== SESSION_STORAGE_KEY && k !== USERS_STORAGE_KEY && localStorage.getItem(k) !== cloudData[k]) {
-          originalSetItem(k, cloudData[k]);
-          changed = true;
+      if (!remoteApi.hasGas()) return;
+      localStorage.setItem = function (key, value) {
+        originalSetItem(key, value);
+        const kStr = String(key);
+        if (kStr.startsWith('smp8_') && kStr !== SESSION_STORAGE_KEY && kStr !== USERS_STORAGE_KEY) {
+          google.script.run.saveKey(kStr, String(value));
         }
-      });
-      if (changed) {
-        loadPreferences();
-        if (currentUser) { loadTabState(activeTab); renderMeta(); updateHeaderAndTabsUI(); applyFreezeUI(); renderActiveTable(); }
-      }
-    }
-  }).getAllData();
-})();
+      };
+      google.script.run.withSuccessHandler((dbUsers) => {
+        if (Array.isArray(dbUsers)) {
+          usersList = dbUsers;
+          originalSetItem(USERS_STORAGE_KEY, JSON.stringify(dbUsers));
+          currentUser = getValidSessionUser();
+          applyAuthUI();
+          const usersModal = document.getElementById('usersModal');
+          if (usersModal && !usersModal.classList.contains('hidden')) renderUsersTable();
+        }
+      }).getUsersFromSheet();
+      google.script.run.withSuccessHandler((cloudData) => {
+        if (cloudData && typeof cloudData === 'object') {
+          let changed = false;
+          Object.keys(cloudData).forEach((k) => {
+            if (k.startsWith('smp8_') && k !== SESSION_STORAGE_KEY && k !== USERS_STORAGE_KEY && localStorage.getItem(k) !== cloudData[k]) {
+              originalSetItem(k, cloudData[k]);
+              changed = true;
+            }
+          });
+          if (changed) {
+            loadPreferences();
+            if (currentUser) { loadTabState(activeTab); renderMeta(); updateHeaderAndTabsUI(); applyFreezeUI(); renderActiveTable(); }
+          }
+        }
+      }).getAllData();
+    })();
 
     function getValidSessionUser() {
       try {
@@ -2173,7 +2180,6 @@ function formatTanggalID(isoDate) {
         return found ? { username: found.username, role: found.role } : null;
       } catch (e) { return null; }
     }
-
     function applyAuthUI() {
       const overlay = document.getElementById('loginOverlay');
       const badge = document.getElementById('currentUserBadge');
@@ -2197,7 +2203,6 @@ function formatTanggalID(isoDate) {
         if (banner) banner.classList.remove('hidden');
       }
     }
-
     function renderUsersTable() {
       const tbody = document.getElementById('usersTableBody'); if (!tbody) return;
       tbody.innerHTML = usersList.map((u, idx) => {
@@ -2217,7 +2222,6 @@ function formatTanggalID(isoDate) {
       loadUsers();
       currentUser = getValidSessionUser();
       applyAuthUI();
-
       loadPreferences();
       if (currentUser) {
         activeTab = 'domestik';
@@ -2230,60 +2234,53 @@ function formatTanggalID(isoDate) {
       renderActiveTable();
 
       document.getElementById('loginForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const u = document.getElementById('loginUsername').value.trim();
-  const p = document.getElementById('loginPassword').value.trim();
-  const errEl = document.getElementById('loginError');
-
-  let found = null;
-  if (remoteApi.hasFetch()) {
-    try {
-      const res = await remoteApi.post({ action: 'login', username: u, password: p });
-      if (res && res.ok && res.user) found = res.user;
-    } catch (err) {
-      // Fallback ke cache lokal jika offline
-    }
-  }
-  if (!found) {
-    found = usersList.find(x => x.username.toLowerCase() === u.toLowerCase() && x.password === p);
-  }
-  if (!found) {
-    errEl.textContent = 'Username atau password salah.';
-    errEl.classList.remove('hidden');
-    return;
-  }
-
-  errEl.classList.add('hidden');
-  currentUser = { username: found.username, role: found.role };
-  try { window.sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(currentUser)); } catch (err) {}
-
-  const loadingEl = document.getElementById('loadingOverlay');
-  const welcomeEl = document.getElementById('loadingWelcomeText');
-  const barEl = document.getElementById('loadingProgressBar');
-  if (welcomeEl) welcomeEl.textContent = `Welcome, ${found.username}`;
-  if (barEl) { barEl.classList.remove('loading-bar-run'); void barEl.offsetWidth; barEl.classList.add('loading-bar-run'); }
-  if (loadingEl) { loadingEl.classList.remove('hidden'); loadingEl.style.display = 'flex'; loadingEl.style.opacity = '1'; }
-
-  activeTab = 'domestik';
-  try { localStorage.setItem(ACTIVE_TAB_STORAGE_KEY, 'domestik'); } catch (err) {}
-  loadTabState('domestik');
-
-  setTimeout(() => {
-    applyAuthUI(); renderMeta(); updateHeaderAndTabsUI(); applyFreezeUI(); renderActiveTable();
-    if (loadingEl) {
-      loadingEl.style.opacity = '0';
-      setTimeout(() => { loadingEl.classList.add('hidden'); loadingEl.style.display = 'none'; loadingEl.style.opacity = '1'; showToast(`Selamat datang, ${found.username}!`); }, 350);
-    }
-  }, 2000);
-});
-
+        e.preventDefault();
+        const u = document.getElementById('loginUsername').value.trim();
+        const p = document.getElementById('loginPassword').value.trim();
+        const errEl = document.getElementById('loginError');
+        let found = null;
+        if (remoteApi.hasFetch()) {
+          try {
+            const res = await remoteApi.post({ action: 'login', username: u, password: p });
+            if (res && res.ok && res.user) found = res.user;
+          } catch (err) {
+            // Fallback ke cache lokal jika offline
+          }
+        }
+        if (!found) {
+          found = usersList.find(x => x.username.toLowerCase() === u.toLowerCase() && x.password === p);
+        }
+        if (!found) {
+          errEl.textContent = 'Username atau password salah.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        errEl.classList.add('hidden');
+        currentUser = { username: found.username, role: found.role };
+        try { window.sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(currentUser)); } catch (err) {}
+        const loadingEl = document.getElementById('loadingOverlay');
+        const welcomeEl = document.getElementById('loadingWelcomeText');
+        const barEl = document.getElementById('loadingProgressBar');
+        if (welcomeEl) welcomeEl.textContent = `Welcome, ${found.username}`;
+        if (barEl) { barEl.classList.remove('loading-bar-run'); void barEl.offsetWidth; barEl.classList.add('loading-bar-run'); }
+        if (loadingEl) { loadingEl.classList.remove('hidden'); loadingEl.style.display = 'flex'; loadingEl.style.opacity = '1'; }
+        activeTab = 'domestik';
+        try { localStorage.setItem(ACTIVE_TAB_STORAGE_KEY, 'domestik'); } catch (err) {}
+        loadTabState('domestik');
+        setTimeout(() => {
+          applyAuthUI(); renderMeta(); updateHeaderAndTabsUI(); applyFreezeUI(); renderActiveTable();
+          if (loadingEl) {
+            loadingEl.style.opacity = '0';
+            setTimeout(() => { loadingEl.classList.add('hidden'); loadingEl.style.display = 'none'; loadingEl.style.opacity = '1'; showToast(`Selamat datang, ${found.username}!`); }, 350);
+          }
+        }, 2000);
+      });
 
       document.getElementById('btnLogout').addEventListener('click', () => {
         const username = currentUser ? currentUser.username : 'Pengguna';
         closeMobileSidebar();
         const usersModal = document.getElementById('usersModal');
         if (usersModal) { usersModal.classList.add('hidden'); usersModal.style.display = 'none'; }
-
         const logoutEl = document.getElementById('logoutOverlay');
         const farewellEl = document.getElementById('logoutFarewellText');
         const subEl = document.getElementById('logoutSubText');
@@ -2292,10 +2289,8 @@ function formatTanggalID(isoDate) {
         if (subEl) subEl.textContent = "If u need me, i'm always here for you";
         if (barEl) { barEl.classList.remove('logout-bar-run'); void barEl.offsetWidth; barEl.classList.add('logout-bar-run'); }
         if (logoutEl) { logoutEl.classList.remove('hidden'); logoutEl.style.display = 'flex'; logoutEl.style.opacity = '1'; }
-
         currentUser = null;
         try { window.sessionStorage.removeItem(SESSION_STORAGE_KEY); window.localStorage.removeItem(SESSION_STORAGE_KEY); } catch (e) {}
-
         setTimeout(() => {
           applyAuthUI();
           if (logoutEl) {
@@ -2355,6 +2350,7 @@ function formatTanggalID(isoDate) {
       document.getElementById('btnNextDate').addEventListener('click', () => changeActiveDate(addDaysIso(activeDateIso, 1)));
       document.getElementById('btnTodayDate').addEventListener('click', () => changeActiveDate(formatIsoDate(new Date())));
       document.getElementById('pageDatePicker').addEventListener('change', (e) => { if (e.target.value) changeActiveDate(e.target.value); });
+
       document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
       document.querySelectorAll('.subtab-btn').forEach(btn => btn.addEventListener('click', () => switchOpnameSubtab(btn.dataset.subtab)));
 
@@ -2404,17 +2400,14 @@ function formatTanggalID(isoDate) {
               const worksheet = workbook.Sheets[workbook.SheetNames[0]];
               const aoa = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: '' });
               if (!aoa || aoa.length < 2) { showToast('File Excel kosong atau tidak ada data.', 'error'); return; }
-
               const fileHeaders = aoa[0].map(h => String(h ?? '').trim());
               const fileHeaderMap = {};
               fileHeaders.forEach((h, idx) => { if (h) fileHeaderMap[h.toLowerCase()] = idx; });
-
               const missingHeaders = PLANING_REQUIRED_HEADERS.filter(req => fileHeaderMap[req.toLowerCase()] === undefined);
               if (missingHeaders.length > 0) {
                 showToast(`Nama kolom tidak sesuai! Kurang: ${missingHeaders.slice(0, 5).join(', ')}${missingHeaders.length > 5 ? '...' : ''}`, 'error');
                 return;
               }
-
               const newRows = [];
               for (let r = 1; r < aoa.length; r++) {
                 const rawRow = aoa[r];
@@ -2428,7 +2421,6 @@ function formatTanggalID(isoDate) {
                 newRows.push(rowObj);
               }
               if (newRows.length === 0) { showToast('Tidak ada baris data valid di file Excel.', 'error'); return; }
-
               openConfirm('Import Data Excel', `Ditemukan ${newRows.length} baris dari "${file.name}". Tambahkan ke tabel Planing aktif?`, () => {
                 planingState.rows.push(...newRows);
                 saveState();
@@ -2474,6 +2466,7 @@ function formatTanggalID(isoDate) {
       document.getElementById('btnNextDay').addEventListener('click', copyToNextDay);
       document.getElementById('btnExportCSV').addEventListener('click', exportCurrentTabCSV);
       document.getElementById('btnPrint').addEventListener('click', () => window.print());
+
       document.getElementById('btnBackupData').addEventListener('click', () => {
         if (!isAdmin()) return;
         const data = {}; let count = 0;
@@ -2516,6 +2509,7 @@ function formatTanggalID(isoDate) {
       document.getElementById('btnConfirmOk').addEventListener('click', () => { const fn = confirmCallback; closeConfirm(); if (fn) fn(); });
       document.getElementById('searchInput').addEventListener('input', renderActiveTable);
       document.getElementById('btnClearSearch').addEventListener('click', () => { document.getElementById('searchInput').value = ''; renderActiveTable(); });
+
       ['metaTanggal', 'metaArea', 'metaLine', 'metaDokNo'].forEach(id => {
         document.getElementById(id).addEventListener('input', (e) => {
           const map = { metaTanggal: 'tanggal', metaArea: 'area', metaLine: 'line', metaDokNo: 'dokNo' };
@@ -2637,51 +2631,6 @@ function formatTanggalID(isoDate) {
         if (fl === 'kg' || fl === 'pp' || fl === 'vb') updatePlaningCalcDOM(idx);
       });
     });
-
-    (function () {
-      if (typeof google === 'undefined' || !google.script || !google.script.run) return;
-      const originalSetItem = localStorage.setItem.bind(localStorage);
-      localStorage.setItem = function (key, value) {
-        originalSetItem(key, value);
-        const kStr = String(key);
-        if (kStr.startsWith('smp8_') && kStr !== SESSION_STORAGE_KEY && kStr !== USERS_STORAGE_KEY) {
-          google.script.run.saveKey(kStr, String(value));
-        }
-      };
-
-      google.script.run
-        .withSuccessHandler(function (dbUsers) {
-          if (Array.isArray(dbUsers)) {
-            usersList = dbUsers;
-            originalSetItem(USERS_STORAGE_KEY, JSON.stringify(dbUsers));
-            currentUser = getValidSessionUser();
-            applyAuthUI();
-            const usersModal = document.getElementById('usersModal');
-            if (usersModal && !usersModal.classList.contains('hidden')) {
-              renderUsersTable();
-            }
-          }
-        })
-        .getUsersFromSheet();
-
-      google.script.run
-        .withSuccessHandler(function (cloudData) {
-          if (cloudData && typeof cloudData === 'object') {
-            let changed = false;
-            Object.keys(cloudData).forEach(function (k) {
-              if (k.startsWith('smp8_') && k !== SESSION_STORAGE_KEY && k !== USERS_STORAGE_KEY && localStorage.getItem(k) !== cloudData[k]) {
-                originalSetItem(k, cloudData[k]);
-                changed = true;
-              }
-            });
-            if (changed) {
-              loadPreferences();
-              if (currentUser) { loadTabState(activeTab); renderMeta(); updateHeaderAndTabsUI(); applyFreezeUI(); renderActiveTable(); }
-            }
-          }
-        })
-        .getAllData();
-    })();
   </script>
 </body>
 </html>
