@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -239,7 +240,6 @@
     body.role-user #btnImportPlaningExcel,
     body.role-user #btnImportDatabaseExcel,
     body.role-user #btnManageUsers,
-    
     body.role-user [data-pl-rename],
     body.role-user [data-pl-delete],
     body.role-user button[data-action="copy-prod"],
@@ -273,6 +273,7 @@
   </style>
 </head>
 <body class="min-h-screen flex overflow-x-hidden auth-locked">
+  <!-- Datalist rekomendasi item & kode roll -->
   <datalist id="opnameItemList">
     <option value="BOX"></option>
     <option value="DISP"></option>
@@ -442,7 +443,7 @@
               STOCK MATERIAL DOMESTIK
             </h1>
             <p class="text-xs text-[#64748b] mt-0.5">
-              Pencatatan Stok Shift 1, 2 &amp; 3 • Kalkulasi Otomatis &amp; Sinkronisasi Google Sheets
+              Pencatatan Stok Shift 1, 2 &amp; 3 • Kalkulasi Otomatis &amp; Penyimpanan Lokal (localStorage)
             </p>
           </div>
         </div>
@@ -542,7 +543,7 @@
         </div>
       </section>
 
-      <!-- Bar Navigasi Tanggal (disembunyikan saat Planing & Rumus Roll) -->
+      <!-- Bar Navigasi Tanggal (disembunyikan saat Planing, Rumus Roll, Database) -->
       <section id="dateNavSection" class="no-print bg-white border-b border-[#dce3ec] px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" id="btnPrevDate"
@@ -1083,7 +1084,7 @@
     </div>
   </div>
 
-  <!-- MODAL ATUR AKSES PER HALAMAN (KHUSUS SUPER ADMIN) -->
+  <!-- MODAL ATUR AKSES PER HALAMAN -->
   <div id="pagePermModal" class="hidden fixed inset-0 z-[9996] bg-slate-950/60 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white rounded-2xl shadow-2xl border border-[#dce3ec] w-full max-w-lg overflow-hidden max-h-[90vh] flex flex-col">
       <div class="text-white px-5 py-3.5 flex items-center justify-between" style="background: linear-gradient(90deg, #091e3a, #1e3a8a);">
@@ -1132,29 +1133,8 @@
 
   <div id="toastContainer" class="no-print fixed bottom-4 right-4 z-[10001] flex flex-col gap-2 pointer-events-none"></div>
 
-  <script src="./config.js"></script>
   <script>
-    const APPS_SCRIPT_URL = (window.APP_CONFIG && window.APP_CONFIG.APPS_SCRIPT_URL) || '';
-    const remoteApi = {
-      hasFetch: () => /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(APPS_SCRIPT_URL) && !APPS_SCRIPT_URL.includes('GANTI_DENGAN_ID_ANDA'),
-      hasGas: () => typeof google !== 'undefined' && google.script && google.script.run,
-      async get(action) {
-        const res = await fetch(`${APPS_SCRIPT_URL}?action=${encodeURIComponent(action)}&_t=${Date.now()}`);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json();
-      },
-      async post(payload) {
-        const res = await fetch(APPS_SCRIPT_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json();
-      }
-    };
-  </script>
-  <script>
+    /* Mode localStorage penuh (mandiri tanpa config.js eksternal) */
     const ROW2_ITEMS = ['-', 'DISP', 'Disp', 'Header', 'label', 'Tube', 'bag', 'Toples'];
     const ROW3_ITEMS = ['-', 'Fold', 'fold', 'label', 'bag', 'toples', 'sticker'];
     const MULTIPLIERS = Array.from({ length: 21 }, (_, i) => i);
@@ -1376,7 +1356,6 @@
       let s = String(val).trim();
       if (!s || s === '-') return 0;
       s = s.replace(/\s+/g, '');
-      // Jika ada koma dan titik -> tentukan mana pemisah desimal
       if (s.includes(',') && s.includes('.')) {
         if (s.lastIndexOf(',') > s.lastIndexOf('.')) {
           s = s.replace(/\./g, '').replace(',', '.');
@@ -1384,10 +1363,8 @@
           s = s.replace(/,/g, '');
         }
       } else if (s.includes(',')) {
-        // Format Indonesia: koma sebagai desimal
         s = s.replace(',', '.');
       } else if (s.includes('.')) {
-        // Jika pola ribuan seperti 1.250 atau 1.250.000 (tepat 3 digit setelah titik)
         if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) {
           s = s.replace(/\./g, '');
         }
@@ -1407,7 +1384,6 @@
     function formatNumInputDisplay(raw, maxDec = 4) {
       const str = String(raw ?? '').trim();
       if (!str || str === '-') return '';
-      // Biarkan user mengetik koma/titik desimal di akhir saat fokus, diformat saat blur
       const n = parseNum(str);
       if (!isFinite(n)) return str;
       return formatThousands(n, maxDec);
@@ -1523,7 +1499,6 @@
         updateStickyOffsets();
       }
     });
-    // Format pemisah ribuan saat focus/blur pada input numerik tabel
     document.addEventListener('focusin', (e) => {
       const el = e.target;
       if (el && el.closest('table') && el.dataset.numInput === 'true') {
@@ -1592,7 +1567,6 @@
       });
       return { total, hasAny };
     }
-    /* KETENTUAN 1: Rumus Roll dibaca dari kunci tetap tanpa akhiran tanggal */
     function getRumusRollMapForPlaning() {
       const map = new Map();
       let rows = [];
@@ -1701,7 +1675,6 @@
       const indoDate = formatIndonesianDate(parseIsoDate(activeDateIso));
       if (tabId === 'stockopname') { loadOpnameSubtabState(activeOpnameSubtab); return; }
       if (tabId === 'planing') { refreshRumusRollDatalist(); loadPlaningSubtabState(activePlaningSubtab); return; }
-      /* KETENTUAN 1: Rumus Roll menggunakan kunci tetap tanpa akhiran tanggal */
       if (tabId === 'rumusroll') {
         try {
           const raw = localStorage.getItem(cfg.storageKey);
@@ -1718,7 +1691,6 @@
         updateDateStatusBadge('Data Rumus Roll', false);
         return;
       }
-      /* KETENTUAN: Database menggunakan kunci tetap tanpa akhiran tanggal */
       if (tabId === 'database') {
         try {
           const raw = localStorage.getItem(cfg.storageKey);
@@ -1782,7 +1754,6 @@
       try {
         if (isRollTab()) localStorage.setItem(dateKey(TAB_CONFIG.stockroll.storageKey), JSON.stringify(rollState));
         else if (isStickerTab()) localStorage.setItem(dateKey(TAB_CONFIG.stocksticker.storageKey), JSON.stringify(stickerState));
-        /* KETENTUAN 1: Rumus Roll disimpan ke kunci tetap tanpa akhiran tanggal */
         else if (isRumusRollTab()) localStorage.setItem(TAB_CONFIG.rumusroll.storageKey, JSON.stringify(rumusRollState));
         else if (isDatabaseTab()) localStorage.setItem(TAB_CONFIG.database.storageKey, JSON.stringify(databaseState));
         else if (isTotalSoSubtab()) localStorage.setItem(dateKey(TOTAL_SO_META_STORAGE_KEY), JSON.stringify(totalSoMeta));
@@ -1855,7 +1826,6 @@
       if (isOpnameTab()) updateOpnameSubtabsUI();
       document.getElementById('planingSubNavSection').classList.toggle('hidden', !isPlaningTab());
       if (isPlaningTab()) renderPlaningSubtabsUI();
-      /* KETENTUAN 1: Sembunyikan bar navigasi tanggal saat Planing, Rumus Roll, maupun Database aktif */
       const dateNav = document.getElementById('dateNavSection');
       if (dateNav) dateNav.classList.toggle('hidden', isPlaningTab() || isRumusRollTab() || isDatabaseTab());
       const btnAdd = document.getElementById('btnAddProduct');
@@ -2346,7 +2316,6 @@
         stickerState.rows.forEach((r, i) => { const c = computeStickerRow(r); rows.push([i + 1, r.inventory, r.item, r.awal1 || '-', r.s1?.m || '-', r.s1?.p || '-', r.s1?.r || '-', c.hasAny ? c.awal2 : '-', r.s2?.m || '-', r.s2?.p || '-', r.s2?.r || '-', c.hasAny ? c.awal3 : '-', r.s3?.m || '-', r.s3?.p || '-', r.s3?.r || '-', c.hasAny ? c.akhir3 : '-']); });
         downloadCSV(rows, 'Stock_Sticker' + suffix);
       } else if (isRumusRollTab()) {
-        /* KETENTUAN 1: Ekspor CSV Rumus Roll tanpa akhiran tanggal */
         const rows = [['RUMUS ROLL'], [], ['No', 'Inventory', 'Item', 'Panjang (cm)', 'Eye Mark', 'Gramasi (g)', 'Jumlah PP (pcs)', 'Produk (kg)']];
         rumusRollState.rows.forEach((r, i) => { const c = computeRumusRollRow(r); rows.push([i + 1, r.inventory, r.item, r.panjang || '-', r.eyeMark || '-', r.gramasi || '-', (c.hasInput && c.validEye) ? Math.round(c.jumlahPP * 100) / 100 : '-', (c.hasInput && c.validEye) ? Math.round(c.produkKg * 1000) / 1000 : '-']); });
         downloadCSV(rows, 'Rumus_Roll.csv');
@@ -2415,7 +2384,7 @@
       });
     }
 
-    /* ===== USERS & SYNC ===== */
+    /* ===== USERS (LOCAL STORAGE) ===== */
     function loadUsers() {
       try {
         const raw = localStorage.getItem(USERS_STORAGE_KEY);
@@ -2434,90 +2403,7 @@
     }
     function saveUsers() {
       try { localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(usersList)); } catch (e) {}
-      if (remoteApi.hasFetch()) {
-        remoteApi.post({ action: 'saveUsers', users: usersList }).catch(() => {
-          showToast('Gagal menyinkronkan perubahan akun ke database', 'error');
-        });
-      } else if (remoteApi.hasGas()) {
-        google.script.run
-          .withFailureHandler(() => showToast('Gagal menyinkronkan perubahan akun ke database', 'error'))
-          .saveUsersToSheet(usersList);
-      }
     }
-    (function () {
-      const originalSetItem = localStorage.setItem.bind(localStorage);
-      if (remoteApi.hasFetch()) {
-        localStorage.setItem = function (key, value) {
-          originalSetItem(key, value);
-          const kStr = String(key);
-          if (kStr.startsWith('smp8_') && kStr !== SESSION_STORAGE_KEY && kStr !== USERS_STORAGE_KEY) {
-            remoteApi.post({ action: 'saveKey', key: kStr, value: String(value) }).catch(() => {});
-          }
-        };
-        remoteApi.get('getUsers').then((res) => {
-          if (res && res.ok && Array.isArray(res.users)) {
-            const merged = res.users.map(u => {
-              const localMatch = usersList.find(x => x.username.toLowerCase() === String(u.username).toLowerCase());
-              return { username: u.username, role: u.role, password: (localMatch && localMatch.password) || '••••', pagePerms: u.pagePerms || (localMatch && localMatch.pagePerms) || null };
-            });
-            usersList = merged;
-            originalSetItem(USERS_STORAGE_KEY, JSON.stringify(usersList));
-            currentUser = getValidSessionUser();
-            applyAuthUI();
-            const usersModal = document.getElementById('usersModal');
-            if (usersModal && !usersModal.classList.contains('hidden')) renderUsersTable();
-          }
-        }).catch(() => {});
-        remoteApi.get('getAllData').then((res) => {
-          const cloudData = res && res.data;
-          if (cloudData && typeof cloudData === 'object') {
-            let changed = false;
-            Object.keys(cloudData).forEach((k) => {
-              if (k.startsWith('smp8_') && k !== SESSION_STORAGE_KEY && k !== USERS_STORAGE_KEY && localStorage.getItem(k) !== cloudData[k]) {
-                originalSetItem(k, cloudData[k]);
-                changed = true;
-              }
-            });
-            if (changed) {
-              loadPreferences();
-              if (currentUser) { loadTabState(activeTab); renderMeta(); updateHeaderAndTabsUI(); applyFreezeUI(); renderActiveTable(); }
-            }
-          }
-        }).catch(() => {});
-        return;
-      }
-      if (!remoteApi.hasGas()) return;
-      localStorage.setItem = function (key, value) {
-        originalSetItem(key, value);
-        const kStr = String(key);
-        if (kStr.startsWith('smp8_') && kStr !== SESSION_STORAGE_KEY && kStr !== USERS_STORAGE_KEY) {
-          google.script.run.saveKey(kStr, String(value));
-        }
-      };
-      google.script.run.withSuccessHandler((dbUsers) => {
-        if (Array.isArray(dbUsers)) {
-          usersList = dbUsers;
-          originalSetItem(USERS_STORAGE_KEY, JSON.stringify(dbUsers));
-          currentUser = getValidSessionUser();
-          applyAuthUI();
-        }
-      }).getUsersFromSheet();
-      google.script.run.withSuccessHandler((cloudData) => {
-        if (cloudData && typeof cloudData === 'object') {
-          let changed = false;
-          Object.keys(cloudData).forEach((k) => {
-            if (k.startsWith('smp8_') && k !== SESSION_STORAGE_KEY && k !== USERS_STORAGE_KEY && localStorage.getItem(k) !== cloudData[k]) {
-              originalSetItem(k, cloudData[k]);
-              changed = true;
-            }
-          });
-          if (changed) {
-            loadPreferences();
-            if (currentUser) { loadTabState(activeTab); renderMeta(); updateHeaderAndTabsUI(); applyFreezeUI(); renderActiveTable(); }
-          }
-        }
-      }).getAllData();
-    })();
 
     function getValidSessionUser() {
       try {
@@ -2645,21 +2531,12 @@
       applyFreezeUI();
       renderActiveTable();
 
-      document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      document.getElementById('loginForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const u = document.getElementById('loginUsername').value.trim();
         const p = document.getElementById('loginPassword').value.trim();
         const errEl = document.getElementById('loginError');
-        let found = null;
-        if (remoteApi.hasFetch()) {
-          try {
-            const res = await remoteApi.post({ action: 'login', username: u, password: p });
-            if (res && res.ok && res.user) found = res.user;
-          } catch (err) {}
-        }
-        if (!found) {
-          found = usersList.find(x => x.username.toLowerCase() === u.toLowerCase() && x.password === p);
-        }
+        const found = usersList.find(x => x.username.toLowerCase() === u.toLowerCase() && x.password === p);
         if (!found) {
           errEl.textContent = 'Username atau password salah.';
           errEl.classList.remove('hidden');
@@ -2848,421 +2725,416 @@
         const target = btn.dataset.delUser;
         const targetObj = usersList.find(u => u.username.toLowerCase() === target.toLowerCase());
         if (targetObj && targetObj.role === 'superadmin') {
-          if (!isSuperAdmin()) { showToast('Tidak dapat menghapus akun Super Admin', 'error'); return; }
+          if (!isSuperAdmin()) { showToast('Anda tidak memiliki izin menghapus akun Super Admin', 'error'); return; }
           const superCount = usersList.filter(x => x.role === 'superadmin').length;
-          if (superCount <= 1) {
-            showToast('Minimal harus ada 1 akun Super Admin', 'error');
-            return;
-          }
+          if (superCount <= 1) { showToast('Minimal harus ada 1 akun Super Admin', 'error'); return; }
         }
-        openConfirm('Hapus Akun', `Yakin hapus akun "${target}"?`, () => {
+        openConfirm('Hapus Akun', `Hapus akun "${target}" secara permanen?`, () => {
           usersList = usersList.filter(u => u.username.toLowerCase() !== target.toLowerCase());
           saveUsers(); renderUsersTable(); showToast(`Akun "${target}" dihapus`);
         });
       });
 
-      document.getElementById('btnToggleSidebarCollapse').addEventListener('click', () => {
-        const sb = document.getElementById('appSidebar');
-        sb.classList.toggle('sidebar-collapsed');
-        try { localStorage.setItem(SIDEBAR_COLLAPSED_KEY, String(sb.classList.contains('sidebar-collapsed'))); } catch (e) {}
-      });
       document.getElementById('btnOpenMobileSidebar').addEventListener('click', () => {
         document.getElementById('appSidebar').classList.add('mobile-open');
         document.getElementById('sidebarBackdrop').classList.remove('hidden');
       });
       document.getElementById('btnCloseMobileSidebar').addEventListener('click', closeMobileSidebar);
       document.getElementById('sidebarBackdrop').addEventListener('click', closeMobileSidebar);
-
-      document.getElementById('btnPrevDate').addEventListener('click', () => changeActiveDate(addDaysIso(activeDateIso, -1)));
-      document.getElementById('btnNextDate').addEventListener('click', () => changeActiveDate(addDaysIso(activeDateIso, 1)));
-      document.getElementById('btnTodayDate').addEventListener('click', () => changeActiveDate(formatIsoDate(new Date())));
-      document.getElementById('pageDatePicker').addEventListener('change', (e) => { if (e.target.value) changeActiveDate(e.target.value); });
+      document.getElementById('btnToggleSidebarCollapse').addEventListener('click', () => {
+        const sb = document.getElementById('appSidebar');
+        sb.classList.toggle('sidebar-collapsed');
+        try { localStorage.setItem(SIDEBAR_COLLAPSED_KEY, String(sb.classList.contains('sidebar-collapsed'))); } catch (e) {}
+        setTimeout(updateStickyOffsets, 280);
+      });
 
       document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
       document.querySelectorAll('.subtab-btn').forEach(btn => btn.addEventListener('click', () => switchOpnameSubtab(btn.dataset.subtab)));
+      document.querySelectorAll('.pl-filter-btn').forEach(btn => btn.addEventListener('click', () => { planingStatusFilter = btn.dataset.plFilter; renderPlaningTable(); autoSizeAllInputs(); updateStickyOffsets(); }));
 
-      document.getElementById('btnAddPlaningSubtab').addEventListener('click', () => {
-        const newId = 'planing_' + Date.now(), newName = `Planing ${planingSubtabs.length + 1}`;
-        planingSubtabs.push({ id: newId, name: newName }); savePlaningSubtabs(); switchPlaningSubtab(newId);
-      });
       document.getElementById('planingSubtabsList').addEventListener('click', (e) => {
-        const sw = e.target.closest('[data-pl-subtab]'); if (sw) { switchPlaningSubtab(sw.dataset.plSubtab); return; }
-        const rn = e.target.closest('[data-pl-rename]');
-        if (rn) {
-          const sub = planingSubtabs.find(s => s.id === rn.dataset.plRename); if (!sub) return;
-          renameTarget = { type: 'planingSubtab', subId: sub.id };
-          document.getElementById('renameModalTitle').textContent = 'Ganti Nama Sub-Halaman';
+        const switchBtn = e.target.closest('[data-pl-subtab]'); if (switchBtn) { switchPlaningSubtab(switchBtn.dataset.plSubtab); return; }
+        const renBtn = e.target.closest('[data-pl-rename]');
+        if (renBtn && canEditTab('planing')) {
+          const sub = planingSubtabs.find(s => s.id === renBtn.dataset.plRename); if (!sub) return;
+          renameTarget = { type: 'planing_subtab', subId: sub.id };
+          document.getElementById('renameModalTitle').textContent = 'Ganti Nama Sub-Halaman Planing';
           document.getElementById('inputRename').value = sub.name;
-          const rm = document.getElementById('renameModal'); rm.classList.remove('hidden'); rm.style.display = 'flex'; return;
+          const m = document.getElementById('renameModal'); m.classList.remove('hidden'); m.style.display = 'flex';
+          return;
         }
-        const dl = e.target.closest('[data-pl-delete]');
-        if (dl && planingSubtabs.length > 1) {
-          const sub = planingSubtabs.find(s => s.id === dl.dataset.plDelete); if (!sub) return;
-          openConfirm('Hapus Sub-Halaman', `Hapus "${sub.name}"?`, () => {
+        const delBtn = e.target.closest('[data-pl-delete]');
+        if (delBtn && canEditTab('planing') && planingSubtabs.length > 1) {
+          const sub = planingSubtabs.find(s => s.id === delBtn.dataset.plDelete); if (!sub) return;
+          openConfirm('Hapus Sub-Halaman Planing', `Hapus sub-halaman "${sub.name}" beserta seluruh datanya?`, () => {
             planingSubtabs = planingSubtabs.filter(s => s.id !== sub.id); savePlaningSubtabs();
+            try { localStorage.removeItem(`${PLANING_DATA_PREFIX}${sub.id}`); } catch (e) {}
             if (activePlaningSubtab === sub.id) activePlaningSubtab = planingSubtabs[0].id;
-            switchPlaningSubtab(activePlaningSubtab);
+            loadPlaningSubtabState(activePlaningSubtab); renderMeta(); updateHeaderAndTabsUI(); renderActiveTable(); showToast(`Sub-halaman "${sub.name}" dihapus`);
           });
         }
       });
+      document.getElementById('btnAddPlaningSubtab').addEventListener('click', () => {
+        if (!canEditTab('planing')) return;
+        const newId = `planing_${Date.now()}`, newName = `Planing ${planingSubtabs.length + 1}`;
+        planingSubtabs.push({ id: newId, name: newName }); savePlaningSubtabs(); switchPlaningSubtab(newId); showToast(`Sub-halaman "${newName}" ditambahkan`);
+      });
 
-      const btnImportPlaningExcel = document.getElementById('btnImportPlaningExcel');
-      const planingExcelInput = document.getElementById('planingExcelInput');
-      if (btnImportPlaningExcel && planingExcelInput) {
-        btnImportPlaningExcel.addEventListener('click', () => {
-          if (!isAdmin()) { showToast('Hanya Admin yang dapat mengimpor Excel', 'error'); return; }
-          if (!isPlaningTab()) return;
-          if (typeof XLSX === 'undefined') { showToast('Library Excel belum termuat', 'error'); return; }
-          planingExcelInput.value = '';
-          planingExcelInput.click();
-        });
-        planingExcelInput.addEventListener('change', (e) => {
-          const file = e.target.files?.[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = (ev) => {
-            try {
-              const data = new Uint8Array(ev.target.result);
-              const workbook = XLSX.read(data, { type: 'array' });
-              const worksheet = workbook.Sheets[workbook.SheetNames[0]];
-              const aoa = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: '' });
-              if (!aoa || aoa.length < 2) { showToast('File Excel kosong atau tidak ada data.', 'error'); return; }
-              const fileHeaders = aoa[0].map(h => String(h ?? '').trim());
-              const fileHeaderMap = {};
-              fileHeaders.forEach((h, idx) => { if (h) fileHeaderMap[h.toLowerCase()] = idx; });
-              const missingHeaders = PLANING_REQUIRED_HEADERS.filter(req => fileHeaderMap[req.toLowerCase()] === undefined);
-              if (missingHeaders.length > 0) {
-                showToast(`Nama kolom tidak sesuai! Kurang: ${missingHeaders.slice(0, 5).join(', ')}${missingHeaders.length > 5 ? '...' : ''}`, 'error');
-                return;
-              }
-              const newRows = [];
-              for (let r = 1; r < aoa.length; r++) {
-                const rawRow = aoa[r];
-                if (!rawRow || rawRow.every(cell => String(cell ?? '').trim() === '')) continue;
-                const rowObj = { id: 'pl-xl-' + Date.now() + '-' + r, selesai: false };
-                PLANING_REQUIRED_HEADERS.forEach(h => {
-                  const colIdx = fileHeaderMap[h.toLowerCase()];
-                  const key = PLANING_HEADER_TO_KEY[h];
-                  rowObj[key] = rawRow[colIdx] !== undefined && rawRow[colIdx] !== null ? String(rawRow[colIdx]).trim() : '';
-                });
-                newRows.push(rowObj);
-              }
-              if (newRows.length === 0) { showToast('Tidak ada baris data valid di file Excel.', 'error'); return; }
-              openConfirm('Import Data Excel', `Ditemukan ${newRows.length} baris dari "${file.name}". Tambahkan ke tabel Planing aktif?`, () => {
-                planingState.rows.push(...newRows);
-                saveState();
-                renderActiveTable();
-                showToast(`Berhasil mengimpor ${newRows.length} baris!`);
-              });
-            } catch (err) {
-              showToast('Gagal membaca file Excel.', 'error');
+      document.getElementById('btnImportPlaningExcel').addEventListener('click', () => {
+        if (!canEditTab('planing')) return;
+        if (typeof XLSX === 'undefined') { showToast('Library Excel belum termuat. Periksa koneksi internet.', 'error'); return; }
+        document.getElementById('planingExcelInput').click();
+      });
+      document.getElementById('planingExcelInput').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        e.target.value = '';
+        if (!file || !canEditTab('planing')) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array' });
+            const ws = wb.Sheets[wb.SheetNames[0]];
+            const matrix = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+            if (!matrix || matrix.length < 2) {
+              showToast('File Excel kosong atau tidak memiliki baris data.', 'error');
+              return;
             }
-          };
-          reader.readAsArrayBuffer(file);
-        });
-      }
+            const headerRow = matrix[0].map(h => String(h ?? '').trim());
+            const missing = PLANING_REQUIRED_HEADERS.filter(req => !headerRow.includes(req));
+            if (missing.length > 0) {
+              showToast(`Header Excel tidak sesuai. Kurang: ${missing.slice(0, 4).join(', ')}${missing.length > 4 ? '...' : ''}`, 'error');
+              return;
+            }
+            const colIdx = {};
+            PLANING_REQUIRED_HEADERS.forEach(h => { colIdx[h] = headerRow.indexOf(h); });
+            const newRows = [];
+            for (let r = 1; r < matrix.length; r++) {
+              const rowArr = matrix[r];
+              const mapped = {
+                id: `pl-${Date.now()}-${r}`,
+                npn: '', noPsdd: '', item: '', domOf: '', box: '', kg: '',
+                pp: '', vb: '', mBag: '', partisi: '', tPartisi: '',
+                sticker1: '', tSticker1: '', sticker2: '', tSticker2: '',
+                sticker3: '', tSticker3: '', blister: '', srink: '',
+                selesai: false
+              };
+              let hasContent = false;
+              PLANING_REQUIRED_HEADERS.forEach(h => {
+                const rawVal = rowArr[colIdx[h]];
+                const strVal = (rawVal === null || rawVal === undefined) ? '' : String(rawVal).trim();
+                if (strVal !== '') hasContent = true;
+                mapped[PLANING_HEADER_TO_KEY[h]] = strVal;
+              });
+              if (hasContent) newRows.push(mapped);
+            }
+            if (newRows.length === 0) {
+              showToast('Tidak ada baris data valid untuk diimpor.', 'error');
+              return;
+            }
+            planingState.rows = newRows;
+            saveState();
+            renderActiveTable();
+            showToast(`Berhasil mengimpor ${newRows.length} baris dari Excel!`);
+          } catch (err) {
+            showToast('Gagal membaca file Excel. Pastikan format .xlsx/.xls/.csv valid.', 'error');
+          }
+        };
+        reader.readAsArrayBuffer(file);
+      });
 
-      document.getElementById('btnRenameTab3').addEventListener('click', (e) => {
-        e.stopPropagation(); renameTarget = { type: 'tab3', subId: null };
+      document.getElementById('btnImportDatabaseExcel').addEventListener('click', () => {
+        if (!canEditTab('database')) return;
+        if (typeof XLSX === 'undefined') { showToast('Library Excel belum termuat. Periksa koneksi internet.', 'error'); return; }
+        document.getElementById('databaseExcelInput').click();
+      });
+      document.getElementById('databaseExcelInput').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        e.target.value = '';
+        if (!file || !canEditTab('database')) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array' });
+            const ws = wb.Sheets[wb.SheetNames[0]];
+            const matrix = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+            if (!matrix || matrix.length < 2) {
+              showToast('File Excel kosong atau tidak memiliki baris data.', 'error');
+              return;
+            }
+            const headerRow = matrix[0].map(h => String(h ?? '').trim().toLowerCase());
+            const findCol = (candidates) => headerRow.findIndex(h => candidates.includes(h));
+            const invIdx = findCol(['inventory', 'kode inventory', 'no inventory', 'inv', 'kode']);
+            const itemIdx = findCol(['nama item', 'item', 'nama', 'nama barang', 'deskripsi']);
+            if (invIdx === -1 || itemIdx === -1) {
+              showToast('Header Excel harus memiliki kolom "Inventory" dan "Nama Item" (atau "Item").', 'error');
+              return;
+            }
+            const newRows = [];
+            for (let r = 1; r < matrix.length; r++) {
+              const rowArr = matrix[r] || [];
+              const inv = String(rowArr[invIdx] ?? '').trim();
+              const namaItem = String(rowArr[itemIdx] ?? '').trim();
+              if (!inv && !namaItem) continue;
+              newRows.push({
+                id: `db-${Date.now()}-${r}`,
+                inventory: inv,
+                namaItem: namaItem
+              });
+            }
+            if (newRows.length === 0) {
+              showToast('Tidak ada baris data valid untuk diimpor.', 'error');
+              return;
+            }
+            databaseState.rows = newRows;
+            saveState();
+            renderActiveTable();
+            showToast(`Berhasil mengimpor ${newRows.length} baris Database dari Excel!`);
+          } catch (err) {
+            showToast('Gagal membaca file Excel. Pastikan format .xlsx/.xls/.csv valid.', 'error');
+          }
+        };
+        reader.readAsArrayBuffer(file);
+      });
+
+      document.getElementById('btnPrevDate').addEventListener('click', () => changeActiveDate(addDaysIso(activeDateIso, -1)));
+      document.getElementById('btnNextDate').addEventListener('click', () => changeActiveDate(addDaysIso(activeDateIso, 1)));
+      document.getElementById('btnTodayDate').addEventListener('click', () => changeActiveDate(getTodayISO('Asia/Jakarta')));
+      document.getElementById('pageDatePicker').addEventListener('change', (e) => changeActiveDate(e.target.value));
+
+      document.getElementById('btnRenameTab3').addEventListener('click', () => {
+        if (!canEditTab('salinan3')) return;
+        renameTarget = { type: 'tab3', subId: null };
         document.getElementById('renameModalTitle').textContent = 'Ganti Nama Tab 3';
         document.getElementById('inputRename').value = tab3CustomName;
-        const rm = document.getElementById('renameModal'); rm.classList.remove('hidden'); rm.style.display = 'flex';
+        const m = document.getElementById('renameModal'); m.classList.remove('hidden'); m.style.display = 'flex';
       });
-      const closeRenameModal = () => { const rm = document.getElementById('renameModal'); rm.classList.add('hidden'); rm.style.display = 'none'; };
-      document.getElementById('btnCloseRename').addEventListener('click', closeRenameModal);
-      document.getElementById('btnCancelRename').addEventListener('click', closeRenameModal);
+      const closeRename = () => { const m = document.getElementById('renameModal'); m.classList.add('hidden'); m.style.display = 'none'; };
+      document.getElementById('btnCloseRename').addEventListener('click', closeRename);
+      document.getElementById('btnCancelRename').addEventListener('click', closeRename);
       document.getElementById('btnSaveRename').addEventListener('click', () => {
         const val = document.getElementById('inputRename').value.trim(); if (!val) return;
-        if (renameTarget.type === 'tab3') { tab3CustomName = val; try { localStorage.setItem(TAB3_NAME_STORAGE_KEY, val); } catch (e) {} }
-        else { const sub = planingSubtabs.find(s => s.id === renameTarget.subId); if (sub) { sub.name = val; savePlaningSubtabs(); if (activePlaningSubtab === sub.id) { planingState.meta.line = val; saveState(); renderMeta(); } } }
-        closeRenameModal(); updateHeaderAndTabsUI();
+        if (renameTarget.type === 'planing_subtab') {
+          const sub = planingSubtabs.find(s => s.id === renameTarget.subId);
+          if (sub) { sub.name = val; savePlaningSubtabs(); updateHeaderAndTabsUI(); showToast(`Sub-halaman diubah ke "${val}"`); }
+        } else {
+          tab3CustomName = val; try { localStorage.setItem(TAB3_NAME_STORAGE_KEY, val); } catch (e) {}
+          updateHeaderAndTabsUI(); showToast(`Tab 3 diubah ke "${val}"`);
+        }
+        closeRename();
       });
 
       document.getElementById('btnToggleFreeze').addEventListener('click', () => {
-        freezePanes = !freezePanes; try { localStorage.setItem(FREEZE_STORAGE_KEY, String(freezePanes)); } catch (e) {} applyFreezeUI(); updateStickyOffsets();
+        freezePanes = !freezePanes; try { localStorage.setItem(FREEZE_STORAGE_KEY, String(freezePanes)); } catch (e) {}
+        applyFreezeUI(); updateStickyOffsets();
+      });
+      document.getElementById('searchInput').addEventListener('input', renderActiveTable);
+      document.getElementById('btnClearSearch').addEventListener('click', () => { document.getElementById('searchInput').value = ''; renderActiveTable(); });
+
+      ['metaTanggal', 'metaArea', 'metaLine', 'metaDokNo'].forEach(id => {
+        document.getElementById(id).addEventListener('input', (e) => {
+          if (!canEditTab()) return;
+          const m = getCurrentMeta();
+          if (id === 'metaTanggal') m.tanggal = e.target.value;
+          if (id === 'metaArea') m.area = e.target.value;
+          if (id === 'metaLine') m.line = e.target.value;
+          if (id === 'metaDokNo') m.dokNo = e.target.value;
+          saveState();
+        });
       });
 
       document.getElementById('btnAddProduct').addEventListener('click', () => {
-        if (isTotalSoSubtab()) return;
-        if (isRollTab()) { rollState.rows.push({ id: 'roll-' + Date.now(), inventory: '', item: '', gramasi: '', c1_l6: '', c1_l7: '', c1_m: '', c2_l6: '', c2_l7: '', c2_m: '', c3_l6: '', c3_l7: '', c3_m: '', c4_l6: '', c4_l7: '' }); saveState(); renderActiveTable(); }
-        else if (isStickerTab()) { stickerState.rows.push({ id: 'stk-' + Date.now(), inventory: '', item: '', awal1: '', s1: { m: '', p: '', r: '' }, s2: { m: '', p: '', r: '' }, s3: { m: '', p: '', r: '' } }); saveState(); renderActiveTable(); }
-        else if (isRumusRollTab()) { rumusRollState.rows.push({ id: 'rr-' + Date.now(), inventory: '', item: '', panjang: '', eyeMark: '', gramasi: '' }); saveState(); renderActiveTable(); }
-        else if (isOpnameTab()) { opnameState.rows.push({ id: 'op-' + Date.now(), produk: '', inventory: '', item: '', c1: '', c2: '', c3: '', c4: '', c5: '', c6: '', c7: '' }); saveState(); renderActiveTable(); }
-        else if (isPlaningTab()) { planingState.rows.push({ id: 'pl-' + Date.now(), npn: '', noPsdd: '', item: '', domOf: '', box: '', kg: '', pp: '', vb: '', mBag: '', partisi: '', tPartisi: '', sticker1: '', tSticker1: '', sticker2: '', tSticker2: '', sticker3: '', tSticker3: '', blister: '', srink: '', selesai: false }); saveState(); renderActiveTable(); }
-        else if (isDatabaseTab()) { databaseState.rows.push({ id: 'db-' + Date.now(), inventory: '', namaItem: '' }); saveState(); renderActiveTable(); }
+        if (!canEditTab()) return;
+        if (isRollTab()) { rollState.rows.push({ id: `roll-${Date.now()}`, inventory: '', item: '', gramasi: '', c1_l6: '', c1_l7: '', c1_m: '', c2_l6: '', c2_l7: '', c2_m: '', c3_l6: '', c3_l7: '', c3_m: '', c4_l6: '', c4_l7: '' }); saveState(); renderActiveTable(); showToast('Baris Stock Roll ditambahkan'); }
+        else if (isStickerTab()) { stickerState.rows.push({ id: `stk-${Date.now()}`, inventory: '', item: '', awal1: '', s1: { m: '', p: '', r: '' }, s2: { m: '', p: '', r: '' }, s3: { m: '', p: '', r: '' } }); saveState(); renderActiveTable(); showToast('Baris Stock Sticker ditambahkan'); }
+        else if (isRumusRollTab()) { rumusRollState.rows.push({ id: `rr-${Date.now()}`, inventory: '', item: '', panjang: '', eyeMark: '', gramasi: '' }); saveState(); renderActiveTable(); showToast('Baris Rumus Roll ditambahkan'); }
+        else if (isOpnameTab() && !isTotalSoSubtab()) { opnameState.rows.push({ id: `op-${Date.now()}`, produk: '', inventory: '', item: '', c1: '', c2: '', c3: '', c4: '', c5: '', c6: '', c7: '' }); saveState(); renderActiveTable(); showToast('Baris Stock Opname ditambahkan'); }
+        else if (isPlaningTab()) { planingState.rows.push({ id: `pl-${Date.now()}`, npn: '', noPsdd: '', item: '', domOf: '', box: '', kg: '', pp: '', vb: '', mBag: '', partisi: '', tPartisi: '', sticker1: '', tSticker1: '', sticker2: '', tSticker2: '', sticker3: '', tSticker3: '', blister: '', srink: '', selesai: false }); saveState(); renderActiveTable(); showToast('Baris Planing ditambahkan'); }
+        else if (isDatabaseTab()) { databaseState.rows.push({ id: `db-${Date.now()}`, inventory: '', namaItem: '' }); saveState(); renderActiveTable(); showToast('Baris Database ditambahkan'); }
         else openProductModal(null);
       });
 
-      document.getElementById('btnNextDay').addEventListener('click', copyToNextDay);
+      document.getElementById('btnNextDay').addEventListener('click', () => { if (canEditTab()) copyToNextDay(); });
       document.getElementById('btnExportCSV').addEventListener('click', exportCurrentTabCSV);
       document.getElementById('btnPrint').addEventListener('click', () => window.print());
+
       document.getElementById('btnBackupData').addEventListener('click', () => {
-        if (!isAdmin()) return;
-        const data = {}; let count = 0;
-        for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith('smp8_') && k !== SESSION_STORAGE_KEY) { data[k] = localStorage.getItem(k); count++; } }
-        const blob = new Blob([JSON.stringify({ app: 'STOCK MATERIAL PACKING', exportedAt: new Date().toISOString(), data }, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `Backup_Stock_Material_${formatIsoDate(new Date())}.json`; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
-        showToast(`Cadangan disimpan (${count} item)`);
+        if (!isAdmin()) { showToast('Hanya Edit / Admin yang dapat menyimpan cadangan data', 'error'); return; }
+        const data = {};
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith('smp8_')) data[k] = localStorage.getItem(k);
+        }
+        const blob = new Blob([JSON.stringify({ app: 'STOCK_MATERIAL_PACKING', exportedAt: new Date().toISOString(), data }, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = `Backup_Stock_Material_Packing_${getTodayISO('Asia/Jakarta')}.json`;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+        showToast('Cadangan data (.json) berhasil diunduh!');
       });
-      const restoreInput = document.getElementById('restoreFileInput');
-      document.getElementById('btnRestoreData').addEventListener('click', () => { if (!isAdmin()) return; restoreInput.value = ''; restoreInput.click(); });
-      restoreInput.addEventListener('change', (e) => {
+      document.getElementById('btnRestoreData').addEventListener('click', () => {
+        if (!isAdmin()) { showToast('Hanya Edit / Admin yang dapat memuat data', 'error'); return; }
+        document.getElementById('restoreFileInput').click();
+      });
+      document.getElementById('restoreFileInput').addEventListener('change', (e) => {
         const file = e.target.files?.[0]; if (!file) return;
         const reader = new FileReader();
         reader.onload = (ev) => {
           try {
-            const parsed = JSON.parse(String(ev.target.result || ''));
-            const entries = parsed?.data || parsed;
-            const keys = Object.keys(entries).filter(k => k.startsWith('smp8_') && k !== SESSION_STORAGE_KEY);
-            if (keys.length === 0) { showToast('File tidak berisi data valid', 'error'); return; }
-            openConfirm('Muat Cadangan Data', `Pulihkan ${keys.length} item data dari "${file.name}"?`, () => {
-              keys.forEach(k => localStorage.setItem(k, String(entries[k])));
-              if (typeof google !== 'undefined' && google.script && google.script.run) {
-                google.script.run.saveBatch(entries);
-                if (entries[USERS_STORAGE_KEY]) {
-                  try {
-                    const parsedUsers = JSON.parse(entries[USERS_STORAGE_KEY]);
-                    if (Array.isArray(parsedUsers)) google.script.run.saveUsersToSheet(parsedUsers);
-                  } catch (errUsers) {}
-                }
-              }
+            const parsed = JSON.parse(ev.target.result);
+            const entries = parsed?.data;
+            if (!entries || typeof entries !== 'object') { showToast('Format file cadangan tidak valid', 'error'); return; }
+            openConfirm('Pulihkan Data', `Pulihkan ${Object.keys(entries).length} item dari "${file.name}"?`, () => {
+              Object.keys(entries).forEach(k => localStorage.setItem(k, entries[k]));
               loadUsers(); loadPreferences(); loadTabState(activeTab); renderMeta(); updateHeaderAndTabsUI(); applyFreezeUI(); renderActiveTable();
-              showToast(`Berhasil memulihkan ${keys.length} item!`);
+              showToast('Data berhasil dipulihkan dari file cadangan!');
             });
-          } catch (err) { showToast('File JSON rusak', 'error'); }
+          } catch (err) { showToast('Gagal membaca file JSON', 'error'); }
         };
-        reader.readAsText(file, 'utf-8');
-      });
-
-      document.getElementById('btnConfirmCancel').addEventListener('click', closeConfirm);
-      document.getElementById('btnConfirmOk').addEventListener('click', () => { const fn = confirmCallback; closeConfirm(); if (fn) fn(); });
-      document.getElementById('searchInput').addEventListener('input', renderActiveTable);
-      document.getElementById('btnClearSearch').addEventListener('click', () => { document.getElementById('searchInput').value = ''; renderActiveTable(); });
-      ['metaTanggal', 'metaArea', 'metaLine', 'metaDokNo'].forEach(id => {
-        document.getElementById(id).addEventListener('input', (e) => {
-          const map = { metaTanggal: 'tanggal', metaArea: 'area', metaLine: 'line', metaDokNo: 'dokNo' };
-          getCurrentMeta()[map[id]] = e.target.value; saveState();
-          if (!isRollTab() && !isStickerTab() && !isRumusRollTab() && !isOpnameTab() && !isPlaningTab() && !isDatabaseTab() && id === 'metaLine') updateHeaderAndTabsUI();
-        });
+        reader.readAsText(file); e.target.value = '';
       });
 
       document.getElementById('btnCloseModal').addEventListener('click', closeProductModal);
       document.getElementById('btnCancelModal').addEventListener('click', closeProductModal);
       document.getElementById('productForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const nama = document.getElementById('inputNamaProduk').value.trim(), kode = document.getElementById('inputKodeProduk').value.trim(), selesai = document.getElementById('inputSelesai').checked;
-        const m1 = Number(document.getElementById('mMult1').value) || 0, m2 = Number(document.getElementById('mMult2').value) || 0;
+        e.preventDefault(); if (!canEditTab()) return;
+        const nama = document.getElementById('inputNamaProduk').value.trim(), kode = document.getElementById('inputKodeProduk').value.trim();
+        if (!nama || !kode) return;
+        const selesai = document.getElementById('inputSelesai').checked;
+        const inv0 = document.getElementById('mInv0').value.trim(), awal0 = document.getElementById('mAwal0').value.trim();
+        const item1 = document.getElementById('mItem1').value, inv1 = document.getElementById('mInv1').value.trim(), awal1 = document.getElementById('mAwal1').value.trim(), mult1 = Number(document.getElementById('mMult1').value) || 0;
+        const item2 = document.getElementById('mItem2').value, inv2 = document.getElementById('mInv2').value.trim(), awal2 = document.getElementById('mAwal2').value.trim(), mult2 = Number(document.getElementById('mMult2').value) || 0;
         if (!editingProductId) {
           packingState.products.push({
-            id: 'prod-' + Date.now(), nama, kode, selesai,
+            id: `prod-${Date.now()}`, nama, kode, selesai,
             rows: [
-              { item: 'BOX', noInv: document.getElementById('mInv0').value.trim(), awal1: document.getElementById('mAwal0').value.trim(), s1: { m: '', p: '', r: '' }, s2: { m: '', p: '', r: '' }, s3: { m: '', p: '', r: '' } },
-              { item: document.getElementById('mItem1').value, noInv: document.getElementById('mInv1').value.trim(), awal1: document.getElementById('mAwal1').value.trim(), mult: { s1: m1, s2: m1, s3: m1 }, s1: { m: '', r: '' }, s2: { m: '', r: '' }, s3: { m: '', r: '' } },
-              { item: document.getElementById('mItem2').value, noInv: document.getElementById('mInv2').value.trim(), awal1: document.getElementById('mAwal2').value.trim(), mult: { s1: m2, s2: m2, s3: m2 }, s1: { m: '', r: '' }, s2: { m: '', r: '' }, s3: { m: '', r: '' } }
+              { item: 'BOX', noInv: inv0, awal1: awal0, s1: { m: '', p: '', r: '' }, s2: { m: '', p: '', r: '' }, s3: { m: '', p: '', r: '' } },
+              { item: item1, noInv: inv1, awal1: awal1, mult: { s1: mult1, s2: mult1, s3: mult1 }, s1: { m: '', r: '' }, s2: { m: '', r: '' }, s3: { m: '', r: '' } },
+              { item: item2, noInv: inv2, awal1: awal2, mult: { s1: mult2, s2: mult2, s3: mult2 }, s1: { m: '', r: '' }, s2: { m: '', r: '' }, s3: { m: '', r: '' } }
             ]
           });
+          showToast(`Produk "${nama}" ditambahkan`);
         } else {
-          const p = packingState.products.find(x => x.id === editingProductId);
-          if (p) {
-            p.nama = nama; p.kode = kode; p.selesai = selesai;
-            p.rows[0].noInv = document.getElementById('mInv0').value.trim(); p.rows[0].awal1 = document.getElementById('mAwal0').value.trim();
-            p.rows[1].item = document.getElementById('mItem1').value; p.rows[1].noInv = document.getElementById('mInv1').value.trim(); p.rows[1].awal1 = document.getElementById('mAwal1').value.trim(); p.rows[1].mult = { s1: m1, s2: m1, s3: m1 };
-            p.rows[2].item = document.getElementById('mItem2').value; p.rows[2].noInv = document.getElementById('mInv2').value.trim(); p.rows[2].awal1 = document.getElementById('mAwal2').value.trim(); p.rows[2].mult = { s1: m2, s2: m2, s3: m2 };
+          const prod = packingState.products.find(p => p.id === editingProductId);
+          if (prod) {
+            prod.nama = nama; prod.kode = kode; prod.selesai = selesai;
+            prod.rows[0].noInv = inv0; prod.rows[0].awal1 = awal0;
+            prod.rows[1].item = item1; prod.rows[1].noInv = inv1; prod.rows[1].awal1 = awal1; prod.rows[1].mult = { s1: mult1, s2: mult1, s3: mult1 };
+            prod.rows[2].item = item2; prod.rows[2].noInv = inv2; prod.rows[2].awal1 = awal2; prod.rows[2].mult = { s1: mult2, s2: mult2, s3: mult2 };
+            showToast(`Produk "${nama}" diperbarui`);
           }
         }
-        saveState(); closeProductModal(); renderActiveTable();
+        saveState(); renderActiveTable(); closeProductModal();
       });
 
-      const stockBody = document.getElementById('stockTableBody');
-      stockBody.addEventListener('input', (e) => {
-        const pIdx = parseInt(e.target.dataset.pidx, 10), rIdx = parseInt(e.target.dataset.ridx, 10);
-        if (isNaN(pIdx) || isNaN(rIdx) || !packingState.products[pIdx]) return;
-        const row = packingState.products[pIdx].rows[rIdx];
-        if (e.target.dataset.field === 'noInv') row.noInv = e.target.value;
-        else if (e.target.dataset.shift && e.target.dataset.field !== 'mult') {
-          if (!row[e.target.dataset.shift]) row[e.target.dataset.shift] = {};
-          const rawVal = e.target.value;
-          row[e.target.dataset.shift][e.target.dataset.field] = rawVal === '' ? '' : String(parseNum(rawVal));
-        }
-        saveState(); updatePackingCalculatedDOM(pIdx); updateStickyOffsets();
+      document.getElementById('btnConfirmCancel').addEventListener('click', closeConfirm);
+      document.getElementById('btnConfirmOk').addEventListener('click', () => { const cb = confirmCallback; closeConfirm(); if (cb) cb(); });
+
+      /* Event Delegations Tabel */
+      document.getElementById('stockTableBody').addEventListener('input', (e) => {
+        if (!canEditTab()) return; const el = e.target; if (el.tagName !== 'INPUT') return;
+        const pIdx = Number(el.dataset.pidx), rIdx = Number(el.dataset.ridx), field = el.dataset.field, shift = el.dataset.shift;
+        if (!packingState.products[pIdx]) return;
+        if (field === 'noInv') packingState.products[pIdx].rows[rIdx].noInv = el.value;
+        else if (shift) { if (!packingState.products[pIdx].rows[rIdx][shift]) packingState.products[pIdx].rows[rIdx][shift] = {}; packingState.products[pIdx].rows[rIdx][shift][field] = el.value; updatePackingCalculatedDOM(pIdx); }
+        saveState();
       });
-      stockBody.addEventListener('change', (e) => {
-        const pIdx = parseInt(e.target.dataset.pidx, 10), rIdx = parseInt(e.target.dataset.ridx, 10);
-        if (isNaN(pIdx) || isNaN(rIdx) || !packingState.products[pIdx]) return;
-        const row = packingState.products[pIdx].rows[rIdx];
-        if (e.target.dataset.field === 'item') { row.item = e.target.value; saveState(); updateStickyOffsets(); }
-        else if (e.target.dataset.field === 'mult' && e.target.dataset.shift) { if (!row.mult) row.mult = { s1: 0, s2: 0, s3: 0 }; row.mult[e.target.dataset.shift] = Number(e.target.value) || 0; saveState(); updatePackingCalculatedDOM(pIdx); updateStickyOffsets(); }
+      document.getElementById('stockTableBody').addEventListener('change', (e) => {
+        if (!canEditTab()) return; const el = e.target; if (el.tagName !== 'SELECT') return;
+        const pIdx = Number(el.dataset.pidx), rIdx = Number(el.dataset.ridx), field = el.dataset.field, shift = el.dataset.shift;
+        if (!packingState.products[pIdx]) return;
+        if (field === 'item') packingState.products[pIdx].rows[rIdx].item = el.value;
+        else if (field === 'mult' && shift) { if (!packingState.products[pIdx].rows[rIdx].mult) packingState.products[pIdx].rows[rIdx].mult = { s1: 0, s2: 0, s3: 0 }; packingState.products[pIdx].rows[rIdx].mult[shift] = Number(el.value) || 0; updatePackingCalculatedDOM(pIdx); }
+        saveState();
       });
-      stockBody.addEventListener('click', (e) => {
-        const btn = e.target.closest('button[data-action]'); if (!btn) return;
-        const prod = packingState.products.find(p => p.id === btn.dataset.id); if (!prod) return;
-        if (btn.dataset.action === 'edit-prod') openProductModal(prod.id);
-        else if (btn.dataset.action === 'copy-prod') { const clone = JSON.parse(JSON.stringify(prod)); clone.id = 'prod-' + Date.now(); clone.nama += ' (Salinan)'; packingState.products.push(clone); saveState(); renderActiveTable(); }
-        else if (btn.dataset.action === 'del-prod') openConfirm('Hapus Produk', `Hapus "${prod.nama}"?`, () => { packingState.products = packingState.products.filter(p => p.id !== prod.id); saveState(); renderActiveTable(); });
+      document.getElementById('stockTableBody').addEventListener('click', (e) => {
+        if (!canEditTab()) return; const btn = e.target.closest('button[data-action]'); if (!btn) return;
+        const action = btn.dataset.action, id = btn.dataset.id, idx = packingState.products.findIndex(p => p.id === id); if (idx === -1) return;
+        if (action === 'edit-prod') openProductModal(id);
+        else if (action === 'copy-prod') { const copy = JSON.parse(JSON.stringify(packingState.products[idx])); copy.id = `prod-${Date.now()}`; copy.nama = `${copy.nama} (Salinan)`; packingState.products.splice(idx + 1, 0, copy); saveState(); renderActiveTable(); showToast('Produk disalin'); }
+        else if (action === 'del-prod') openConfirm('Hapus Produk', `Hapus "${packingState.products[idx].nama}"?`, () => { packingState.products.splice(idx, 1); saveState(); renderActiveTable(); showToast('Produk dihapus'); });
       });
 
       document.getElementById('rollTableBody').addEventListener('input', (e) => {
-        const idx = parseInt(e.target.dataset.rollidx, 10); if (!e.target.dataset.rollField || isNaN(idx) || !rollState.rows[idx]) return;
-        const field = e.target.dataset.rollField;
-        const val = e.target.value;
-        rollState.rows[idx][field] = e.target.dataset.numInput === 'true' ? (val === '' ? '' : String(parseNum(val))) : val;
-        saveState();
+        if (!canEditTab()) return; const el = e.target, idx = Number(el.dataset.rollidx), f = el.dataset.rollField;
+        if (!Number.isNaN(idx) && f && rollState.rows[idx]) { rollState.rows[idx][f] = el.value; saveState(); }
       });
       document.getElementById('rollTableBody').addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-roll-action="delete"]'); if (!btn) return;
-        openConfirm('Hapus Baris', 'Hapus baris Stock Roll ini?', () => { rollState.rows = rollState.rows.filter(r => r.id !== btn.dataset.id); saveState(); renderActiveTable(); });
+        if (!canEditTab()) return; const btn = e.target.closest('button[data-roll-action="delete"]'); if (!btn) return;
+        openConfirm('Hapus Baris Roll', 'Hapus baris ini?', () => { rollState.rows = rollState.rows.filter(r => r.id !== btn.dataset.id); saveState(); renderActiveTable(); });
       });
 
       document.getElementById('stickerTableBody').addEventListener('input', (e) => {
-        const idx = parseInt(e.target.dataset.stkidx, 10); if (isNaN(idx) || !stickerState.rows[idx]) return;
-        const row = stickerState.rows[idx], sh = e.target.dataset.stkShift, fl = e.target.dataset.stkField;
-        const val = e.target.value;
-        if (sh && fl) {
-          if (!row[sh]) row[sh] = { m: '', p: '', r: '' };
-          row[sh][fl] = e.target.dataset.numInput === 'true' ? (val === '' ? '' : String(parseNum(val))) : val;
-        } else if (fl) {
-          row[fl] = e.target.dataset.numInput === 'true' ? (val === '' ? '' : String(parseNum(val))) : val;
-        }
+        if (!canEditTab()) return; const el = e.target, idx = Number(el.dataset.stkidx), f = el.dataset.stkField, sh = el.dataset.stkShift;
+        if (Number.isNaN(idx) || !stickerState.rows[idx]) return;
+        if (sh) { if (!stickerState.rows[idx][sh]) stickerState.rows[idx][sh] = {}; stickerState.rows[idx][sh][f] = el.value; } else stickerState.rows[idx][f] = el.value;
+        const c = computeStickerRow(stickerState.rows[idx]), tb = document.getElementById('stickerTableBody');
+        ['awal2', 'awal3', 'akhir3'].forEach(k => { const cell = tb.querySelector(`[data-stk-calc="${k}"][data-stkidx="${idx}"]`); if (cell) cell.innerHTML = formatCalcDecimal(c[k], !c.hasAny, 2); });
         saveState();
-        const c = computeStickerRow(row), tb = document.getElementById('stickerTableBody');
-        tb.querySelector(`[data-stk-calc="awal2"][data-stkidx="${idx}"]`).innerHTML = formatCalcDecimal(c.awal2, !c.hasAny, 2);
-        tb.querySelector(`[data-stk-calc="awal3"][data-stkidx="${idx}"]`).innerHTML = formatCalcDecimal(c.awal3, !c.hasAny, 2);
-        tb.querySelector(`[data-stk-calc="akhir3"][data-stkidx="${idx}"]`).innerHTML = formatCalcDecimal(c.akhir3, !c.hasAny, 2);
-        updateStickyOffsets();
       });
       document.getElementById('stickerTableBody').addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-stk-action="delete"]'); if (!btn) return;
-        openConfirm('Hapus Baris', 'Hapus baris Stock Sticker ini?', () => { stickerState.rows = stickerState.rows.filter(r => r.id !== btn.dataset.id); saveState(); renderActiveTable(); });
+        if (!canEditTab()) return; const btn = e.target.closest('button[data-stk-action="delete"]'); if (!btn) return;
+        openConfirm('Hapus Baris Sticker', 'Hapus baris ini?', () => { stickerState.rows = stickerState.rows.filter(r => r.id !== btn.dataset.id); saveState(); renderActiveTable(); });
       });
 
       document.getElementById('rumusRollTableBody').addEventListener('input', (e) => {
-        const idx = parseInt(e.target.dataset.rridx, 10); if (!e.target.dataset.rrField || isNaN(idx) || !rumusRollState.rows[idx]) return;
-        const field = e.target.dataset.rrField;
-        const val = e.target.value;
-        rumusRollState.rows[idx][field] = e.target.dataset.numInput === 'true' ? (val === '' ? '' : String(parseNum(val))) : val;
-        saveState(); refreshRumusRollDatalist();
+        if (!canEditTab()) return; const el = e.target, idx = Number(el.dataset.rridx), f = el.dataset.rrField;
+        if (Number.isNaN(idx) || !rumusRollState.rows[idx]) return;
+        rumusRollState.rows[idx][f] = el.value;
         const c = computeRumusRollRow(rumusRollState.rows[idx]), tb = document.getElementById('rumusRollTableBody');
-        tb.querySelector(`[data-rr-calc="jumlahPP"][data-rridx="${idx}"]`).innerHTML = formatCalcDecimal(c.jumlahPP, !c.hasInput || !c.validEye, 2);
-        tb.querySelector(`[data-rr-calc="produkKg"][data-rridx="${idx}"]`).innerHTML = formatCalcDecimal(c.produkKg, !c.hasInput || !c.validEye, 3);
-        updateStickyOffsets();
+        const ppEl = tb.querySelector(`[data-rr-calc="jumlahPP"][data-rridx="${idx}"]`), kgEl = tb.querySelector(`[data-rr-calc="produkKg"][data-rridx="${idx}"]`);
+        if (ppEl) ppEl.innerHTML = formatCalcDecimal(c.jumlahPP, !c.hasInput || !c.validEye, 2);
+        if (kgEl) kgEl.innerHTML = formatCalcDecimal(c.produkKg, !c.hasInput || !c.validEye, 3);
+        saveState();
       });
       document.getElementById('rumusRollTableBody').addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-rr-action="delete"]'); if (!btn) return;
-        openConfirm('Hapus Baris', 'Hapus baris Rumus Roll ini?', () => { rumusRollState.rows = rumusRollState.rows.filter(r => r.id !== btn.dataset.id); saveState(); refreshRumusRollDatalist(); renderActiveTable(); });
+        if (!canEditTab()) return; const btn = e.target.closest('button[data-rr-action="delete"]'); if (!btn) return;
+        openConfirm('Hapus Baris Rumus Roll', 'Hapus baris ini?', () => { rumusRollState.rows = rumusRollState.rows.filter(r => r.id !== btn.dataset.id); saveState(); renderActiveTable(); });
       });
 
       document.getElementById('opnameTableBody').addEventListener('input', (e) => {
-        const idx = parseInt(e.target.dataset.opidx, 10); if (!e.target.dataset.opField || isNaN(idx) || !opnameState.rows[idx]) return;
-        const field = e.target.dataset.opField;
-        const val = e.target.value;
-        opnameState.rows[idx][field] = e.target.dataset.numInput === 'true' ? (val === '' ? '' : String(parseNum(val))) : val;
-        saveState();
+        if (!canEditTab()) return; const el = e.target, idx = Number(el.dataset.opidx), f = el.dataset.opField;
+        if (Number.isNaN(idx) || !opnameState.rows[idx]) return;
+        opnameState.rows[idx][f] = el.value;
         const c = computeOpnameRow(opnameState.rows[idx]);
-        document.getElementById('opnameTableBody').querySelector(`[data-op-calc="total"][data-opidx="${idx}"]`).innerHTML = formatCalcDecimal(c.total, !c.hasAny, 2);
-        updateStickyOffsets();
+        const tEl = document.getElementById('opnameTableBody').querySelector(`[data-op-calc="total"][data-opidx="${idx}"]`);
+        if (tEl) tEl.innerHTML = formatCalcDecimal(c.total, !c.hasAny, 2);
+        saveState();
       });
       document.getElementById('opnameTableBody').addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-op-action="delete"]'); if (!btn) return;
-        openConfirm('Hapus Baris', 'Hapus baris Stock Opname ini?', () => { opnameState.rows = opnameState.rows.filter(r => r.id !== btn.dataset.id); saveState(); renderActiveTable(); });
+        if (!canEditTab()) return; const btn = e.target.closest('button[data-op-action="delete"]'); if (!btn) return;
+        openConfirm('Hapus Baris Opname', 'Hapus baris ini?', () => { opnameState.rows = opnameState.rows.filter(r => r.id !== btn.dataset.id); saveState(); renderActiveTable(); });
       });
 
-      document.querySelectorAll('.pl-filter-btn').forEach(btn => btn.addEventListener('click', () => { planingStatusFilter = btn.dataset.plFilter; renderPlaningTable(); }));
-      const plBody = document.getElementById('planingTableBody');
-      plBody.addEventListener('input', (e) => {
-        const idx = parseInt(e.target.dataset.plidx, 10); if (!e.target.dataset.plField || isNaN(idx) || !planingState.rows[idx]) return;
-        const field = e.target.dataset.plField;
-        const val = e.target.value;
-        planingState.rows[idx][field] = e.target.dataset.numInput === 'true' ? (val === '' ? '' : String(parseNum(val))) : val;
-        saveState(); updatePlaningCalcDOM(idx); updateStickyOffsets();
+      document.getElementById('planingTableBody').addEventListener('input', (e) => {
+        if (!canEditTab()) return; const el = e.target, idx = Number(el.dataset.plidx), f = el.dataset.plField;
+        if (Number.isNaN(idx) || !planingState.rows[idx]) return;
+        planingState.rows[idx][f] = el.value;
+        if (f === 'kg' || f === 'pp' || f === 'vb') updatePlaningCalcDOM(idx);
+        saveState();
       });
-      const handlePlaningAction = (e) => {
-        const btn = e.target.closest('button[data-pl-action]'); if (!btn) return;
-        const row = planingState.rows.find(r => r.id === btn.dataset.id); if (!row) return;
-        if (btn.dataset.plAction === 'toggle-done') { row.selesai = !row.selesai; saveState(); renderPlaningTable(); showToast(row.selesai ? `"${row.item || 'Produk'}" dipindah ke Selesai` : `"${row.item || 'Produk'}" dikembalikan ke Aktif`); }
-        else if (btn.dataset.plAction === 'delete') openConfirm('Hapus Baris', `Hapus baris planing "${row.item || row.npn || '-'}"?`, () => { planingState.rows = planingState.rows.filter(r => r.id !== row.id); saveState(); renderPlaningTable(); });
-      };
-      plBody.addEventListener('click', handlePlaningAction);
-      document.getElementById('planingDoneTableBody').addEventListener('click', handlePlaningAction);
+      document.getElementById('planingTableWrapper').addEventListener('click', (e) => {
+        if (!canEditTab()) return; const btn = e.target.closest('button[data-pl-action]'); if (!btn) return;
+        const action = btn.dataset.plAction, id = btn.dataset.id, row = planingState.rows.find(r => r.id === id); if (!row) return;
+        if (action === 'toggle-done') { row.selesai = !row.selesai; saveState(); renderActiveTable(); showToast(row.selesai ? 'Dipindahkan ke Daftar Produk Selesai' : 'Dikembalikan ke Daftar Aktif'); }
+        else if (action === 'delete') openConfirm('Hapus Baris Planing', 'Hapus baris ini?', () => { planingState.rows = planingState.rows.filter(r => r.id !== id); saveState(); renderActiveTable(); });
+      });
 
       document.getElementById('databaseTableBody').addEventListener('input', (e) => {
-        const idx = parseInt(e.target.dataset.dbidx, 10);
-        if (!e.target.dataset.dbField || isNaN(idx) || !databaseState.rows[idx]) return;
-        databaseState.rows[idx][e.target.dataset.dbField] = e.target.value;
+        if (!canEditTab('database')) return;
+        const el = e.target, idx = Number(el.dataset.dbidx), f = el.dataset.dbField;
+        if (Number.isNaN(idx) || !f || !databaseState.rows[idx]) return;
+        databaseState.rows[idx][f] = el.value;
         saveState();
-        updateStickyOffsets();
       });
       document.getElementById('databaseTableBody').addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-db-action="delete"]');
-        if (!btn) return;
-        openConfirm('Hapus Baris', 'Hapus baris Database ini?', () => {
+        if (!canEditTab('database')) return;
+        const btn = e.target.closest('button[data-db-action="delete"]'); if (!btn) return;
+        openConfirm('Hapus Baris Database', 'Hapus baris ini?', () => {
           databaseState.rows = databaseState.rows.filter(r => r.id !== btn.dataset.id);
-          saveState();
-          renderActiveTable();
+          saveState(); renderActiveTable();
         });
       });
-
-      const btnImportDatabaseExcel = document.getElementById('btnImportDatabaseExcel');
-      const databaseExcelInput = document.getElementById('databaseExcelInput');
-      if (btnImportDatabaseExcel && databaseExcelInput) {
-        btnImportDatabaseExcel.addEventListener('click', () => {
-          if (!isAdmin()) { showToast('Hanya Admin yang dapat mengimpor Excel', 'error'); return; }
-          if (!isDatabaseTab()) return;
-          if (typeof XLSX === 'undefined') { showToast('Library Excel belum termuat', 'error'); return; }
-          databaseExcelInput.value = '';
-          databaseExcelInput.click();
-        });
-        databaseExcelInput.addEventListener('change', (e) => {
-          const file = e.target.files?.[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = (ev) => {
-            try {
-              const data = new Uint8Array(ev.target.result);
-              const workbook = XLSX.read(data, { type: 'array' });
-              const worksheet = workbook.Sheets[workbook.SheetNames[0]];
-              const aoa = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: '' });
-              if (!aoa || aoa.length < 2) { showToast('File Excel kosong atau tidak ada data.', 'error'); return; }
-              const fileHeaders = aoa[0].map(h => String(h ?? '').trim());
-              const fileHeaderMap = {};
-              fileHeaders.forEach((h, idx) => { if (h) fileHeaderMap[h.toLowerCase()] = idx; });
-              const requiredHeaders = ['No', 'Inventory', 'Nama Item'];
-              const missingHeaders = requiredHeaders.filter(req => fileHeaderMap[req.toLowerCase()] === undefined);
-              if (missingHeaders.length > 0) {
-                showToast(`Nama kolom tidak sesuai! Kurang: ${missingHeaders.join(', ')}`, 'error');
-                return;
-              }
-              const invIdx = fileHeaderMap['inventory'];
-              const itemIdx = fileHeaderMap['nama item'];
-              const newRows = [];
-              for (let r = 1; r < aoa.length; r++) {
-                const rawRow = aoa[r];
-                if (!rawRow) continue;
-                const invVal = rawRow[invIdx] !== undefined && rawRow[invIdx] !== null ? String(rawRow[invIdx]).trim() : '';
-                const itemVal = rawRow[itemIdx] !== undefined && rawRow[itemIdx] !== null ? String(rawRow[itemIdx]).trim() : '';
-                if (!invVal && !itemVal) continue;
-                newRows.push({
-                  id: 'db-xl-' + Date.now() + '-' + r,
-                  inventory: invVal,
-                  namaItem: itemVal
-                });
-              }
-              if (newRows.length === 0) { showToast('Tidak ada baris data valid di file Excel.', 'error'); return; }
-              openConfirm('Import Data Excel', `Ditemukan ${newRows.length} baris dari "${file.name}". Tambahkan ke tabel Database?`, () => {
-                databaseState.rows.push(...newRows);
-                saveState();
-                renderDatabaseTable();
-                autoSizeAllInputs();
-                updateStickyOffsets();
-                showToast(`Berhasil mengimpor ${newRows.length} baris ke Database!`);
-              });
-            } catch (err) {
-              showToast('Gagal membaca file Excel.', 'error');
-            }
-          };
-          reader.readAsArrayBuffer(file);
-        });
-      }
     });
   </script>
 </body>
 </html>
+```
