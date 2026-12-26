@@ -298,9 +298,7 @@
     <option value="sticker"></option>
   </datalist>
   <datalist id="rumusRollInvList"></datalist>
-
   <div id="sidebarBackdrop" class="hidden fixed inset-0 z-[65] bg-slate-950/60 backdrop-blur-[2px] lg:hidden"></div>
-
   <!-- SIDEBAR -->
   <aside id="appSidebar" class="no-print shrink-0 text-white flex flex-col justify-between shadow-2xl border-r border-white/10 min-h-screen">
     <div>
@@ -433,12 +431,10 @@
       </div>
     </div>
   </aside>
-
   <!-- KONTEN UTAMA -->
   <div class="print-container flex-1 min-w-0 flex flex-col p-2 sm:p-4 md:p-5">
     <div class="bg-white rounded-2xl shadow-lg border border-[#dce3ec] overflow-hidden flex-1 flex flex-col">
       <div class="no-print h-1.5 w-full" style="background: linear-gradient(90deg, #051124 0%, #091e3a 35%, #1e3a8a 70%, #38bdf8 100%);"></div>
-
       <header class="bg-white border-b border-[#dce3ec] px-4 sm:px-6 py-3.5 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
         <div class="flex items-center gap-3">
           <button type="button" id="btnOpenMobileSidebar" title="Buka Menu"
@@ -496,7 +492,6 @@
           <input type="file" id="restoreFileInput" accept=".json,application/json" class="hidden" />
         </div>
       </header>
-
       <!-- Sub-Nav Stock Opname -->
       <section id="opnameSubNavSection" class="no-print hidden bg-[#e6eef8] border-b border-[#dce3ec] px-4 sm:px-6 py-2.5 overflow-x-auto table-scroll">
         <div class="flex items-center gap-2 min-w-max">
@@ -512,7 +507,6 @@
           </button>
         </div>
       </section>
-
       <!-- Sub-Nav Planing -->
       <section id="planingSubNavSection" class="no-print hidden bg-[#e6eef8] border-b border-[#dce3ec] px-4 sm:px-6 py-2.5 overflow-x-auto table-scroll">
         <div class="flex items-center gap-2 min-w-max">
@@ -529,7 +523,6 @@
           <input type="file" id="planingExcelInput" accept=".xlsx,.xls,.csv" class="hidden" />
         </div>
       </section>
-
       <!-- Metadata -->
       <section class="bg-[var(--bg-subtle)] border-b border-[#dce3ec] px-4 sm:px-6 py-3">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
@@ -551,8 +544,7 @@
           </div>
         </div>
       </section>
-
-      <!-- Bar Navigasi Tanggal (disembunyikan saat Planing, Rumus Roll, Database) -->
+      <!-- Bar Navigasi Tanggal (disembunyikan saat Planing, Rumus Roll, Database, Stock Opname) -->
       <section id="dateNavSection" class="no-print bg-white border-b border-[#dce3ec] px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" id="btnPrevDate"
@@ -574,11 +566,9 @@
           Data tersimpan
         </span>
       </section>
-
       <div id="readOnlyBanner" class="hidden no-print bg-[#fef3c7] border-b border-[#d97706]/40 px-4 sm:px-6 py-2 flex items-center gap-2 text-xs font-bold text-[#92400e]">
         <span>Mode Lihat Saja (User) — Anda hanya dapat melihat, mencari, cetak, dan export CSV.</span>
       </div>
-
       <!-- Toolbar Pencarian & Freeze -->
       <section class="no-print bg-white border-b border-[#dce3ec] px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 flex-1">
@@ -608,7 +598,6 @@
           </button>
         </div>
       </section>
-
       <!-- A. Tabel Tab 1-3 -->
       <div id="packingTableWrapper" class="table-scroll overflow-x-auto w-full relative flex-1">
         <table id="stockTable" class="w-max min-w-full border-collapse text-center">
@@ -641,7 +630,6 @@
           <tbody id="stockTableBody" class="text-xs sm:text-[13px]"></tbody>
         </table>
       </div>
-
       <!-- B. Tabel Tab 4: Stock Roll -->
       <div id="rollTableWrapper" class="hidden table-scroll overflow-x-auto w-full relative flex-1">
         <table id="rollTable" class="w-max min-w-full border-collapse text-center">
@@ -668,7 +656,6 @@
           <tbody id="rollTableBody" class="text-xs sm:text-[13px]"></tbody>
         </table>
       </div>
-
       <!-- C. Tabel Tab 5: Stock Sticker -->
       <div id="stickerTableWrapper" class="hidden table-scroll overflow-x-auto w-full relative flex-1">
         <table id="stickerTable" class="w-max min-w-full border-collapse text-center">
@@ -696,7 +683,6 @@
           <tbody id="stickerTableBody" class="text-xs sm:text-[13px]"></tbody>
         </table>
       </div>
-
       <!-- D. Tabel Tab 6: Rumus Roll -->
       <div id="rumusRollTableWrapper" class="hidden table-scroll overflow-x-auto w-full relative flex-1">
         <table id="rumusRollTable" class="w-max min-w-full border-collapse text-center">
@@ -716,7 +702,6 @@
           <tbody id="rumusRollTableBody" class="text-xs sm:text-[13px]"></tbody>
         </table>
       </div>
-
       <!-- E. Tabel Tab 7: Stock Opname -->
       <div id="opnameTableWrapper" class="hidden table-scroll overflow-x-auto w-full relative flex-1">
         <table id="opnameTable" class="w-max min-w-full border-collapse text-center">
@@ -740,7 +725,6 @@
           <tbody id="opnameTableBody" class="text-xs sm:text-[13px]"></tbody>
         </table>
       </div>
-
       <!-- F. Tabel Tab 7: Total SO -->
       <div id="totalSoTableWrapper" class="hidden table-scroll overflow-x-auto w-full relative flex-1">
         <table id="totalSoTable" class="w-max min-w-full border-collapse text-center">
@@ -756,7 +740,6 @@
           <tbody id="totalSoTableBody" class="text-xs sm:text-[13px]"></tbody>
         </table>
       </div>
-
       <!-- G. Tabel Tab 8: Planing -->
       <div id="planingTableWrapper" class="hidden w-full relative flex-1">
         <div class="no-print bg-[var(--bg-subtle)] border-b border-[#dce3ec] px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
@@ -831,7 +814,6 @@
           </div>
         </div>
       </div>
-
       <!-- H. Tabel Tab 9: Database -->
       <div id="databaseTableWrapper" class="hidden table-scroll overflow-x-auto w-full relative flex-1">
         <table id="databaseTable" class="w-max min-w-full border-collapse text-left">
@@ -846,14 +828,12 @@
           <tbody id="databaseTableBody" class="text-xs sm:text-[13px] text-left"></tbody>
         </table>
       </div>
-
       <footer class="bg-[var(--bg-subtle)] border-t border-[#dce3ec] px-4 sm:px-6 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#64748b]">
         <div id="tableSummary" class="font-semibold text-[var(--brand-primary)]">Memuat data...</div>
         <div>Kolom kiri dibekukan solid saat <strong>Bekukan Panel</strong> aktif</div>
       </footer>
     </div>
   </div>
-
   <!-- MODAL TAMBAH / EDIT PRODUK -->
   <div id="productModal" class="hidden fixed inset-0 z-[9995] bg-slate-950/60 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white rounded-2xl shadow-2xl border border-[#dce3ec] w-full max-w-2xl overflow-hidden max-h-[92vh] flex flex-col">
@@ -892,29 +872,29 @@
             <tbody class="divide-y divide-[#dce3ec]">
               <tr class="bg-white">
                 <td class="px-2.5 py-2 font-extrabold text-[#1e293b] border-r border-[#dce3ec]">BOX</td>
-                <td class="px-2 py-2 border-r border-[#dce3ec]"><input type="text" id="mInv0" placeholder="V216..." class="w-full px-2 py-1.5 rounded-lg border border-[#dce3ec] text-center font-mono text-xs outline-none" /></td>
-                <td class="px-2 py-2 border-r border-[#dce3ec]"><input type="text" id="mAwal0" placeholder="39 (48)" class="w-full px-2 py-1.5 rounded-lg border border-[#dce3ec] text-center text-xs outline-none" /></td>
-                <td class="px-2 py-2 text-[#94a3b8] font-medium">Manual</td>
+                <td class="px-2.5 py-2 border-r border-[#dce3ec]"><input type="text" id="mInv0" placeholder="V216..." class="w-full px-2 py-1.5 rounded-lg border border-[#dce3ec] text-center font-mono text-xs outline-none" /></td>
+                <td class="px-2.5 py-2 border-r border-[#dce3ec]"><input type="text" id="mAwal0" placeholder="39 (48)" class="w-full px-2 py-1.5 rounded-lg border border-[#dce3ec] text-center text-xs outline-none" /></td>
+                <td class="px-2.5 py-2 text-[#94a3b8] font-medium">Manual</td>
               </tr>
               <tr class="bg-[var(--bg-subtle)]">
-                <td class="px-2 py-2 border-r border-[#dce3ec]">
+                <td class="px-2.5 py-2 border-r border-[#dce3ec]">
                   <select id="mItem1" class="w-full px-2 py-1.5 rounded-lg border border-[#cbd5e1] bg-white text-xs font-bold text-[var(--brand-primary)] outline-none">
                     <option value="-">-</option><option value="DISP">DISP</option><option value="Disp">Disp</option><option value="Header">Header</option><option value="label">label</option><option value="Tube">Tube</option><option value="bag">bag</option><option value="Toples">Toples</option>
                   </select>
                 </td>
-                <td class="px-2 py-2 border-r border-[#dce3ec]"><input type="text" id="mInv1" placeholder="V215 091 190" class="w-full px-2 py-1.5 rounded-lg border border-[#dce3ec] text-center font-mono text-xs outline-none" /></td>
-                <td class="px-2 py-2 border-r border-[#dce3ec]"><input type="text" id="mAwal1" placeholder="63" class="w-full px-2 py-1.5 rounded-lg border border-[#dce3ec] text-center text-xs outline-none" /></td>
-                <td class="px-2 py-2"><select id="mMult1" class="w-full px-2 py-1.5 rounded-lg border border-[#cbd5e1] bg-[#e6eef8] text-xs font-bold text-[var(--brand-primary)] outline-none"></select></td>
+                <td class="px-2.5 py-2 border-r border-[#dce3ec]"><input type="text" id="mInv1" placeholder="V215 091 190" class="w-full px-2 py-1.5 rounded-lg border border-[#dce3ec] text-center font-mono text-xs outline-none" /></td>
+                <td class="px-2.5 py-2 border-r border-[#dce3ec]"><input type="text" id="mAwal1" placeholder="63" class="w-full px-2 py-1.5 rounded-lg border border-[#dce3ec] text-center text-xs outline-none" /></td>
+                <td class="px-2.5 py-2"><select id="mMult1" class="w-full px-2 py-1.5 rounded-lg border border-[#cbd5e1] bg-[#e6eef8] text-xs font-bold text-[var(--brand-primary)] outline-none"></select></td>
               </tr>
               <tr class="bg-white">
-                <td class="px-2 py-2 border-r border-[#dce3ec]">
+                <td class="px-2.5 py-2 border-r border-[#dce3ec]">
                   <select id="mItem2" class="w-full px-2 py-1.5 rounded-lg border border-[#cbd5e1] bg-white text-xs font-bold text-[var(--brand-primary)] outline-none">
                     <option value="-">-</option><option value="Fold">Fold</option><option value="fold">fold</option><option value="label">label</option><option value="bag">bag</option><option value="toples">toples</option><option value="sticker">sticker</option>
                   </select>
                 </td>
-                <td class="px-2 py-2 border-r border-[#dce3ec]"><input type="text" id="mInv2" placeholder="-" class="w-full px-2 py-1.5 rounded-lg border border-[#dce3ec] text-center font-mono text-xs outline-none" /></td>
-                <td class="px-2 py-2 border-r border-[#dce3ec]"><input type="text" id="mAwal2" placeholder="-" class="w-full px-2 py-1.5 rounded-lg border border-[#dce3ec] text-center text-xs outline-none" /></td>
-                <td class="px-2 py-2"><select id="mMult2" class="w-full px-2 py-1.5 rounded-lg border border-[#cbd5e1] bg-[#e6eef8] text-xs font-bold text-[var(--brand-primary)] outline-none"></select></td>
+                <td class="px-2.5 py-2 border-r border-[#dce3ec]"><input type="text" id="mInv2" placeholder="-" class="w-full px-2 py-1.5 rounded-lg border border-[#dce3ec] text-center font-mono text-xs outline-none" /></td>
+                <td class="px-2.5 py-2 border-r border-[#dce3ec]"><input type="text" id="mAwal2" placeholder="-" class="w-full px-2 py-1.5 rounded-lg border border-[#dce3ec] text-center text-xs outline-none" /></td>
+                <td class="px-2.5 py-2"><select id="mMult2" class="w-full px-2 py-1.5 rounded-lg border border-[#cbd5e1] bg-[#e6eef8] text-xs font-bold text-[var(--brand-primary)] outline-none"></select></td>
               </tr>
             </tbody>
           </table>
@@ -926,7 +906,6 @@
       </form>
     </div>
   </div>
-
   <!-- MODAL RENAME -->
   <div id="renameModal" class="hidden fixed inset-0 z-[9995] bg-slate-950/60 backdrop-blur-[2px] flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-2xl border border-[#dce3ec] w-full max-w-sm overflow-hidden">
@@ -946,7 +925,6 @@
       </div>
     </div>
   </div>
-
   <!-- MODAL KONFIRMASI -->
   <div id="confirmModal" class="hidden fixed inset-0 z-[9995] bg-slate-950/60 backdrop-blur-[2px] flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-2xl border border-[#dce3ec] w-full max-w-sm overflow-hidden">
@@ -960,7 +938,6 @@
       </div>
     </div>
   </div>
-
   <!-- OVERLAY LOGIN -->
   <div id="loginOverlay" class="fixed inset-0 z-[9999] flex items-center justify-center p-4"
     style="background: linear-gradient(135deg, #051124 0%, #091e3a 45%, #1e3a8a 100%);">
@@ -994,7 +971,6 @@
       </form>
     </div>
   </div>
-
   <!-- OVERLAY ANIMASI LOADING 2 DETIK -->
   <div id="loadingOverlay"
     class="hidden fixed inset-0 z-[10000] items-center justify-center p-4 transition-opacity duration-500"
@@ -1016,7 +992,6 @@
       </div>
     </div>
   </div>
-
   <!-- OVERLAY ANIMASI LOGOUT 3 DETIK -->
   <div id="logoutOverlay"
     class="hidden fixed inset-0 z-[10000] items-center justify-center p-4 transition-opacity duration-500"
@@ -1038,7 +1013,6 @@
       </div>
     </div>
   </div>
-
   <!-- MODAL KELOLA AKUN -->
   <div id="usersModal" class="hidden fixed inset-0 z-[9995] bg-slate-950/60 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white rounded-2xl shadow-2xl border border-[#dce3ec] w-full max-w-3xl overflow-hidden max-h-[90vh] flex flex-col">
@@ -1092,7 +1066,6 @@
       </div>
     </div>
   </div>
-
   <!-- MODAL ATUR AKSES PER HALAMAN -->
   <div id="pagePermModal" class="hidden fixed inset-0 z-[9996] bg-slate-950/60 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white rounded-2xl shadow-2xl border border-[#dce3ec] w-full max-w-lg overflow-hidden max-h-[90vh] flex flex-col">
@@ -1119,7 +1092,6 @@
       </div>
     </div>
   </div>
-
   <!-- MODAL UBAH SANDI AKUN -->
   <div id="passwordModal" class="hidden fixed inset-0 z-[9996] bg-slate-950/60 backdrop-blur-[2px] flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-2xl border border-[#dce3ec] w-full max-w-sm overflow-hidden">
@@ -1139,9 +1111,7 @@
       </form>
     </div>
   </div>
-
   <div id="toastContainer" class="no-print fixed bottom-4 right-4 z-[10001] flex flex-col gap-2 pointer-events-none"></div>
-
   <script>
     /* Mode localStorage penuh (mandiri tanpa config.js eksternal) */
     const ROW2_ITEMS = ['-', 'DISP', 'Disp', 'Header', 'label', 'Tube', 'bag', 'Toples'];
@@ -1194,7 +1164,6 @@
       'T.Sticker 1': 'tSticker1', 'Sticker 2': 'sticker2', 'T.Sticker 2': 'tSticker2',
       'Sticker 3': 'sticker3', 'T.Sticker 3': 'tSticker3', 'Blister': 'blister', 'Srink': 'srink'
     };
-
     function createSeedProducts() {
       return [
         {
@@ -1247,7 +1216,6 @@
       }
       return [{ id: `pl-${Date.now()}`, npn: '', noPsdd: '', item: '', domOf: '', box: '', kg: '', pp: '', vb: '', mBag: '', partisi: '', tPartisi: '', sticker1: '', tSticker1: '', sticker2: '', tSticker2: '', sticker3: '', tSticker3: '', blister: '', srink: '', selesai: false }];
     }
-
     const TAB_CONFIG = {
       domestik: { type: 'packing', storageKey: 'smp8_data_domestik_v1', defaultName: 'Stock Material Domestik', defaultMeta: { tanggal: '', area: 'Domestik', line: 'Line 07', dokNo: 'FRM.PACK.09.03 (Rev. 08)' } },
       ekspor: { type: 'packing', storageKey: 'smp8_data_ekspor_v1', defaultName: 'Stock Material Ekspor', defaultMeta: { tanggal: '', area: 'Export 1', line: 'Line 07', dokNo: 'FRM.PACK.09.03 (Rev. 08)' } },
@@ -1255,11 +1223,10 @@
       stockroll: { type: 'roll', storageKey: 'smp8_data_stockroll_v1', defaultName: 'Stock Roll', defaultMeta: { tanggal: '', area: 'Roll', line: 'Line 06 & 07', dokNo: 'FRM.PACK.09.03 (Rev. 08)' } },
       stocksticker: { type: 'sticker', storageKey: 'smp8_data_stocksticker_v1', defaultName: 'Stock Sticker', defaultMeta: { tanggal: '', area: 'Sticker', line: 'Line 07', dokNo: 'FRM.PACK.09.03 (Rev. 08)' } },
       rumusroll: { type: 'rumusroll', storageKey: 'smp8_data_rumusroll_v1', defaultName: 'Rumus Roll', defaultMeta: { tanggal: '-', area: 'Roll', line: 'Line 06 & 07', dokNo: 'FRM.PACK.09.03 (Rev. 08)' } },
-      stockopname: { type: 'opname', defaultName: 'Stock Opname', defaultMeta: { tanggal: '', area: 'Opname', line: 'Line 6 Atas', dokNo: 'FRM.PACK.09.03 (Rev. 08)' } },
+      stockopname: { type: 'opname', defaultName: 'Stock Opname', defaultMeta: { tanggal: '-', area: 'Opname', line: 'Line 6 Atas', dokNo: 'FRM.PACK.09.03 (Rev. 08)' } },
       planing: { type: 'planing', defaultName: 'Planing', defaultMeta: { tanggal: '-', area: 'Planing', line: 'Planing 1', dokNo: 'FRM.PACK.09.03 (Rev. 08)' } },
       database: { type: 'database', storageKey: 'smp8_data_database_v1', defaultName: 'Database', defaultMeta: { tanggal: '-', area: 'Master Data', line: 'Database Item', dokNo: 'FRM.PACK.09.03 (Rev. 08)' } }
     };
-
     let activeTab = 'domestik';
     let activeOpnameSubtab = 'line6_atas';
     let planingSubtabs = JSON.parse(JSON.stringify(DEFAULT_PLANING_SUBTABS));
@@ -1273,16 +1240,14 @@
     let renameTarget = { type: 'tab3', subId: null };
     let usersList = [];
     let currentUser = null;
-
     let packingState = { meta: { ...TAB_CONFIG.domestik.defaultMeta }, products: createSeedProducts() };
     let rollState = { meta: { ...TAB_CONFIG.stockroll.defaultMeta }, rows: JSON.parse(JSON.stringify(SEED_STOCKROLL)) };
     let stickerState = { meta: { ...TAB_CONFIG.stocksticker.defaultMeta }, rows: JSON.parse(JSON.stringify(SEED_STOCKSTICKER)) };
     let rumusRollState = { meta: { ...TAB_CONFIG.rumusroll.defaultMeta }, rows: JSON.parse(JSON.stringify(SEED_RUMUSROLL)) };
     let opnameState = { meta: { ...TAB_CONFIG.stockopname.defaultMeta }, rows: createSeedOpnameRows('line6_atas') };
-    let totalSoMeta = { tanggal: '', area: 'Rekap SO', line: 'Semua Area (6 Line)', dokNo: 'FRM.PACK.09.03 (Rev. 08)' };
+    let totalSoMeta = { tanggal: '-', area: 'Rekap SO', line: 'Semua Area (6 Line)', dokNo: 'FRM.PACK.09.03 (Rev. 08)' };
     let planingState = { meta: { ...TAB_CONFIG.planing.defaultMeta }, rows: createSeedPlaningRows('planing_1') };
     let databaseState = { meta: { ...TAB_CONFIG.database.defaultMeta }, rows: JSON.parse(JSON.stringify(SEED_DATABASE)) };
-
     function isRollTab() { return activeTab === 'stockroll'; }
     function isStickerTab() { return activeTab === 'stocksticker'; }
     function isRumusRollTab() { return activeTab === 'rumusroll'; }
@@ -1333,7 +1298,6 @@
       if (isDatabaseTab()) return databaseState.meta;
       return packingState.meta;
     }
-
     function parseIsoDate(iso) { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); }
     function formatIsoDate(dt) { return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`; }
     function addDaysIso(iso, delta) { const dt = parseIsoDate(iso); dt.setDate(dt.getDate() + delta); return formatIsoDate(dt); }
@@ -1357,7 +1321,6 @@
       if (str === null || str === undefined) return '';
       return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
     }
-
     /* ===== FORMAT ANGKA PEMISAH RIBUAN (id-ID) ===== */
     function parseNum(val) {
       if (val === null || val === undefined || val === '') return 0;
@@ -1397,7 +1360,6 @@
       if (!isFinite(n)) return str;
       return formatThousands(n, maxDec);
     }
-
     function parseBracketValue(raw) {
       const str = String(raw ?? '').trim();
       if (!str || str === '-') return { main: 0, bracket: null, hasValue: false };
@@ -1454,7 +1416,6 @@
         ? 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fef3c7] border border-[#d97706]/60 text-[#92400e] text-[11px] font-bold'
         : 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#e6eef8] border border-[#dce3ec] text-[var(--brand-primary)] text-[11px] font-bold';
     }
-
     /* ===== AUTO-FIT LEBAR KOLOM & STICKY OFFSET ===== */
     function autoSizeInput(el) {
       if (!el || el.tagName !== 'INPUT') return;
@@ -1530,7 +1491,6 @@
         }
       }
     });
-
     /* ===== KALKULASI ===== */
     function computeProduct(prod) {
       const r0 = prod.rows[0], r1 = prod.rows[1], r2 = prod.rows[2];
@@ -1611,7 +1571,6 @@
       if (res.status === 'missing') return `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-amber-100 border border-amber-300 text-amber-800 text-[9px] font-bold">! Kode</span>`;
       return `<span class="text-slate-300 font-medium">-</span>`;
     }
-
     /* ===== STORAGE & STATE ===== */
     function loadPreferences() {
       try {
@@ -1644,20 +1603,38 @@
       try { const raw = localStorage.getItem(`${baseKey}_${bestDate}`); return raw ? { date: bestDate, data: JSON.parse(raw) } : null; } catch (e) { return null; }
     }
     function getOpnameAreaRowsFromStorage(subCfg) {
-      try { const raw = localStorage.getItem(dateKey(subCfg.storageKey)); if (raw) { const p = JSON.parse(raw); if (Array.isArray(p?.rows)) return p.rows; } } catch (e) {}
+      try { const raw = localStorage.getItem(subCfg.storageKey); if (raw) { const p = JSON.parse(raw); if (Array.isArray(p?.rows)) return p.rows; } } catch (e) {}
       return createSeedOpnameRows(subCfg.id);
     }
     function loadOpnameSubtabState(subId = activeOpnameSubtab) {
       const subCfg = getOpnameSubtabConfig(subId);
-      const indoDate = formatIndonesianDate(parseIsoDate(activeDateIso));
       if (subId === 'total_so') {
-        try { const raw = localStorage.getItem(dateKey(TOTAL_SO_META_STORAGE_KEY)); if (raw) { totalSoMeta = { ...totalSoMeta, ...JSON.parse(raw) }; updateDateStatusBadge(`Total SO • ${activeDateIso}`, false); return; } } catch (e) {}
-        totalSoMeta = { tanggal: indoDate, area: 'Rekap SO', line: 'Semua Area (6 Line)', dokNo: 'FRM.PACK.09.03 (Rev. 08)' };
-        updateDateStatusBadge(`Total SO • ${activeDateIso}`, false); return;
+        try {
+          const raw = localStorage.getItem(TOTAL_SO_META_STORAGE_KEY);
+          if (raw) {
+            totalSoMeta = { ...totalSoMeta, ...JSON.parse(raw), tanggal: '-' };
+            updateDateStatusBadge('Total SO (tanpa tanggal)', false);
+            return;
+          }
+        } catch (e) {}
+        totalSoMeta = { tanggal: '-', area: 'Rekap SO', line: 'Semua Area (6 Line)', dokNo: 'FRM.PACK.09.03 (Rev. 08)' };
+        updateDateStatusBadge('Total SO (tanpa tanggal)', false);
+        return;
       }
-      try { const raw = localStorage.getItem(dateKey(subCfg.storageKey)); if (raw) { const p = JSON.parse(raw); if (p?.meta && Array.isArray(p.rows)) { opnameState = p; updateDateStatusBadge(`Data tersimpan • ${activeDateIso}`, false); return; } } } catch (e) {}
-      opnameState = { meta: { tanggal: indoDate, area: subCfg.area, line: subCfg.label, dokNo: 'FRM.PACK.09.03 (Rev. 08)' }, rows: createSeedOpnameRows(subCfg.id) };
-      updateDateStatusBadge(`Data awal • ${activeDateIso}`, false);
+      try {
+        const raw = localStorage.getItem(subCfg.storageKey);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p?.meta && Array.isArray(p.rows)) {
+            opnameState = p;
+            opnameState.meta.tanggal = '-';
+            updateDateStatusBadge('Data tersimpan (tanpa tanggal)', false);
+            return;
+          }
+        }
+      } catch (e) {}
+      opnameState = { meta: { tanggal: '-', area: subCfg.area, line: subCfg.label, dokNo: 'FRM.PACK.09.03 (Rev. 08)' }, rows: createSeedOpnameRows(subCfg.id) };
+      updateDateStatusBadge('Data tersimpan (tanpa tanggal)', false);
     }
     function loadPlaningSubtabState(subId = activePlaningSubtab) {
       const subCfg = getPlaningSubtabConfig(subId);
@@ -1765,17 +1742,16 @@
         else if (isStickerTab()) localStorage.setItem(dateKey(TAB_CONFIG.stocksticker.storageKey), JSON.stringify(stickerState));
         else if (isRumusRollTab()) localStorage.setItem(TAB_CONFIG.rumusroll.storageKey, JSON.stringify(rumusRollState));
         else if (isDatabaseTab()) localStorage.setItem(TAB_CONFIG.database.storageKey, JSON.stringify(databaseState));
-        else if (isTotalSoSubtab()) localStorage.setItem(dateKey(TOTAL_SO_META_STORAGE_KEY), JSON.stringify(totalSoMeta));
-        else if (isOpnameTab()) localStorage.setItem(dateKey(getOpnameSubtabConfig().storageKey), JSON.stringify(opnameState));
+        else if (isTotalSoSubtab()) localStorage.setItem(TOTAL_SO_META_STORAGE_KEY, JSON.stringify(totalSoMeta));
+        else if (isOpnameTab()) localStorage.setItem(getOpnameSubtabConfig().storageKey, JSON.stringify(opnameState));
         else if (isPlaningTab()) localStorage.setItem(`${PLANING_DATA_PREFIX}${getPlaningSubtabConfig().id}`, JSON.stringify(planingState));
         else localStorage.setItem(dateKey(TAB_CONFIG[activeTab].storageKey), JSON.stringify(packingState));
-
         if (isPlaningTab()) updateDateStatusBadge(`Sub-halaman ${getPlaningSubtabConfig().name} tersimpan`, false);
-        else if (isRumusRollTab() || isDatabaseTab()) updateDateStatusBadge('Data tersimpan (tanpa tanggal)', false);
+        else if (isTotalSoSubtab()) updateDateStatusBadge('Total SO (tanpa tanggal)', false);
+        else if (isRumusRollTab() || isDatabaseTab() || isOpnameTab()) updateDateStatusBadge('Data tersimpan (tanpa tanggal)', false);
         else updateDateStatusBadge(`Data tersimpan • ${activeDateIso}`, false);
       } catch (e) {}
     }
-
     /* ===== UI HELPERS ===== */
     function applyFreezeUI() {
       ['stockTable', 'rollTable', 'stickerTable', 'rumusRollTable', 'opnameTable', 'totalSoTable', 'planingTable', 'databaseTable'].forEach(id => {
@@ -1795,7 +1771,7 @@
     function renderMeta() {
       const m = getCurrentMeta();
       document.getElementById('pageDatePicker').value = activeDateIso;
-      document.getElementById('metaTanggal').value = m.tanggal || ((isPlaningTab() || isRumusRollTab() || isDatabaseTab()) ? '-' : formatIndonesianDate(parseIsoDate(activeDateIso)));
+      document.getElementById('metaTanggal').value = (isPlaningTab() || isRumusRollTab() || isDatabaseTab() || isOpnameTab()) ? '-' : (m.tanggal || formatIndonesianDate(parseIsoDate(activeDateIso)));
       document.getElementById('metaArea').value = m.area || '';
       document.getElementById('metaLine').value = m.line || '';
       document.getElementById('metaDokNo').value = m.dokNo || '';
@@ -1836,7 +1812,7 @@
       document.getElementById('planingSubNavSection').classList.toggle('hidden', !isPlaningTab());
       if (isPlaningTab()) renderPlaningSubtabsUI();
       const dateNav = document.getElementById('dateNavSection');
-      if (dateNav) dateNav.classList.toggle('hidden', isPlaningTab() || isRumusRollTab() || isDatabaseTab());
+      if (dateNav) dateNav.classList.toggle('hidden', isPlaningTab() || isRumusRollTab() || isDatabaseTab() || isOpnameTab());
       const btnAdd = document.getElementById('btnAddProduct');
       const btnImportDb = document.getElementById('btnImportDatabaseExcel');
       const btnNext = document.getElementById('btnNextDay');
@@ -1924,7 +1900,6 @@
       activeDateIso = newIso; try { localStorage.setItem(ACTIVE_DATE_STORAGE_KEY, newIso); } catch (e) {}
       loadTabState(activeTab); renderMeta(); updateHeaderAndTabsUI(); renderActiveTable();
     }
-
     /* ===== RENDER TABEL ===== */
     function renderActiveTable() {
       if (isRollTab()) renderRollTable();
@@ -1939,7 +1914,6 @@
       updateStickyOffsets();
     }
     function buildMultiplierOptions(sel) { return MULTIPLIERS.map(n => `<option value="${n}" ${Number(sel) === n ? 'selected' : ''}>×${n}</option>`).join(''); }
-
     function renderPackingTable() {
       const tbody = document.getElementById('stockTableBody');
       const query = document.getElementById('searchInput').value.trim().toLowerCase();
@@ -2013,7 +1987,6 @@
         if (ak) ak.innerHTML = formatStockWithBadge(calc.akhir3, calc.keepBracket, !calc.hasAny);
       });
     }
-
     function renderRollTable() {
       const tbody = document.getElementById('rollTableBody');
       const query = document.getElementById('searchInput').value.trim().toLowerCase();
@@ -2039,7 +2012,6 @@
         </tr>`;
       }).join('');
     }
-
     function renderStickerTable() {
       const tbody = document.getElementById('stickerTableBody');
       const query = document.getElementById('searchInput').value.trim().toLowerCase();
@@ -2072,7 +2044,6 @@
         </tr>`;
       }).join('');
     }
-
     function renderRumusRollTable() {
       const tbody = document.getElementById('rumusRollTableBody');
       const query = document.getElementById('searchInput').value.trim().toLowerCase();
@@ -2100,7 +2071,6 @@
         </tr>`;
       }).join('');
     }
-
     function computeTotalSoData() {
       const map = new Map();
       OPNAME_AREA_SUBTABS.forEach(subCfg => {
@@ -2116,7 +2086,6 @@
       });
       return Array.from(map.values());
     }
-
     function renderOpnameTable() {
       const tbody = document.getElementById('opnameTableBody');
       const query = document.getElementById('searchInput').value.trim().toLowerCase();
@@ -2143,7 +2112,6 @@
         </tr>`;
       }).join('');
     }
-
     function renderTotalSoTable() {
       const tbody = document.getElementById('totalSoTableBody');
       const query = document.getElementById('searchInput').value.trim().toLowerCase();
@@ -2163,7 +2131,6 @@
         </tr>`;
       }).join('');
     }
-
     function updatePlaningFilterUI() {
       document.querySelectorAll('.pl-filter-btn').forEach(btn => {
         const f = btn.dataset.plFilter, isActive = f === planingStatusFilter;
@@ -2180,7 +2147,6 @@
       if (tpp) tpp.innerHTML = formatPlaningCalcHtml(computePlaningCell(row.kg, row.pp, rollMap));
       if (tvb) tvb.innerHTML = formatPlaningCalcHtml(computePlaningCell(row.kg, row.vb, rollMap));
     }
-
     function renderPlaningTable() {
       const tbody = document.getElementById('planingTableBody');
       const doneTbody = document.getElementById('planingDoneTableBody');
@@ -2254,7 +2220,6 @@
             </tr>`;
           }).join('');
     }
-
     function renderDatabaseTable() {
       const tbody = document.getElementById('databaseTableBody');
       const query = document.getElementById('searchInput').value.trim().toLowerCase();
@@ -2276,7 +2241,6 @@
         </tr>`;
       }).join('');
     }
-
     /* ===== MODAL PRODUK ===== */
     function openProductModal(prodId) {
       editingProductId = prodId;
@@ -2306,7 +2270,6 @@
       modal.style.display = 'none';
       editingProductId = null;
     }
-
     /* ===== EXPORT CSV ===== */
     function downloadCSV(rows, filename) {
       const csv = rows.map(r => r.map(c => `"${String(c ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
@@ -2331,12 +2294,12 @@
       } else if (isTotalSoSubtab()) {
         const rows = [['TOTAL SO'], [], ['No', 'Produk', 'Inventory', 'Item', 'Stock Total']];
         computeTotalSoData().forEach((r, i) => rows.push([i + 1, r.produk || '-', r.inventory, r.item || '-', r.hasAny ? Math.round(r.stockTotal * 100) / 100 : '-']));
-        downloadCSV(rows, 'Stock_Opname_Total_SO' + suffix);
+        downloadCSV(rows, 'Stock_Opname_Total_SO.csv');
       } else if (isOpnameTab()) {
         const subCfg = getOpnameSubtabConfig();
         const rows = [[`STOCK OPNAME — ${subCfg.label}`], [], ['No', 'Produk', 'Inventory', 'Item', '1', '2', '3', '4', '5', '6', '7', 'Total']];
         opnameState.rows.forEach((r, i) => { const c = computeOpnameRow(r); rows.push([i + 1, r.produk, r.inventory, r.item, r.c1 || '-', r.c2 || '-', r.c3 || '-', r.c4 || '-', r.c5 || '-', r.c6 || '-', r.c7 || '-', c.hasAny ? Math.round(c.total * 100) / 100 : '-']); });
-        downloadCSV(rows, `Stock_Opname_${subCfg.id}` + suffix);
+        downloadCSV(rows, `Stock_Opname_${subCfg.id}.csv`);
       } else if (isPlaningTab()) {
         const subCfg = getPlaningSubtabConfig(), rollMap = getRumusRollMapForPlaning();
         const rows = [[`PLANING — ${subCfg.name}`], [], ['No', 'NPN', 'No.PSDD', 'ITEM', 'DOM/OF', 'Box', 'Kg', 'PP', 'T.PP', 'VB', 'T.VB', 'Status']];
@@ -2364,7 +2327,6 @@
       }
       showToast('File CSV berhasil diunduh!');
     }
-
     function copyToNextDay() {
       const nextIso = addDaysIso(activeDateIso, 1);
       if (isStickerTab()) {
@@ -2392,7 +2354,6 @@
         saveState(); renderMeta(); updateHeaderAndTabsUI(); renderActiveTable(); showToast(`Berhasil disalin ke ${nextIso}!`);
       });
     }
-
     /* ===== USERS (LOCAL STORAGE) ===== */
     function loadUsers() {
       try {
@@ -2413,7 +2374,6 @@
     function saveUsers() {
       try { localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(usersList)); } catch (e) {}
     }
-
     function getValidSessionUser() {
       try {
         const raw = window.sessionStorage.getItem(SESSION_STORAGE_KEY);
@@ -2523,7 +2483,6 @@
         </tr>`;
       }).join('');
     }
-
     /* ===== INIT & EVENTS ===== */
     document.addEventListener('DOMContentLoaded', () => {
       loadUsers();
@@ -2539,7 +2498,6 @@
       updateHeaderAndTabsUI();
       applyFreezeUI();
       renderActiveTable();
-
       document.getElementById('loginForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const u = document.getElementById('loginUsername').value.trim();
@@ -2571,7 +2529,6 @@
           }
         }, 2000);
       });
-
       document.getElementById('btnLogout').addEventListener('click', () => {
         const username = currentUser ? currentUser.username : 'Pengguna';
         closeMobileSidebar();
@@ -2595,7 +2552,6 @@
           } else showToast('Anda telah keluar dari akun', 'info');
         }, 3000);
       });
-
       document.getElementById('btnManageUsers').addEventListener('click', () => {
         if (!canManageAccounts()) { showToast('Anda tidak memiliki izin mengelola akun', 'error'); return; }
         closeMobileSidebar();
@@ -2691,7 +2647,6 @@
         showToast(`Akses per halaman untuk "${u.username}" disimpan`);
         closePagePermModal();
       });
-
       let editingPwdUsername = null;
       const closePwdModal = () => {
         const m = document.getElementById('passwordModal');
@@ -2724,7 +2679,6 @@
         showToast(`Password untuk "${u.username}" berhasil diubah`);
         closePwdModal();
       });
-
       document.getElementById('usersTableBody').addEventListener('click', (e) => {
         const pwdBtn = e.target.closest('[data-edit-pwd]');
         if (pwdBtn && canManageAccounts()) { openPwdModal(pwdBtn.dataset.editPwd); return; }
@@ -2740,280 +2694,294 @@
         }
         openConfirm('Hapus Akun', `Hapus akun "${target}" secara permanen?`, () => {
           usersList = usersList.filter(u => u.username.toLowerCase() !== target.toLowerCase());
-          saveUsers(); renderUsersTable(); showToast(`Akun "${target}" dihapus`);
+          saveUsers(); renderUsersTable(); showToast(`Akun "${target}" dihapus`, 'info');
         });
       });
-
-      document.getElementById('btnOpenMobileSidebar').addEventListener('click', () => {
-        document.getElementById('appSidebar').classList.add('mobile-open');
-        document.getElementById('sidebarBackdrop').classList.remove('hidden');
-      });
-      document.getElementById('btnCloseMobileSidebar').addEventListener('click', closeMobileSidebar);
-      document.getElementById('sidebarBackdrop').addEventListener('click', closeMobileSidebar);
       document.getElementById('btnToggleSidebarCollapse').addEventListener('click', () => {
         const sb = document.getElementById('appSidebar');
         sb.classList.toggle('sidebar-collapsed');
         try { localStorage.setItem(SIDEBAR_COLLAPSED_KEY, String(sb.classList.contains('sidebar-collapsed'))); } catch (e) {}
         setTimeout(updateStickyOffsets, 280);
       });
-
+      document.getElementById('btnOpenMobileSidebar').addEventListener('click', () => {
+        document.getElementById('appSidebar').classList.add('mobile-open');
+        document.getElementById('sidebarBackdrop').classList.remove('hidden');
+      });
+      document.getElementById('btnCloseMobileSidebar').addEventListener('click', closeMobileSidebar);
+      document.getElementById('sidebarBackdrop').addEventListener('click', closeMobileSidebar);
       document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
       document.querySelectorAll('.subtab-btn').forEach(btn => btn.addEventListener('click', () => switchOpnameSubtab(btn.dataset.subtab)));
-      document.querySelectorAll('.pl-filter-btn').forEach(btn => btn.addEventListener('click', () => { planingStatusFilter = btn.dataset.plFilter; renderPlaningTable(); autoSizeAllInputs(); updateStickyOffsets(); }));
-
       document.getElementById('planingSubtabsList').addEventListener('click', (e) => {
         const switchBtn = e.target.closest('[data-pl-subtab]'); if (switchBtn) { switchPlaningSubtab(switchBtn.dataset.plSubtab); return; }
-        const renBtn = e.target.closest('[data-pl-rename]');
-        if (renBtn && canEditTab('planing')) {
-          const sub = planingSubtabs.find(s => s.id === renBtn.dataset.plRename); if (!sub) return;
+        const renameBtn = e.target.closest('[data-pl-rename]');
+        if (renameBtn) {
+          if (!canEditTab()) return;
+          const sub = planingSubtabs.find(s => s.id === renameBtn.dataset.plRename); if (!sub) return;
           renameTarget = { type: 'planing_subtab', subId: sub.id };
-          document.getElementById('renameModalTitle').textContent = 'Ganti Nama Sub-Halaman Planing';
+          document.getElementById('renameModalTitle').textContent = 'Ganti Nama Sub-Halaman';
+          document.getElementById('renameModalLabel').textContent = 'Nama Baru Sub-Halaman Planing';
           document.getElementById('inputRename').value = sub.name;
-          const m = document.getElementById('renameModal'); m.classList.remove('hidden'); m.style.display = 'flex';
+          const rm = document.getElementById('renameModal'); rm.classList.remove('hidden'); rm.style.display = 'flex';
           return;
         }
         const delBtn = e.target.closest('[data-pl-delete]');
-        if (delBtn && canEditTab('planing') && planingSubtabs.length > 1) {
-          const sub = planingSubtabs.find(s => s.id === delBtn.dataset.plDelete); if (!sub) return;
-          openConfirm('Hapus Sub-Halaman Planing', `Hapus sub-halaman "${sub.name}" beserta seluruh datanya?`, () => {
-            planingSubtabs = planingSubtabs.filter(s => s.id !== sub.id); savePlaningSubtabs();
-            try { localStorage.removeItem(`${PLANING_DATA_PREFIX}${sub.id}`); } catch (e) {}
-            if (activePlaningSubtab === sub.id) activePlaningSubtab = planingSubtabs[0].id;
-            loadPlaningSubtabState(activePlaningSubtab); renderMeta(); updateHeaderAndTabsUI(); renderActiveTable(); showToast(`Sub-halaman "${sub.name}" dihapus`);
+        if (delBtn) {
+          if (!canEditTab()) return;
+          const subId = delBtn.dataset.plDelete;
+          if (planingSubtabs.length <= 1) { showToast('Minimal harus ada 1 sub-halaman Planing', 'error'); return; }
+          const sub = planingSubtabs.find(s => s.id === subId);
+          openConfirm('Hapus Sub-Halaman', `Hapus sub-halaman "${sub ? sub.name : subId}" beserta semua datanya?`, () => {
+            planingSubtabs = planingSubtabs.filter(s => s.id !== subId); savePlaningSubtabs();
+            try { localStorage.removeItem(`${PLANING_DATA_PREFIX}${subId}`); } catch (err) {}
+            if (activePlaningSubtab === subId) activePlaningSubtab = planingSubtabs[0].id;
+            loadPlaningSubtabState(activePlaningSubtab); renderMeta(); updateHeaderAndTabsUI(); renderActiveTable();
+            showToast('Sub-halaman Planing dihapus', 'info');
           });
         }
       });
       document.getElementById('btnAddPlaningSubtab').addEventListener('click', () => {
-        if (!canEditTab('planing')) return;
-        const newId = `planing_${Date.now()}`, newName = `Planing ${planingSubtabs.length + 1}`;
-        planingSubtabs.push({ id: newId, name: newName }); savePlaningSubtabs(); switchPlaningSubtab(newId); showToast(`Sub-halaman "${newName}" ditambahkan`);
+        if (!canEditTab()) return;
+        const newId = 'pl_sub_' + Date.now();
+        let num = planingSubtabs.length + 1;
+        while (planingSubtabs.some(s => s.name.toLowerCase() === `planing ${num}`.toLowerCase())) num++;
+        const newSub = { id: newId, name: `Planing ${num}` };
+        planingSubtabs.push(newSub); savePlaningSubtabs(); switchPlaningSubtab(newId);
+        showToast(`Sub-halaman "${newSub.name}" ditambahkan`);
       });
-
+      /* Import Excel Planing */
       document.getElementById('btnImportPlaningExcel').addEventListener('click', () => {
-        if (!canEditTab('planing')) return;
+        if (!canEditTab()) return;
         if (typeof XLSX === 'undefined') { showToast('Library Excel belum termuat. Periksa koneksi internet.', 'error'); return; }
         document.getElementById('planingExcelInput').click();
       });
       document.getElementById('planingExcelInput').addEventListener('change', (e) => {
         const file = e.target.files?.[0];
-        e.target.value = '';
-        if (!file || !canEditTab('planing')) return;
+        if (!file) return;
         const reader = new FileReader();
         reader.onload = (ev) => {
           try {
-            const wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array' });
-            const ws = wb.Sheets[wb.SheetNames[0]];
+            const data = new Uint8Array(ev.target.result);
+            const workbook = XLSX.read(data, { type: 'array' });
+            const firstSheetName = workbook.SheetNames[0];
+            if (!firstSheetName) { showToast('File Excel kosong.', 'error'); return; }
+            const ws = workbook.Sheets[firstSheetName];
             const matrix = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
-            if (!matrix || matrix.length < 2) {
-              showToast('File Excel kosong atau tidak memiliki baris data.', 'error');
-              return;
+            if (!matrix || matrix.length === 0) { showToast('Tidak ada data di dalam file Excel.', 'error'); return; }
+            let headerRowIdx = -1;
+            const norm = s => String(s ?? '').trim().toLowerCase().replace(/\s+/g, '');
+            const reqNorm = PLANING_REQUIRED_HEADERS.map(norm);
+            for (let r = 0; r < Math.min(matrix.length, 15); r++) {
+              const rowNorm = matrix[r].map(norm);
+              const hits = reqNorm.filter(h => rowNorm.includes(h)).length;
+              if (hits >= 3) { headerRowIdx = r; break; }
             }
-            const headerRow = matrix[0].map(h => String(h ?? '').trim());
-            const missing = PLANING_REQUIRED_HEADERS.filter(req => !headerRow.includes(req));
-            if (missing.length > 0) {
-              showToast(`Header Excel tidak sesuai. Kurang: ${missing.slice(0, 4).join(', ')}${missing.length > 4 ? '...' : ''}`, 'error');
-              return;
-            }
-            const colIdx = {};
-            PLANING_REQUIRED_HEADERS.forEach(h => { colIdx[h] = headerRow.indexOf(h); });
-            const newRows = [];
-            for (let r = 1; r < matrix.length; r++) {
+            if (headerRowIdx === -1) headerRowIdx = 0;
+            const headerRow = matrix[headerRowIdx];
+            const colMap = {};
+            headerRow.forEach((cell, cIdx) => {
+              const cn = norm(cell);
+              PLANING_REQUIRED_HEADERS.forEach(req => {
+                if (cn === norm(req)) colMap[req] = cIdx;
+              });
+            });
+            const missingHeaders = PLANING_REQUIRED_HEADERS.filter(req => colMap[req] === undefined);
+            const importedRows = [];
+            for (let r = headerRowIdx + 1; r < matrix.length; r++) {
               const rowArr = matrix[r];
-              const mapped = {
-                id: `pl-${Date.now()}-${r}`,
+              if (!rowArr || rowArr.every(v => String(v ?? '').trim() === '')) continue;
+              const obj = {
+                id: 'pl-imp-' + Date.now() + '-' + r,
                 npn: '', noPsdd: '', item: '', domOf: '', box: '', kg: '',
                 pp: '', vb: '', mBag: '', partisi: '', tPartisi: '',
                 sticker1: '', tSticker1: '', sticker2: '', tSticker2: '',
-                sticker3: '', tSticker3: '', blister: '', srink: '',
-                selesai: false
+                sticker3: '', tSticker3: '', blister: '', srink: '', selesai: false
               };
-              let hasContent = false;
-              PLANING_REQUIRED_HEADERS.forEach(h => {
-                const rawVal = rowArr[colIdx[h]];
-                const strVal = (rawVal === null || rawVal === undefined) ? '' : String(rawVal).trim();
-                if (strVal !== '') hasContent = true;
-                mapped[PLANING_HEADER_TO_KEY[h]] = strVal;
+              PLANING_REQUIRED_HEADERS.forEach(req => {
+                const cIdx = colMap[req];
+                if (cIdx !== undefined) obj[PLANING_HEADER_TO_KEY[req]] = String(rowArr[cIdx] ?? '').trim();
               });
-              if (hasContent) newRows.push(mapped);
+              importedRows.push(obj);
             }
-            if (newRows.length === 0) {
-              showToast('Tidak ada baris data valid untuk diimpor.', 'error');
-              return;
+            if (importedRows.length === 0) { showToast('Tidak ada baris data yang ditemukan di bawah header.', 'error'); return; }
+            if (missingHeaders.length > 0) {
+              showToast(`Diimpor ${importedRows.length} baris (kolom tidak ada di file: ${missingHeaders.slice(0, 4).join(', ')}${missingHeaders.length > 4 ? '...' : ''})`, 'info');
+            } else {
+              showToast(`Berhasil import ${importedRows.length} baris ke ${getPlaningSubtabConfig().name}`);
             }
-            planingState.rows = newRows;
-            saveState();
-            renderActiveTable();
-            showToast(`Berhasil mengimpor ${newRows.length} baris dari Excel!`);
+            planingState.rows.push(...importedRows);
+            saveState(); renderPlaningTable(); autoSizeAllInputs(); updateStickyOffsets();
           } catch (err) {
-            showToast('Gagal membaca file Excel. Pastikan format .xlsx/.xls/.csv valid.', 'error');
+            showToast('Gagal membaca file Excel: format tidak valid.', 'error');
           }
         };
         reader.readAsArrayBuffer(file);
+        e.target.value = '';
       });
-
+      /* Import Excel Database */
       document.getElementById('btnImportDatabaseExcel').addEventListener('click', () => {
-        if (!canEditTab('database')) return;
+        if (!canEditTab()) return;
         if (typeof XLSX === 'undefined') { showToast('Library Excel belum termuat. Periksa koneksi internet.', 'error'); return; }
         document.getElementById('databaseExcelInput').click();
       });
       document.getElementById('databaseExcelInput').addEventListener('change', (e) => {
         const file = e.target.files?.[0];
-        e.target.value = '';
-        if (!file || !canEditTab('database')) return;
+        if (!file) return;
         const reader = new FileReader();
         reader.onload = (ev) => {
           try {
-            const wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array' });
-            const ws = wb.Sheets[wb.SheetNames[0]];
+            const data = new Uint8Array(ev.target.result);
+            const workbook = XLSX.read(data, { type: 'array' });
+            const firstSheetName = workbook.SheetNames[0];
+            if (!firstSheetName) { showToast('File Excel kosong.', 'error'); return; }
+            const ws = workbook.Sheets[firstSheetName];
             const matrix = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
-            if (!matrix || matrix.length < 2) {
-              showToast('File Excel kosong atau tidak memiliki baris data.', 'error');
-              return;
+            if (!matrix || matrix.length === 0) { showToast('Tidak ada data di dalam file Excel.', 'error'); return; }
+            const norm = s => String(s ?? '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+            const invAliases = ['inventory', 'inv', 'noinventory', 'noinv', 'kode', 'kodeinventory', 'kodeitem'];
+            const itemAliases = ['namaitem', 'item', 'nama', 'namabarang', 'deskripsi', 'description', 'produk', 'namaproduk'];
+            let headerRowIdx = -1;
+            let invCol = -1;
+            let itemCol = -1;
+            for (let r = 0; r < Math.min(matrix.length, 15); r++) {
+              const rowNorm = matrix[r].map(norm);
+              const foundInv = rowNorm.findIndex(h => invAliases.includes(h));
+              const foundItem = rowNorm.findIndex(h => itemAliases.includes(h));
+              if (foundInv !== -1 || foundItem !== -1) {
+                headerRowIdx = r;
+                invCol = foundInv !== -1 ? foundInv : 0;
+                itemCol = foundItem !== -1 ? foundItem : (invCol === 0 ? 1 : 0);
+                break;
+              }
             }
-            const headerRow = matrix[0].map(h => String(h ?? '').trim().toLowerCase());
-            const findCol = (candidates) => headerRow.findIndex(h => candidates.includes(h));
-            const invIdx = findCol(['inventory', 'kode inventory', 'no inventory', 'inv', 'kode']);
-            const itemIdx = findCol(['nama item', 'item', 'nama', 'nama barang', 'deskripsi']);
-            if (invIdx === -1 || itemIdx === -1) {
-              showToast('Header Excel harus memiliki kolom "Inventory" dan "Nama Item" (atau "Item").', 'error');
-              return;
+            if (headerRowIdx === -1) {
+              headerRowIdx = 0;
+              invCol = 0;
+              itemCol = 1;
             }
-            const newRows = [];
-            for (let r = 1; r < matrix.length; r++) {
-              const rowArr = matrix[r] || [];
-              const inv = String(rowArr[invIdx] ?? '').trim();
-              const namaItem = String(rowArr[itemIdx] ?? '').trim();
+            const importedRows = [];
+            for (let r = headerRowIdx + 1; r < matrix.length; r++) {
+              const rowArr = matrix[r];
+              if (!rowArr) continue;
+              const inv = String(rowArr[invCol] ?? '').trim();
+              const namaItem = String(rowArr[itemCol] ?? '').trim();
               if (!inv && !namaItem) continue;
-              newRows.push({
-                id: `db-${Date.now()}-${r}`,
+              importedRows.push({
+                id: 'db-imp-' + Date.now() + '-' + r,
                 inventory: inv,
                 namaItem: namaItem
               });
             }
-            if (newRows.length === 0) {
-              showToast('Tidak ada baris data valid untuk diimpor.', 'error');
+            if (importedRows.length === 0) {
+              showToast('Tidak ada baris data yang ditemukan di file Excel.', 'error');
               return;
             }
-            databaseState.rows = newRows;
+            databaseState.rows.push(...importedRows);
             saveState();
-            renderActiveTable();
-            showToast(`Berhasil mengimpor ${newRows.length} baris Database dari Excel!`);
+            renderDatabaseTable();
+            autoSizeAllInputs();
+            updateStickyOffsets();
+            showToast(`Berhasil import ${formatThousands(importedRows.length, 0)} baris ke Database!`);
           } catch (err) {
-            showToast('Gagal membaca file Excel. Pastikan format .xlsx/.xls/.csv valid.', 'error');
+            showToast('Gagal membaca file Excel: format tidak valid.', 'error');
           }
         };
         reader.readAsArrayBuffer(file);
+        e.target.value = '';
       });
-
+      document.querySelectorAll('.pl-filter-btn').forEach(btn => btn.addEventListener('click', () => { planingStatusFilter = btn.dataset.plFilter; renderPlaningTable(); autoSizeAllInputs(); updateStickyOffsets(); }));
+      document.getElementById('pageDatePicker').addEventListener('change', (e) => changeActiveDate(e.target.value));
       document.getElementById('btnPrevDate').addEventListener('click', () => changeActiveDate(addDaysIso(activeDateIso, -1)));
       document.getElementById('btnNextDate').addEventListener('click', () => changeActiveDate(addDaysIso(activeDateIso, 1)));
       document.getElementById('btnTodayDate').addEventListener('click', () => changeActiveDate(getTodayISO('Asia/Jakarta')));
-      document.getElementById('pageDatePicker').addEventListener('change', (e) => changeActiveDate(e.target.value));
-
       document.getElementById('btnRenameTab3').addEventListener('click', () => {
-        if (!canEditTab('salinan3')) return;
+        if (!canEditTab()) return;
         renameTarget = { type: 'tab3', subId: null };
         document.getElementById('renameModalTitle').textContent = 'Ganti Nama Tab 3';
+        document.getElementById('renameModalLabel').textContent = 'Nama Baru Tab 3';
         document.getElementById('inputRename').value = tab3CustomName;
-        const m = document.getElementById('renameModal'); m.classList.remove('hidden'); m.style.display = 'flex';
+        const rm = document.getElementById('renameModal'); rm.classList.remove('hidden'); rm.style.display = 'flex';
       });
-      const closeRename = () => { const m = document.getElementById('renameModal'); m.classList.add('hidden'); m.style.display = 'none'; };
-      document.getElementById('btnCloseRename').addEventListener('click', closeRename);
-      document.getElementById('btnCancelRename').addEventListener('click', closeRename);
+      document.getElementById('btnCloseRename').addEventListener('click', () => { const rm = document.getElementById('renameModal'); rm.classList.add('hidden'); rm.style.display = 'none'; });
+      document.getElementById('btnCancelRename').addEventListener('click', () => { const rm = document.getElementById('renameModal'); rm.classList.add('hidden'); rm.style.display = 'none'; });
       document.getElementById('btnSaveRename').addEventListener('click', () => {
         const val = document.getElementById('inputRename').value.trim(); if (!val) return;
         if (renameTarget.type === 'planing_subtab') {
           const sub = planingSubtabs.find(s => s.id === renameTarget.subId);
-          if (sub) { sub.name = val; savePlaningSubtabs(); updateHeaderAndTabsUI(); showToast(`Sub-halaman diubah ke "${val}"`); }
+          if (sub) { sub.name = val; savePlaningSubtabs(); if (activePlaningSubtab === sub.id) { planingState.meta.line = val; saveState(); renderMeta(); } updateHeaderAndTabsUI(); showToast(`Nama diubah menjadi "${val}"`); }
         } else {
           tab3CustomName = val; try { localStorage.setItem(TAB3_NAME_STORAGE_KEY, val); } catch (e) {}
-          updateHeaderAndTabsUI(); showToast(`Tab 3 diubah ke "${val}"`);
+          updateHeaderAndTabsUI(); showToast(`Nama Tab 3 diubah menjadi "${val}"`);
         }
-        closeRename();
+        const rm = document.getElementById('renameModal'); rm.classList.add('hidden'); rm.style.display = 'none';
       });
-
+      [['metaTanggal', 'tanggal'], ['metaArea', 'area'], ['metaLine', 'line'], ['metaDokNo', 'dokNo']].forEach(([elId, key]) => {
+        document.getElementById(elId).addEventListener('input', (e) => {
+          if (!canEditTab()) return;
+          getCurrentMeta()[key] = e.target.value; saveState();
+          if (key === 'line' && !isRollTab() && !isStickerTab() && !isRumusRollTab() && !isOpnameTab() && !isPlaningTab() && !isDatabaseTab()) updateHeaderAndTabsUI();
+        });
+      });
       document.getElementById('btnToggleFreeze').addEventListener('click', () => {
         freezePanes = !freezePanes; try { localStorage.setItem(FREEZE_STORAGE_KEY, String(freezePanes)); } catch (e) {}
         applyFreezeUI(); updateStickyOffsets();
       });
       document.getElementById('searchInput').addEventListener('input', renderActiveTable);
       document.getElementById('btnClearSearch').addEventListener('click', () => { document.getElementById('searchInput').value = ''; renderActiveTable(); });
-
-      ['metaTanggal', 'metaArea', 'metaLine', 'metaDokNo'].forEach(id => {
-        document.getElementById(id).addEventListener('input', (e) => {
-          if (!canEditTab()) return;
-          const m = getCurrentMeta();
-          if (id === 'metaTanggal') m.tanggal = e.target.value;
-          if (id === 'metaArea') m.area = e.target.value;
-          if (id === 'metaLine') m.line = e.target.value;
-          if (id === 'metaDokNo') m.dokNo = e.target.value;
-          saveState();
-        });
-      });
-
       document.getElementById('btnAddProduct').addEventListener('click', () => {
         if (!canEditTab()) return;
-        if (isRollTab()) { rollState.rows.push({ id: `roll-${Date.now()}`, inventory: '', item: '', gramasi: '', c1_l6: '', c1_l7: '', c1_m: '', c2_l6: '', c2_l7: '', c2_m: '', c3_l6: '', c3_l7: '', c3_m: '', c4_l6: '', c4_l7: '' }); saveState(); renderActiveTable(); showToast('Baris Stock Roll ditambahkan'); }
-        else if (isStickerTab()) { stickerState.rows.push({ id: `stk-${Date.now()}`, inventory: '', item: '', awal1: '', s1: { m: '', p: '', r: '' }, s2: { m: '', p: '', r: '' }, s3: { m: '', p: '', r: '' } }); saveState(); renderActiveTable(); showToast('Baris Stock Sticker ditambahkan'); }
-        else if (isRumusRollTab()) { rumusRollState.rows.push({ id: `rr-${Date.now()}`, inventory: '', item: '', panjang: '', eyeMark: '', gramasi: '' }); saveState(); renderActiveTable(); showToast('Baris Rumus Roll ditambahkan'); }
-        else if (isOpnameTab() && !isTotalSoSubtab()) { opnameState.rows.push({ id: `op-${Date.now()}`, produk: '', inventory: '', item: '', c1: '', c2: '', c3: '', c4: '', c5: '', c6: '', c7: '' }); saveState(); renderActiveTable(); showToast('Baris Stock Opname ditambahkan'); }
-        else if (isPlaningTab()) { planingState.rows.push({ id: `pl-${Date.now()}`, npn: '', noPsdd: '', item: '', domOf: '', box: '', kg: '', pp: '', vb: '', mBag: '', partisi: '', tPartisi: '', sticker1: '', tSticker1: '', sticker2: '', tSticker2: '', sticker3: '', tSticker3: '', blister: '', srink: '', selesai: false }); saveState(); renderActiveTable(); showToast('Baris Planing ditambahkan'); }
-        else if (isDatabaseTab()) { databaseState.rows.push({ id: `db-${Date.now()}`, inventory: '', namaItem: '' }); saveState(); renderActiveTable(); showToast('Baris Database ditambahkan'); }
+        if (isRollTab()) { rollState.rows.push({ id: 'roll-' + Date.now(), inventory: '', item: '', gramasi: '', c1_l6: '', c1_l7: '', c1_m: '', c2_l6: '', c2_l7: '', c2_m: '', c3_l6: '', c3_l7: '', c3_m: '', c4_l6: '', c4_l7: '' }); saveState(); renderRollTable(); autoSizeAllInputs(); updateStickyOffsets(); }
+        else if (isStickerTab()) { stickerState.rows.push({ id: 'stk-' + Date.now(), inventory: '', item: '', awal1: '', s1: { m: '', p: '', r: '' }, s2: { m: '', p: '', r: '' }, s3: { m: '', p: '', r: '' } }); saveState(); renderStickerTable(); autoSizeAllInputs(); updateStickyOffsets(); }
+        else if (isRumusRollTab()) { rumusRollState.rows.push({ id: 'rr-' + Date.now(), inventory: '', item: '', panjang: '', eyeMark: '', gramasi: '' }); saveState(); renderRumusRollTable(); autoSizeAllInputs(); updateStickyOffsets(); }
+        else if (isOpnameTab() && !isTotalSoSubtab()) { opnameState.rows.push({ id: 'op-' + Date.now(), produk: '', inventory: '', item: '', c1: '', c2: '', c3: '', c4: '', c5: '', c6: '', c7: '' }); saveState(); renderOpnameTable(); autoSizeAllInputs(); updateStickyOffsets(); }
+        else if (isPlaningTab()) { planingState.rows.push({ id: 'pl-' + Date.now(), npn: '', noPsdd: '', item: '', domOf: '', box: '', kg: '', pp: '', vb: '', mBag: '', partisi: '', tPartisi: '', sticker1: '', tSticker1: '', sticker2: '', tSticker2: '', sticker3: '', tSticker3: '', blister: '', srink: '', selesai: false }); saveState(); renderPlaningTable(); autoSizeAllInputs(); updateStickyOffsets(); }
+        else if (isDatabaseTab()) { databaseState.rows.push({ id: 'db-' + Date.now(), inventory: '', namaItem: '' }); saveState(); renderDatabaseTable(); autoSizeAllInputs(); updateStickyOffsets(); }
         else openProductModal(null);
       });
-
-      document.getElementById('btnNextDay').addEventListener('click', () => { if (canEditTab()) copyToNextDay(); });
+      document.getElementById('btnNextDay').addEventListener('click', () => { if (!canEditTab()) return; copyToNextDay(); });
       document.getElementById('btnExportCSV').addEventListener('click', exportCurrentTabCSV);
       document.getElementById('btnPrint').addEventListener('click', () => window.print());
-
       document.getElementById('btnBackupData').addEventListener('click', () => {
-        if (!isAdmin()) { showToast('Hanya Edit / Admin yang dapat menyimpan cadangan data', 'error'); return; }
-        const data = {};
+        if (!canEditTab()) return;
+        const backup = { app: 'STOCK_MATERIAL_PACKING', version: 'v2-local', exportedAt: new Date().toISOString(), data: {} };
         for (let i = 0; i < localStorage.length; i++) {
           const k = localStorage.key(i);
-          if (k && k.startsWith('smp8_')) data[k] = localStorage.getItem(k);
+          if (k && k.startsWith('smp8_') && k !== SESSION_STORAGE_KEY) backup.data[k] = localStorage.getItem(k);
         }
-        const blob = new Blob([JSON.stringify({ app: 'STOCK_MATERIAL_PACKING', exportedAt: new Date().toISOString(), data }, null, 2)], { type: 'application/json' });
+        const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
-        const a = document.createElement('a'); a.href = url; a.download = `Backup_Stock_Material_Packing_${getTodayISO('Asia/Jakarta')}.json`;
+        const a = document.createElement('a'); a.href = url; a.download = `Backup_Stock_Material_${DEFAULT_ISO_DATE}.json`;
         document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
-        showToast('Cadangan data (.json) berhasil diunduh!');
+        showToast('File cadangan (.json) berhasil diunduh!');
       });
-      document.getElementById('btnRestoreData').addEventListener('click', () => {
-        if (!isAdmin()) { showToast('Hanya Edit / Admin yang dapat memuat data', 'error'); return; }
-        document.getElementById('restoreFileInput').click();
-      });
+      document.getElementById('btnRestoreData').addEventListener('click', () => { if (!canEditTab()) return; document.getElementById('restoreFileInput').click(); });
       document.getElementById('restoreFileInput').addEventListener('change', (e) => {
         const file = e.target.files?.[0]; if (!file) return;
         const reader = new FileReader();
         reader.onload = (ev) => {
           try {
-            const parsed = JSON.parse(ev.target.result);
-            const entries = parsed?.data;
-            if (!entries || typeof entries !== 'object') { showToast('Format file cadangan tidak valid', 'error'); return; }
-            openConfirm('Pulihkan Data', `Pulihkan ${Object.keys(entries).length} item dari "${file.name}"?`, () => {
-              Object.keys(entries).forEach(k => localStorage.setItem(k, entries[k]));
+            const parsed = JSON.parse(String(ev.target?.result || ''));
+            if (!parsed || typeof parsed.data !== 'object') { showToast('Format file cadangan tidak valid.', 'error'); return; }
+            openConfirm('Muat Data Cadangan', `Pulihkan ${Object.keys(parsed.data).length} item data dari "${file.name}"?`, () => {
+              Object.entries(parsed.data).forEach(([k, v]) => { if (k.startsWith('smp8_') && k !== SESSION_STORAGE_KEY && typeof v === 'string') localStorage.setItem(k, v); });
               loadUsers(); loadPreferences(); loadTabState(activeTab); renderMeta(); updateHeaderAndTabsUI(); applyFreezeUI(); renderActiveTable();
-              showToast('Data berhasil dipulihkan dari file cadangan!');
+              showToast('Data cadangan berhasil dipulihkan!');
             });
-          } catch (err) { showToast('Gagal membaca file JSON', 'error'); }
+          } catch (err) { showToast('Gagal membaca file JSON.', 'error'); }
         };
         reader.readAsText(file); e.target.value = '';
       });
-
       document.getElementById('btnCloseModal').addEventListener('click', closeProductModal);
       document.getElementById('btnCancelModal').addEventListener('click', closeProductModal);
       document.getElementById('productForm').addEventListener('submit', (e) => {
         e.preventDefault(); if (!canEditTab()) return;
-        const nama = document.getElementById('inputNamaProduk').value.trim(), kode = document.getElementById('inputKodeProduk').value.trim();
+        const nama = document.getElementById('inputNamaProduk').value.trim(), kode = document.getElementById('inputKodeProduk').value.trim(), selesai = document.getElementById('inputSelesai').checked;
         if (!nama || !kode) return;
-        const selesai = document.getElementById('inputSelesai').checked;
         const inv0 = document.getElementById('mInv0').value.trim(), awal0 = document.getElementById('mAwal0').value.trim();
         const item1 = document.getElementById('mItem1').value, inv1 = document.getElementById('mInv1').value.trim(), awal1 = document.getElementById('mAwal1').value.trim(), mult1 = Number(document.getElementById('mMult1').value) || 0;
         const item2 = document.getElementById('mItem2').value, inv2 = document.getElementById('mInv2').value.trim(), awal2 = document.getElementById('mAwal2').value.trim(), mult2 = Number(document.getElementById('mMult2').value) || 0;
         if (!editingProductId) {
           packingState.products.push({
-            id: `prod-${Date.now()}`, nama, kode, selesai,
+            id: 'prod-' + Date.now(), nama, kode, selesai,
             rows: [
               { item: 'BOX', noInv: inv0, awal1: awal0, s1: { m: '', p: '', r: '' }, s2: { m: '', p: '', r: '' }, s3: { m: '', p: '', r: '' } },
               { item: item1, noInv: inv1, awal1: awal1, mult: { s1: mult1, s2: mult1, s3: mult1 }, s1: { m: '', r: '' }, s2: { m: '', r: '' }, s3: { m: '', r: '' } },
@@ -3031,115 +2999,134 @@
             showToast(`Produk "${nama}" diperbarui`);
           }
         }
-        saveState(); renderActiveTable(); closeProductModal();
+        saveState(); closeProductModal(); renderPackingTable(); autoSizeAllInputs(); updateStickyOffsets();
       });
-
       document.getElementById('btnConfirmCancel').addEventListener('click', closeConfirm);
-      document.getElementById('btnConfirmOk').addEventListener('click', () => { const cb = confirmCallback; closeConfirm(); if (cb) cb(); });
-
-      /* Event Delegations Tabel */
+      document.getElementById('btnConfirmOk').addEventListener('click', () => { const cb = confirmCallback; closeConfirm(); if (typeof cb === 'function') cb(); });
       document.getElementById('stockTableBody').addEventListener('input', (e) => {
-        if (!canEditTab()) return; const el = e.target; if (el.tagName !== 'INPUT') return;
-        const pIdx = Number(el.dataset.pidx), rIdx = Number(el.dataset.ridx), field = el.dataset.field, shift = el.dataset.shift;
-        if (!packingState.products[pIdx]) return;
-        if (field === 'noInv') packingState.products[pIdx].rows[rIdx].noInv = el.value;
-        else if (shift) { if (!packingState.products[pIdx].rows[rIdx][shift]) packingState.products[pIdx].rows[rIdx][shift] = {}; packingState.products[pIdx].rows[rIdx][shift][field] = el.value; updatePackingCalculatedDOM(pIdx); }
+        if (!canEditTab()) return; const el = e.target, pIdx = Number(el.dataset.pidx), rIdx = Number(el.dataset.ridx), field = el.dataset.field, shift = el.dataset.shift;
+        if (isNaN(pIdx) || isNaN(rIdx) || !field) return;
+        const prod = packingState.products[pIdx]; if (!prod) return;
+        if (field === 'noInv') prod.rows[rIdx].noInv = el.value;
+        else if (shift && (field === 'm' || field === 'p' || field === 'r')) { if (!prod.rows[rIdx][shift]) prod.rows[rIdx][shift] = {}; prod.rows[rIdx][shift][field] = el.value; updatePackingCalculatedDOM(pIdx); }
         saveState();
       });
       document.getElementById('stockTableBody').addEventListener('change', (e) => {
-        if (!canEditTab()) return; const el = e.target; if (el.tagName !== 'SELECT') return;
-        const pIdx = Number(el.dataset.pidx), rIdx = Number(el.dataset.ridx), field = el.dataset.field, shift = el.dataset.shift;
-        if (!packingState.products[pIdx]) return;
-        if (field === 'item') packingState.products[pIdx].rows[rIdx].item = el.value;
-        else if (field === 'mult' && shift) { if (!packingState.products[pIdx].rows[rIdx].mult) packingState.products[pIdx].rows[rIdx].mult = { s1: 0, s2: 0, s3: 0 }; packingState.products[pIdx].rows[rIdx].mult[shift] = Number(el.value) || 0; updatePackingCalculatedDOM(pIdx); }
+        if (!canEditTab()) return; const el = e.target, pIdx = Number(el.dataset.pidx), rIdx = Number(el.dataset.ridx), field = el.dataset.field, shift = el.dataset.shift;
+        if (isNaN(pIdx) || isNaN(rIdx) || !field) return;
+        const prod = packingState.products[pIdx]; if (!prod) return;
+        if (field === 'item') prod.rows[rIdx].item = el.value;
+        else if (field === 'mult' && shift) { if (!prod.rows[rIdx].mult) prod.rows[rIdx].mult = { s1: 0, s2: 0, s3: 0 }; prod.rows[rIdx].mult[shift] = Number(el.value) || 0; updatePackingCalculatedDOM(pIdx); }
         saveState();
       });
       document.getElementById('stockTableBody').addEventListener('click', (e) => {
         if (!canEditTab()) return; const btn = e.target.closest('button[data-action]'); if (!btn) return;
         const action = btn.dataset.action, id = btn.dataset.id, idx = packingState.products.findIndex(p => p.id === id); if (idx === -1) return;
         if (action === 'edit-prod') openProductModal(id);
-        else if (action === 'copy-prod') { const copy = JSON.parse(JSON.stringify(packingState.products[idx])); copy.id = `prod-${Date.now()}`; copy.nama = `${copy.nama} (Salinan)`; packingState.products.splice(idx + 1, 0, copy); saveState(); renderActiveTable(); showToast('Produk disalin'); }
-        else if (action === 'del-prod') openConfirm('Hapus Produk', `Hapus "${packingState.products[idx].nama}"?`, () => { packingState.products.splice(idx, 1); saveState(); renderActiveTable(); showToast('Produk dihapus'); });
+        else if (action === 'copy-prod') {
+          const clone = JSON.parse(JSON.stringify(packingState.products[idx])); clone.id = 'prod-' + Date.now(); clone.nama += ' (Salinan)';
+          packingState.products.splice(idx + 1, 0, clone); saveState(); renderPackingTable(); autoSizeAllInputs(); updateStickyOffsets();
+        } else if (action === 'del-prod') {
+          const name = packingState.products[idx].nama;
+          openConfirm('Hapus Produk', `Hapus "${name}" beserta 3 baris item?`, () => { packingState.products.splice(idx, 1); saveState(); renderPackingTable(); autoSizeAllInputs(); updateStickyOffsets(); });
+        }
       });
-
       document.getElementById('rollTableBody').addEventListener('input', (e) => {
-        if (!canEditTab()) return; const el = e.target, idx = Number(el.dataset.rollidx), f = el.dataset.rollField;
-        if (!Number.isNaN(idx) && f && rollState.rows[idx]) { rollState.rows[idx][f] = el.value; saveState(); }
+        if (!canEditTab()) return; const el = e.target, idx = Number(el.dataset.rollidx), field = el.dataset.rollField;
+        if (isNaN(idx) || !field || !rollState.rows[idx]) return; rollState.rows[idx][field] = el.value; saveState();
       });
       document.getElementById('rollTableBody').addEventListener('click', (e) => {
         if (!canEditTab()) return; const btn = e.target.closest('button[data-roll-action="delete"]'); if (!btn) return;
-        openConfirm('Hapus Baris Roll', 'Hapus baris ini?', () => { rollState.rows = rollState.rows.filter(r => r.id !== btn.dataset.id); saveState(); renderActiveTable(); });
+        const idx = rollState.rows.findIndex(r => r.id === btn.dataset.id); if (idx === -1) return;
+        openConfirm('Hapus Baris Stock Roll', 'Hapus baris ini?', () => { rollState.rows.splice(idx, 1); saveState(); renderRollTable(); autoSizeAllInputs(); updateStickyOffsets(); });
       });
-
       document.getElementById('stickerTableBody').addEventListener('input', (e) => {
-        if (!canEditTab()) return; const el = e.target, idx = Number(el.dataset.stkidx), f = el.dataset.stkField, sh = el.dataset.stkShift;
-        if (Number.isNaN(idx) || !stickerState.rows[idx]) return;
-        if (sh) { if (!stickerState.rows[idx][sh]) stickerState.rows[idx][sh] = {}; stickerState.rows[idx][sh][f] = el.value; } else stickerState.rows[idx][f] = el.value;
-        const c = computeStickerRow(stickerState.rows[idx]), tb = document.getElementById('stickerTableBody');
-        ['awal2', 'awal3', 'akhir3'].forEach(k => { const cell = tb.querySelector(`[data-stk-calc="${k}"][data-stkidx="${idx}"]`); if (cell) cell.innerHTML = formatCalcDecimal(c[k], !c.hasAny, 2); });
+        if (!canEditTab()) return; const el = e.target, idx = Number(el.dataset.stkidx), field = el.dataset.stkField, shift = el.dataset.stkShift;
+        if (isNaN(idx) || !field || !stickerState.rows[idx]) return;
+        const row = stickerState.rows[idx];
+        if (shift) { if (!row[shift]) row[shift] = {}; row[shift][field] = el.value; } else row[field] = el.value;
+        const c = computeStickerRow(row), tbody = document.getElementById('stickerTableBody');
+        const a2 = tbody.querySelector(`[data-stk-calc="awal2"][data-stkidx="${idx}"]`);
+        const a3 = tbody.querySelector(`[data-stk-calc="awal3"][data-stkidx="${idx}"]`);
+        const ak = tbody.querySelector(`[data-stk-calc="akhir3"][data-stkidx="${idx}"]`);
+        if (a2) a2.innerHTML = formatCalcDecimal(c.awal2, !c.hasAny, 2);
+        if (a3) a3.innerHTML = formatCalcDecimal(c.awal3, !c.hasAny, 2);
+        if (ak) ak.innerHTML = formatCalcDecimal(c.akhir3, !c.hasAny, 2);
         saveState();
       });
       document.getElementById('stickerTableBody').addEventListener('click', (e) => {
         if (!canEditTab()) return; const btn = e.target.closest('button[data-stk-action="delete"]'); if (!btn) return;
-        openConfirm('Hapus Baris Sticker', 'Hapus baris ini?', () => { stickerState.rows = stickerState.rows.filter(r => r.id !== btn.dataset.id); saveState(); renderActiveTable(); });
+        const idx = stickerState.rows.findIndex(r => r.id === btn.dataset.id); if (idx === -1) return;
+        openConfirm('Hapus Baris Stock Sticker', 'Hapus baris ini?', () => { stickerState.rows.splice(idx, 1); saveState(); renderStickerTable(); autoSizeAllInputs(); updateStickyOffsets(); });
       });
-
       document.getElementById('rumusRollTableBody').addEventListener('input', (e) => {
-        if (!canEditTab()) return; const el = e.target, idx = Number(el.dataset.rridx), f = el.dataset.rrField;
-        if (Number.isNaN(idx) || !rumusRollState.rows[idx]) return;
-        rumusRollState.rows[idx][f] = el.value;
-        const c = computeRumusRollRow(rumusRollState.rows[idx]), tb = document.getElementById('rumusRollTableBody');
-        const ppEl = tb.querySelector(`[data-rr-calc="jumlahPP"][data-rridx="${idx}"]`), kgEl = tb.querySelector(`[data-rr-calc="produkKg"][data-rridx="${idx}"]`);
-        if (ppEl) ppEl.innerHTML = formatCalcDecimal(c.jumlahPP, !c.hasInput || !c.validEye, 2);
-        if (kgEl) kgEl.innerHTML = formatCalcDecimal(c.produkKg, !c.hasInput || !c.validEye, 3);
+        if (!canEditTab()) return; const el = e.target, idx = Number(el.dataset.rridx), field = el.dataset.rrField;
+        if (isNaN(idx) || !field || !rumusRollState.rows[idx]) return;
+        const row = rumusRollState.rows[idx]; row[field] = el.value;
+        const c = computeRumusRollRow(row), tbody = document.getElementById('rumusRollTableBody');
+        const pp = tbody.querySelector(`[data-rr-calc="jumlahPP"][data-rridx="${idx}"]`);
+        const kg = tbody.querySelector(`[data-rr-calc="produkKg"][data-rridx="${idx}"]`);
+        if (pp) pp.innerHTML = formatCalcDecimal(c.jumlahPP, !c.hasInput || !c.validEye, 2);
+        if (kg) kg.innerHTML = formatCalcDecimal(c.produkKg, !c.hasInput || !c.validEye, 3);
         saveState();
       });
       document.getElementById('rumusRollTableBody').addEventListener('click', (e) => {
         if (!canEditTab()) return; const btn = e.target.closest('button[data-rr-action="delete"]'); if (!btn) return;
-        openConfirm('Hapus Baris Rumus Roll', 'Hapus baris ini?', () => { rumusRollState.rows = rumusRollState.rows.filter(r => r.id !== btn.dataset.id); saveState(); renderActiveTable(); });
+        const idx = rumusRollState.rows.findIndex(r => r.id === btn.dataset.id); if (idx === -1) return;
+        openConfirm('Hapus Baris Rumus Roll', 'Hapus baris ini?', () => { rumusRollState.rows.splice(idx, 1); saveState(); renderRumusRollTable(); autoSizeAllInputs(); updateStickyOffsets(); });
       });
-
       document.getElementById('opnameTableBody').addEventListener('input', (e) => {
-        if (!canEditTab()) return; const el = e.target, idx = Number(el.dataset.opidx), f = el.dataset.opField;
-        if (Number.isNaN(idx) || !opnameState.rows[idx]) return;
-        opnameState.rows[idx][f] = el.value;
+        if (!canEditTab()) return; const el = e.target, idx = Number(el.dataset.opidx), field = el.dataset.opField;
+        if (isNaN(idx) || !field || !opnameState.rows[idx]) return;
+        opnameState.rows[idx][field] = el.value;
         const c = computeOpnameRow(opnameState.rows[idx]);
-        const tEl = document.getElementById('opnameTableBody').querySelector(`[data-op-calc="total"][data-opidx="${idx}"]`);
-        if (tEl) tEl.innerHTML = formatCalcDecimal(c.total, !c.hasAny, 2);
+        const t = document.getElementById('opnameTableBody').querySelector(`[data-op-calc="total"][data-opidx="${idx}"]`);
+        if (t) t.innerHTML = formatCalcDecimal(c.total, !c.hasAny, 2);
         saveState();
       });
       document.getElementById('opnameTableBody').addEventListener('click', (e) => {
         if (!canEditTab()) return; const btn = e.target.closest('button[data-op-action="delete"]'); if (!btn) return;
-        openConfirm('Hapus Baris Opname', 'Hapus baris ini?', () => { opnameState.rows = opnameState.rows.filter(r => r.id !== btn.dataset.id); saveState(); renderActiveTable(); });
+        const idx = opnameState.rows.findIndex(r => r.id === btn.dataset.id); if (idx === -1) return;
+        openConfirm('Hapus Baris Opname', 'Hapus baris ini?', () => { opnameState.rows.splice(idx, 1); saveState(); renderOpnameTable(); autoSizeAllInputs(); updateStickyOffsets(); });
       });
-
       document.getElementById('planingTableBody').addEventListener('input', (e) => {
-        if (!canEditTab()) return; const el = e.target, idx = Number(el.dataset.plidx), f = el.dataset.plField;
-        if (Number.isNaN(idx) || !planingState.rows[idx]) return;
-        planingState.rows[idx][f] = el.value;
-        if (f === 'kg' || f === 'pp' || f === 'vb') updatePlaningCalcDOM(idx);
+        if (!canEditTab()) return; const el = e.target, idx = Number(el.dataset.plidx), field = el.dataset.plField;
+        if (isNaN(idx) || !field || !planingState.rows[idx]) return;
+        planingState.rows[idx][field] = el.value;
+        if (field === 'kg' || field === 'pp' || field === 'vb') updatePlaningCalcDOM(idx);
         saveState();
       });
-      document.getElementById('planingTableWrapper').addEventListener('click', (e) => {
+      document.getElementById('planingTableBody').addEventListener('click', (e) => {
         if (!canEditTab()) return; const btn = e.target.closest('button[data-pl-action]'); if (!btn) return;
-        const action = btn.dataset.plAction, id = btn.dataset.id, row = planingState.rows.find(r => r.id === id); if (!row) return;
-        if (action === 'toggle-done') { row.selesai = !row.selesai; saveState(); renderActiveTable(); showToast(row.selesai ? 'Dipindahkan ke Daftar Produk Selesai' : 'Dikembalikan ke Daftar Aktif'); }
-        else if (action === 'delete') openConfirm('Hapus Baris Planing', 'Hapus baris ini?', () => { planingState.rows = planingState.rows.filter(r => r.id !== id); saveState(); renderActiveTable(); });
+        const idx = planingState.rows.findIndex(r => r.id === btn.dataset.id); if (idx === -1) return;
+        if (btn.dataset.plAction === 'toggle-done') { planingState.rows[idx].selesai = true; saveState(); renderPlaningTable(); autoSizeAllInputs(); updateStickyOffsets(); showToast('Produk dipindahkan ke Daftar Produk Selesai'); }
+        else if (btn.dataset.plAction === 'delete') openConfirm('Hapus Baris Planing', 'Hapus baris ini?', () => { planingState.rows.splice(idx, 1); saveState(); renderPlaningTable(); autoSizeAllInputs(); updateStickyOffsets(); });
       });
-
+      document.getElementById('planingDoneTableBody').addEventListener('click', (e) => {
+        if (!canEditTab()) return; const btn = e.target.closest('button[data-pl-action]'); if (!btn) return;
+        const idx = planingState.rows.findIndex(r => r.id === btn.dataset.id); if (idx === -1) return;
+        if (btn.dataset.plAction === 'toggle-done') { planingState.rows[idx].selesai = false; saveState(); renderPlaningTable(); autoSizeAllInputs(); updateStickyOffsets(); showToast('Produk dikembalikan ke daftar aktif'); }
+        else if (btn.dataset.plAction === 'delete') openConfirm('Hapus Baris Planing', 'Hapus baris ini?', () => { planingState.rows.splice(idx, 1); saveState(); renderPlaningTable(); autoSizeAllInputs(); updateStickyOffsets(); });
+      });
       document.getElementById('databaseTableBody').addEventListener('input', (e) => {
-        if (!canEditTab('database')) return;
-        const el = e.target, idx = Number(el.dataset.dbidx), f = el.dataset.dbField;
-        if (Number.isNaN(idx) || !f || !databaseState.rows[idx]) return;
-        databaseState.rows[idx][f] = el.value;
+        if (!canEditTab()) return;
+        const el = e.target, idx = Number(el.dataset.dbidx), field = el.dataset.dbField;
+        if (isNaN(idx) || !field || !databaseState.rows[idx]) return;
+        databaseState.rows[idx][field] = el.value;
         saveState();
       });
       document.getElementById('databaseTableBody').addEventListener('click', (e) => {
-        if (!canEditTab('database')) return;
-        const btn = e.target.closest('button[data-db-action="delete"]'); if (!btn) return;
+        if (!canEditTab()) return;
+        const btn = e.target.closest('button[data-db-action="delete"]');
+        if (!btn) return;
+        const idx = databaseState.rows.findIndex(r => r.id === btn.dataset.id);
+        if (idx === -1) return;
         openConfirm('Hapus Baris Database', 'Hapus baris ini?', () => {
-          databaseState.rows = databaseState.rows.filter(r => r.id !== btn.dataset.id);
-          saveState(); renderActiveTable();
+          databaseState.rows.splice(idx, 1);
+          saveState();
+          renderDatabaseTable();
+          autoSizeAllInputs();
+          updateStickyOffsets();
         });
       });
     });
