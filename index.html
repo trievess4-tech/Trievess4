@@ -2636,7 +2636,19 @@ function computeTotalSoData() {
     }
     /* ===== INIT & EVENTS ===== */
     document.addEventListener('DOMContentLoaded', () => {
-      loadUsers();
+      loadUsers(); 
+      if (window.SupabasePatch?.syncUsersFromRemote) {
+  window.SupabasePatch.syncUsersFromRemote(usersList).then((mergedUsers) => {
+    usersList = mergedUsers;
+    saveUsers();
+    currentUser = getValidSessionUser();
+    applyAuthUI();
+    if (document.getElementById('usersModal') && !document.getElementById('usersModal').classList.contains('hidden')) {
+      renderUsersTable();
+    }
+  });
+}
+
       currentUser = getValidSessionUser();
       applyAuthUI();
       loadPreferences();
