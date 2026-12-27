@@ -7,6 +7,7 @@
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-sync.js"></script>
+  <script src="patch-supabase-integration.js"></script>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- SheetJS untuk Import Excel (.xlsx / .xls / .csv) -->
@@ -1730,6 +1731,40 @@ body.fill-mode-active tbody tr:hover td {
             }
           }
         } catch (e) {}
+
+        if (window.SupabasePatch?.pullTabFromRemote) {
+  window.SupabasePatch.pullTabFromRemote({
+    tabId,
+    activeDateIso,
+    activeOpnameSubtab,
+    activePlaningSubtab
+  }).then((remote) => {
+    if (!remote || activeTab !== tabId) return;
+    if (remote.meta) {
+      if (isRollTab()) rollState.meta = { ...rollState.meta, ...remote.meta };
+      else if (isStickerTab()) stickerState.meta = { ...stickerState.meta, ...remote.meta };
+      else if (isRumusRollTab()) rumusRollState.meta = { ...rumusRollState.meta, ...remote.meta };
+      else if (isDatabaseTab()) databaseState.meta = { ...databaseState.meta, ...remote.meta };
+      else if (isTotalSoSubtab()) totalSoMeta = { ...totalSoMeta, ...remote.meta };
+      else if (isOpnameTab()) opnameState.meta = { ...opnameState.meta, ...remote.meta };
+      else if (isPlaningTab()) planingState.meta = { ...planingState.meta, ...remote.meta };
+      else packingState.meta = { ...packingState.meta, ...remote.meta };
+    }
+    if (isRollTab() && Array.isArray(remote.rows) && remote.rows.length) rollState.rows = remote.rows;
+    else if (isStickerTab() && Array.isArray(remote.rows) && remote.rows.length) stickerState.rows = remote.rows;
+    else if (isRumusRollTab() && Array.isArray(remote.rows) && remote.rows.length) rumusRollState.rows = remote.rows;
+    else if (isDatabaseTab() && Array.isArray(remote.rows) && remote.rows.length) databaseState.rows = remote.rows;
+    else if (isOpnameTab() && !isTotalSoSubtab() && Array.isArray(remote.rows) && remote.rows.length) opnameState.rows = remote.rows;
+    else if (isPlaningTab() && Array.isArray(remote.rows) && remote.rows.length) planingState.rows = remote.rows;
+    else if (!isRollTab() && !isStickerTab() && !isRumusRollTab() && !isDatabaseTab() && !isOpnameTab() && !isPlaningTab() && Array.isArray(remote.products) && remote.products.length) {
+      packingState.products = remote.products;
+    }
+    renderMeta();
+    updateHeaderAndTabsUI();
+    renderActiveTable();
+  });
+}
+
         rumusRollState = { meta: { ...cfg.defaultMeta, tanggal: '-' }, rows: JSON.parse(JSON.stringify(SEED_RUMUSROLL)) };
         updateDateStatusBadge('Data Rumus Roll', false);
         return;
@@ -1809,6 +1844,31 @@ body.fill-mode-active tbody tr:hover td {
         else updateDateStatusBadge(`Data tersimpan • ${activeDateIso}`, false);
       } catch (e) {}
     }
+    if (window.SupabasePatch?.scheduleRemoteSave) {
+  window.SupabasePatch.scheduleRemoteSave({
+    activeTab,
+    activeDateIso,
+    activeOpnameSubtab,
+    activePlaningSubtab,
+    isRoll: isRollTab(),
+    isSticker: isStickerTab(),
+    isRumusRoll: isRumusRollTab(),
+    isDatabase: isDatabaseTab(),
+    isTotalSo: isTotalSoSubtab(),
+    isOpname: isOpnameTab(),
+    isPlaning: isPlaningTab(),
+    meta: getCurrentMeta(),
+    packingState,
+    rollState,
+    stickerState,
+    rumusRollState,
+    opnameState,
+    planingState,
+    databaseState,
+    planingSubtabs
+  });
+}
+
     /* ===== UI HELPERS ===== */
     function applyFreezeUI() {
       ['stockTable', 'rollTable', 'stickerTable', 'rumusRollTable', 'opnameTable', 'totalSoTable', 'planingTable', 'databaseTable'].forEach(id => {
