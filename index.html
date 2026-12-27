@@ -279,6 +279,42 @@
       -webkit-appearance: none;
       background-image: none !important;
     }
+    /* ===== KUNCI TABEL ===== */
+body.table-locked table input,
+body.table-locked table select,
+body.table-locked #metaTanggal,
+body.table-locked #metaArea,
+body.table-locked #metaLine,
+body.table-locked #metaDokNo {
+  pointer-events: none !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  cursor: default !important;
+}
+body.table-locked table select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: none !important;
+}
+
+/* ===== TAB FILL (PENANDA BARIS) ===== */
+tbody tr.row-fill-running,
+tbody tr.row-fill-running td,
+tbody tr.row-fill-running [class*="sticky-"] {
+  background-color: #fef9c3 !important; /* Kuning lembut: Sedang Jalan */
+}
+tbody tr.row-fill-done,
+tbody tr.row-fill-done td,
+tbody tr.row-fill-done [class*="sticky-"] {
+  background-color: #dcfce7 !important; /* Hijau lembut: Selesai */
+}
+body.fill-mode-active tbody tr {
+  cursor: pointer !important;
+}
+body.fill-mode-active tbody tr:hover td {
+  filter: brightness(0.96);
+}
+
   </style>
 </head>
 <body class="min-h-screen flex overflow-x-hidden auth-locked">
@@ -596,6 +632,25 @@
             <span id="freezeIcon" class="w-4 h-4 flex items-center justify-center"></span>
             <span id="freezeText">Bekukan Panel: Aktif</span>
           </button>
+          <!-- Tombol Kunci Tabel -->
+<button type="button" id="btnToggleTableLock"
+  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition cursor-pointer shadow-xs">
+  <span id="tableLockIcon">🔒</span>
+  <span id="tableLockText">Tabel Terkunci</span>
+</button>
+
+<!-- Pilihan Tab Fill Baris -->
+<div class="inline-flex items-center gap-1.5 px-2 py-1 rounded-xl border border-[#dce3ec] bg-[#f4f7fa]">
+  <span class="text-[11px] font-bold text-[var(--brand-primary)]">Fill:</span>
+  <select id="fillModeSelect"
+    class="px-2 py-1 rounded-lg border border-[#cbd5e1] bg-white text-[11px] font-bold text-[var(--brand-primary)] outline-none cursor-pointer">
+    <option value="off">Off (Normal)</option>
+    <option value="running">Sedang Jalan (Kuning)</option>
+    <option value="done">Selesai (Hijau)</option>
+    <option value="clear">Hapus Tanda</option>
+  </select>
+</div>
+
         </div>
       </section>
       <!-- A. Tabel Tab 1-3 -->
@@ -2071,21 +2126,55 @@
         </tr>`;
       }).join('');
     }
-    function computeTotalSoData() {
-      const map = new Map();
-      OPNAME_AREA_SUBTABS.forEach(subCfg => {
-        getOpnameAreaRowsFromStorage(subCfg).forEach(row => {
-          const invRaw = String(row.inventory ?? '').trim(); if (!invRaw) return;
-          const key = invRaw.toLowerCase(), calc = computeOpnameRow(row);
-          if (!map.has(key)) map.set(key, { inventory: invRaw, produk: String(row.produk ?? '').trim(), item: String(row.item ?? '').trim(), stockTotal: 0, hasAny: false });
-          const entry = map.get(key);
-          if (!entry.produk && row.produk) entry.produk = String(row.produk).trim();
-          if (!entry.item && row.item) entry.item = String(row.item).trim();
-          entry.stockTotal += calc.total; if (calc.hasAny) entry.hasAny = true;
-        });
-      });
-      return Array.from(map.values());
+    function getDatabaseItemMap() {
+  const map = new Map();
+  let rows = [];
+  try {
+    const raw = localStorage.getItem(TAB_CONFIG.database.storageKey);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed?.rows)) rows = parsed.rows;
     }
+  } catch (e) {}
+  if (rows.length === 0) rows = (typeof databaseState !== 'undefined' && Array.isArray(databaseState.rows)) ? databaseState.rows : SEED_DATABASE;
+  rows.forEach(r => {
+    const inv = String(r.inventory ?? '').trim();
+    const nama = String(r.namaItem ?? '').trim();
+    if (inv && nama) map.set(inv.toLowerCase(), nama);
+  });
+  return map;
+}
+
+function computeTotalSoData() {
+  const dbMap = getDatabaseItemMap();
+  const map = new Map();
+  OPNAME_AREA_SUBTABS.forEach(subCfg => {
+    getOpnameAreaRowsFromStorage(subCfg).forEach(row => {
+      const invRaw = String(row.inventory ?? '').trim();
+      if (!invRaw) return;
+      const key = invRaw.toLowerCase();
+      const calc = computeOpnameRow(row);
+      const dbNamaItem = dbMap.get(key) || '';
+      if (!map.has(key)) {
+        map.set(key, {
+          inventory: invRaw,
+          produk: String(row.produk ?? '').trim(),
+          item: dbNamaItem || String(row.item ?? '').trim(),
+          stockTotal: 0,
+          hasAny: false
+        });
+      }
+      const entry = map.get(key);
+      if (!entry.produk && row.produk) entry.produk = String(row.produk).trim();
+      if (dbNamaItem) entry.item = dbNamaItem;
+      else if (!entry.item && row.item) entry.item = String(row.item).trim();
+      entry.stockTotal += calc.total;
+      if (calc.hasAny) entry.hasAny = true;
+    });
+  });
+  return Array.from(map.values());
+}
+
     function renderOpnameTable() {
       const tbody = document.getElementById('opnameTableBody');
       const query = document.getElementById('searchInput').value.trim().toLowerCase();
@@ -3128,6 +3217,124 @@
         });
       });
     });
+
+    /* ===== KUNCI TABEL & TAB FILL BARIS ===== */
+const TABLE_LOCK_KEY = 'smp8_table_locked_v1';
+const ROW_FILLS_KEY = 'smp8_row_fills_v1';
+let isTableLocked = true; // default terkunci agar aman dari salah input
+let activeFillMode = 'off';
+let rowFillsMap = {};
+
+function loadTableLockAndFills() {
+  try {
+    const sl = localStorage.getItem(TABLE_LOCK_KEY);
+    if (sl !== null) isTableLocked = sl === 'true';
+    const sf = localStorage.getItem(ROW_FILLS_KEY);
+    if (sf) rowFillsMap = JSON.parse(sf) || {};
+  } catch (e) {}
+}
+
+function applyTableLockUI() {
+  document.body.classList.toggle('table-locked', isTableLocked);
+  const btn = document.getElementById('btnToggleTableLock');
+  const icon = document.getElementById('tableLockIcon');
+  const text = document.getElementById('tableLockText');
+  if (!btn) return;
+  if (isTableLocked) {
+    btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-400 bg-[#fef3c7] text-[#92400e] text-xs font-bold transition cursor-pointer shadow-xs';
+    if (icon) icon.textContent = '🔒';
+    if (text) text.textContent = 'Tabel Terkunci';
+  } else {
+    btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-emerald-400 bg-[#e6f4ec] text-[#1d6b3c] text-xs font-bold transition cursor-pointer shadow-xs';
+    if (icon) icon.textContent = '🔓';
+    if (text) text.textContent = 'Tabel Terbuka';
+  }
+}
+
+function getRowFillKey(tbodyId, rowIndex) {
+  const scope = isOpnameTab() ? `${activeTab}_${activeOpnameSubtab}`
+    : isPlaningTab() ? `${activeTab}_${activePlaningSubtab}`
+    : `${activeTab}_${activeDateIso}`;
+  return `${scope}::${tbodyId}::${rowIndex}`;
+}
+
+function applySavedRowFills() {
+  const tbodyIds = [
+    'stockTableBody', 'rollTableBody', 'stickerTableBody',
+    'rumusRollTableBody', 'opnameTableBody', 'totalSoTableBody',
+    'planingTableBody', 'databaseTableBody'
+  ];
+  tbodyIds.forEach(id => {
+    const tbody = document.getElementById(id);
+    if (!tbody) return;
+    Array.from(tbody.querySelectorAll('tr')).forEach((tr, idx) => {
+      tr.classList.remove('row-fill-running', 'row-fill-done');
+      const status = rowFillsMap[getRowFillKey(id, idx)];
+      if (status === 'running') tr.classList.add('row-fill-running');
+      else if (status === 'done') tr.classList.add('row-fill-done');
+    });
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadTableLockAndFills();
+  applyTableLockUI();
+  applySavedRowFills();
+
+  // Toggle Kunci Tabel
+  const lockBtn = document.getElementById('btnToggleTableLock');
+  if (lockBtn) {
+    lockBtn.addEventListener('click', () => {
+      isTableLocked = !isTableLocked;
+      try { localStorage.setItem(TABLE_LOCK_KEY, String(isTableLocked)); } catch (e) {}
+      applyTableLockUI();
+      showToast(isTableLocked ? 'Tabel dikunci (aman dari salah input)' : 'Tabel dibuka (siap diedit)', 'info');
+    });
+  }
+
+  // Pilihan Mode Fill
+  const fillSel = document.getElementById('fillModeSelect');
+  if (fillSel) {
+    fillSel.addEventListener('change', (e) => {
+      activeFillMode = e.target.value;
+      document.body.classList.toggle('fill-mode-active', activeFillMode !== 'off');
+      if (activeFillMode !== 'off') {
+        const label = activeFillMode === 'running' ? 'Sedang Jalan (Kuning)'
+          : activeFillMode === 'done' ? 'Selesai (Hijau)' : 'Hapus Tanda';
+        showToast(`Mode Fill aktif: klik baris untuk menandai "${label}"`, 'info');
+      }
+    });
+  }
+
+  // Klik baris untuk memberi / menghapus warna fill
+  document.addEventListener('click', (e) => {
+    if (activeFillMode === 'off') return;
+    const tr = e.target.closest('tbody tr');
+    if (!tr || !tr.parentElement) return;
+    const tbody = tr.parentElement;
+    const tbodyId = tbody.id;
+    if (!tbodyId) return;
+    const idx = Array.from(tbody.querySelectorAll('tr')).indexOf(tr);
+    if (idx === -1) return;
+
+    const key = getRowFillKey(tbodyId, idx);
+    if (activeFillMode === 'clear') {
+      delete rowFillsMap[key];
+    } else {
+      rowFillsMap[key] = activeFillMode;
+    }
+    try { localStorage.setItem(ROW_FILLS_KEY, JSON.stringify(rowFillsMap)); } catch (err) {}
+    applySavedRowFills();
+  });
+
+  // Terapkan ulang warna fill setiap kali tabel di-render ulang
+  const origRenderActiveTable = renderActiveTable;
+  renderActiveTable = function () {
+    origRenderActiveTable();
+    applySavedRowFills();
+  };
+});
+
   </script>
 </body>
 </html>
