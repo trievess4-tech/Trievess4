@@ -2489,11 +2489,10 @@
       currentUser = getValidSessionUser();
       applyAuthUI();
       loadPreferences();
-      if (currentUser) {
-        activeTab = 'domestik';
-        try { localStorage.setItem(ACTIVE_TAB_STORAGE_KEY, 'domestik'); } catch (e) {}
-        loadTabState('domestik');
+            if (currentUser) {
+        loadTabState(activeTab);
       }
+    
       renderMeta();
       updateHeaderAndTabsUI();
       applyFreezeUI();
@@ -2518,9 +2517,8 @@
         if (welcomeEl) welcomeEl.textContent = `Welcome, ${found.username}`;
         if (barEl) { barEl.classList.remove('loading-bar-run'); void barEl.offsetWidth; barEl.classList.add('loading-bar-run'); }
         if (loadingEl) { loadingEl.classList.remove('hidden'); loadingEl.style.display = 'flex'; loadingEl.style.opacity = '1'; }
-        activeTab = 'domestik';
-        try { localStorage.setItem(ACTIVE_TAB_STORAGE_KEY, 'domestik'); } catch (err) {}
-        loadTabState('domestik');
+        loadTabState(activeTab);
+
         setTimeout(() => {
           applyAuthUI(); renderMeta(); updateHeaderAndTabsUI(); applyFreezeUI(); renderActiveTable();
           if (loadingEl) {
